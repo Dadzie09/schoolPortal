@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+.tab.active {
+    background-color: #065f46;
+    color: #ffffff;
+}
+
+p, li, h1, h2, h3 {
+    overflow-wrap: anywhere;
+}

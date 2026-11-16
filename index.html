@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dadsPortal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="./output.css" rel="stylesheet">
+</head>
+<body class="bg-[#f3f5f4] text-[#17201e] text-[1.08rem] font-sans antialiased">
+    <!-- This is the landing page for the School Portal -->
+    <main id="landing-screen" class="">
+        <div class="bg-emerald-900 text-white bg-[repeating-linear-gradient(to_bottom,transparent_0px,transparent_39px,#ffffff80_40px)] border-b-4 border-b-amber-400 relative">
+            <div class="before:content-[''] before:absolute before:top-0 before:bottom-0 before:left-[clamp(14px,4vw,56px)] before:w-[2px] before:bg-amber-400 "></div>
+            <div class="relative">
+                <div class="relative flex items-center justify-between gap-3 p-4 mx-auto max-w-[1120px] pt-[18px] px-[clamp(28px,7vw,96px)]">
+                    <div class="flex items-center gap-2.5 font-bold text-xl text-white"><img src="icons/school-svgrepo-com.svg" alt="School Icon" class="w-[25px] h-[25px] flex-[0_0_30px]"><span id="land-brand-name" class="text-white">School Portal</span></div>
+                    <button id="land-staff-link" type="button" class="self-auto m-0 hover:text-amber-400 active:text-amber-200 underline underline-offset-4 decoration-2 text-lg font-semibold text-white">Staff sign in</button>
+                </div>
+
+                <section class="relative grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-[clamp(28px,5vw,64px)] items-center max-w-[1120px] mx-auto pt-[clamp(28px,6vw,64px)] px-[clamp(28px,7vw,96px)] pb-[clamp(40px,7vw,80px)] max-[860px]:grid-cols-1 max-[860px]:gap-[clamp(20px,4vw,48px)]">
+                    <div>
+                        <div class="">
+                            <h1 id="land-title" class="text-white font-extrabold text-[clamp(2.1rem,5vw,3.5rem)] leading-[1.06] mb-[14px]">Result, fees and notice for your school.</h1>
+                            <p id="land-sub" class="text-[clamp(1.05rem,2vw,1.25rem)] max-w-[34em] mb-[26px] text-2xl leading-10 text-slate-300">Parents see their child's report and fee balance on their phone. Teachers enter scores once. The school stays in control.</p>
+                        </div>
+                
+
+                        <div id="land-roles" class="grid grid-cols-2 gap-3 max-w-[560px] max-[520px]:grid-cols-1 max-[860px]:justify-self-start max-[860px]:transform-none max-[860px]:max-w-[480px]">
+                            <button data-role="parent" class="mb-1 flex flex-col items-start gap-1 min-h-0 px-[18px] pt-4 pb-[18px] bg-slate-100 text-left font-normal border-2 border-transparent rounded-[10px] hover:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                                <span class="text-black"><img src="icons/mother-and-son-svgrepo-com.svg" alt="Mother and Son Icon" class="w-[26px] h-[26px] mb-2">sign in as</span>
+                                <span class="font-semibold text-[1.2rem] leading-[1.15] text-black">Parent or guardian</span>
+                                <span class="text-[0.95rem] leading-[1.4] text-zinc-600">See your child's results, fees and school notices.</span>
+                            </button>
+
+                            <button data-role="staff" class="flex flex-col items-start gap-1 min-h-0 px-[18px] pt-4 pb-[18px] bg-slate-100 text-left font-normal border-2 border-transparent rounded-[10px] hover:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                                <span class="text-black"><img src="icons/teacher-social-svgrepo-com.svg" alt="Teacher Icon" class="w-[26px] h-[26px] mb-2">sign in as</span>
+                                <span class="font-semibold text-[1.2rem] leading-[1.15] text-black">Teacher or school staff</span>
+                                <span class="text-[0.95rem] leading-[1.4] text-zinc-600">Enter scores, publish results and run the school.</span>
+                            </button>
+                        </div>
+
+                        <div id="land-find" class="max-w-[560px] mt-[18px] px-[18px] pt-4 pb-[18px] bg-white/40 backdrop-blur-[2px] border-2 border-amber-400 rounded-[10px] hidden">
+                            <label for="land-code" class="mt-0 font-bold text-black">Your School Code</label>
+                            <p class="text-[0.95rem] mb-[6px] text-black">It is the last part of the link your school gave you, after school=</p>
+                            <div>
+                                <input id="land-code" type="text" class="border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-emerald-800 text-black bg-slate-100">
+                                <button id="continue-btn" type="button" class="bg-emerald-800 text-white py-2 px-4 rounded-md hover:bg-emerald-700 active:bg-emerald-600">Continue</button>
+                            </div>
+                            <p id="land-find-error" role="alert"></p>
+                        </div>
+                        <p id="land-message" role="alert" class="mt-[14px] max-w-[560px] px-[14px] py-2.5 rounded bg-red-300 text-black hidden"></p>
+                    </div>
+
+                    <aside class="bg-white rounded-[6px] px-5 pt-[18px] pb-4 max-w-[420px] justify-self-end w-full border-t-[5px] border-t-red-500 shadow-[6px_6px_0_rgba(0,0,0,0.22)] rotate-[1.2deg] text-black">
+                        <div class="flex justify-between items-start gap-2.5 mb-2.5">
+                            <div><h2 class="text-[1.15rem] font-semibold">Ama Mensah</h2><p class="mt-[2px] text-[0.9rem] text-zinc-600">JHS 1, Term 2</p></div>
+                            <span class="bg-green-300 text-black font-bold py-0.5 rounded whitespace-nowrap">SAMPLE</span>
+                        </div>
+
+                        <table class="w-full border-collapse text-[0.92rem]">
+                            <thead>
+                                <tr>
+                                    <th class="text-left  px-1 py-[5px] border-b-2 border-b-black font-bold text-zinc-600">Subject</th>
+                                    <th class="text-left  px-1 py-[5px] border-b-2 border-b-black font-bold text-right text-zinc-600">Total</th>
+                                    <th class="text-left  px-1 py-[5px] border-b-2 border-b-black font-bold text-right text-zinc-600">Grade</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td class="px-1 py-[6px] border-b">Mathematics</td>
+                                    <td class="px-1 py-[6px] border-b text-right">85</td>
+                                    <td class="px-1 py-[6px] border-b text-right font-bold">A</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-1 py-[6px] border-b">Science</td>
+                                    <td class="px-1 py-[6px] border-b text-right">78</td>
+                                    <td class="px-1 py-[6px] border-b text-right font-bold">B</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-1 py-[6px] border-b">English</td>
+                                    <td class="px-1 py-[6px] border-b text-right">92</td>
+                                    <td class="px-1 py-[6px] border-b text-right font-bold">A</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-1 py-[6px] border-b">Social Studies</td>
+                                    <td class="px-1 py-[6px] border-b text-right">88</td>
+                                    <td class="px-1 py-[6px] border-b text-right font-bold">A</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="flex justify-between gap-3 mt-3 font-bold"><span>Average: 86.5</span><span class="ml-4">Position: 2nd of 35</span></p>
+                    </aside>
+                </section>
+            </div>
+        </div>
+        <section class="max-w-[1120px] w-full mx-auto pt-[clamp(32px,6vw,64px)] px-[clamp(28px,7vw,96px)] pb-6 grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[clamp(20px,4vw,48px)] max-[860px]:grid-cols-1">
+            <div class="border-t-2 border-t-emerald-900 pt-4">
+                <h2 class="mb-2.5 text-lg font-semibold">For parents</h2>
+                <ul class="list-none p-0 mt-4">
+                    <li class="block p-1 border-0">See each term's results and position.</li>
+                    <li class="block p-1 border-0">Print the report card or save it as a PDF for future reference.</li>
+                    <li class="block p-1 border-0">Check the fees paid and outstanding balances.</li>
+                    <li class="block p-1 border-0">Read school notices and announcements.</li>
+                </ul>
+            </div>
+
+            <div class="border-t-2 border-t-emerald-900 pt-4">
+                <h2 class="mb-2.5 text-lg font-semibold">For teachers</h2>
+                <ul class="list-none p-0 mt-4">
+                    <li class="block p-1 border-0">Enter scores for each student in your class.</li>
+                    <li class="block p-1 border-0">Grades are calculated automatically.</li>
+                    <li class="block p-1 border-0">See only the information relevant to your role.</li>
+                    <li class="block p-1 border-0">Change your password immediately if someone else sees it.</li>
+                </ul>
+            </div>
+
+            <div class="border-t-2 border-t-emerald-900 pt-4">
+                <h2 class="mb-2.5 text-lg font-semibold">For school administrators</h2>
+                <ul class="list-none p-0 mt-4">
+                    <li class="block p-1 border-0">Set up classes, subjects, grading scales and fees.</li>
+                    <li class="block p-1 border-0">Publish results when every teacher has entered scores.</li>
+                    <li class="block p-1 border-0">Hold back results while fees are owing, if you choose.</li>
+                    <li class="block p-1 border-0">Send notices and announcements to parents and staff.</li>
+                    <li class="block p-1 border-0">Move students up to the next class at the end of each year.</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer>
+            <p class="mt-auto px-[clamp(28px,7vw,96px)] pt-6 pb-9 max-w-[1120px] w-full mx-auto">© 2026 School Portal. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+    <!-- This is the login page -->
+    <main id="login-screen" class="min-h-screen grid place-items-center py-6 px-4 hidden">
+        <section class="w-full max-w-md bg-white border border-zinc-200 rounded-2xl overflow-hidden shadow-[6px_6px_0_rgba(0,0,0,0.22)]">
+            <!--Emerald header so school name is white-->
+            <div class="bg-emerald-900 text-white border-b-4 border-b-amber-400 px-6 py-4">
+                <div class="flex items-center justify-between mb-2">
+                    <button id="login-back" type="button" class="text-xs font-semibold text-amber-300 hover:text-white flex items-center gap-1">&larr; Back</button>
+                </div>
+                <div class="flex items-center gap-2 font-bold text-lg text-white">
+                    <img src="icons/school-svgrepo-com.svg" alt="School Icon" class="w-[22px] h-[22px] flex-[0_0_22px]">
+                    <span id="login-school-name" class="text-white">School Portal</span>
+                </div>
+            </div>
+
+            <div class="pt-6 px-6 pb-7">
+                <h1 id="login-title" class="mb-1 text-2xl font-bold text-zinc-900">Sign in</h1>
+
+                <!--Js will fill this field-->
+                <p id="login-subtitle" class="mb-5 text-sm text-zinc-600"></p>
+
+                <div>
+                    <!--Email field-->
+                    <label for="email" id="login-user-label" class="block mb-1.5 text-sm font-bold text-zinc-800">Email</label>
+                    <input type="email" id="email" placeholder="eg@mail.com" required 
+                    class="border border-zinc-300 rounded-lg outline-none p-3 focus:ring-2 focus:ring-emerald-800 focus:border-emerald-900 mb-3 w-full font-medium text-base">
+
+                    <!--Password field-->
+                    <label for="password" id="login-pass-label" class="block mb-1.5 text-sm font-bold text-zinc-800">Password</label>
+                    <input type="password" id="password" required 
+                    class="border border-zinc-300 rounded-lg outline-none p-3 focus:ring-2 focus:ring-emerald-800 focus:border-emerald-900 mb-4 w-full font-medium text-base">
+
+                    <!--Submit button-->
+                    <button id="login-btn" type="submit" class="bg-emerald-900 text-white font-semibold py-2.5 px-4 rounded-lg hover:bg-emerald-800 block w-full mb-4 transition-colors">Sign in</button>
+
+                    <!--Forgot password link-->
+                    <button id="forgot-btn" type="button" class="text-sm text-red-900 underline underline-offset-4">Forgot password?</button>
+
+                    <!--alert message-->
+                    <p id="login-error" role="alert" class="text-red-600 text-sm font-medium mt-2"></p>
+                    <p id="login-info" role="alert"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!--This is the Dashboard-->
+    <main id="dashboard-screen" class="min-h-screen flex flex-col">
+        
+        <header class="flex items-center justify-between gap-3 py-3 px-[clamp(14px,3vw,28px)] bg-emerald-900  text-white border-b-4 border-b-amber-400 font-mono">
+            <div class="flex items-center gap-2.5 min-w-0"><img src="icons/school-svgrepo-com.svg" alt="Admin Icon" class="w-[30px] h-[30px] flex-[0_0_28px]"><h1 class="text-[1.3rem] overflow-hidden text-ellipsis whitespace-nowrap">School Admin</h1></div>
+            <button class="border border-white rounded-lg py-1 px-3 hover:bg-white hover:text-emerald-900 font-semibold">Sign out</button>
+        </header>
+        
+
+        <!--Here will have the nav and the dash-body-->
+        <div class="flex-1 grid grid-cols-[250px_minmax(0,1fr)] items-start max-[860px]:grid-cols-[minmax(0,1fr)]">
+            <nav class="sticky top-0 h-[calc(100vh-66px)] overflow-y-auto px-3 pt-2.5 pb-5 border-r-2 border-r-zinc-200 max-[860px]:sticky 
+                max-[860px]:top-0 max-[860px]:z-[5] max-[860px]:h-auto max-[860px]:flex max-[860px]:gap-1 max-[860px]:px-2.5 max-[860px]:py-2 
+                max-[860px]:border-r-0 max-[860px]:border-b max-[860px]:[scroll-snap-type:x_proximity] max-[860px]:border-b max-[860px]:border-b-zinc-500
+                bg-white/70 backdrop-blur-[2px] max-[860px]:overflow-x-auto max-[860px]:overflow-y-hidden max-[860px]:scrollbar-none">
+
+                <div class="mb-2 max-[860px]:border-r max-[860px]:border-r-emerald-900">
+                    <p class="ml-3 mb-[2px] text-[0.8rem] font-semibold max-[860px]:hidden text-zinc-400">Get started</p>
+                    <button data-tab="start" type="button" class="tab flex items-center gap-2 w-full min-h-[38px] px-3 py-1.5 m-0 bg-transparent border-0 rounded text-left font-normal hover:bg-emerald-900 hover:text-white active:bg-emerald-800 max-[860px]:w-auto max-[860px]:whitespace-nowrap max-[860px]:min-h-[40px] max-[860px]:snap-start font-semibold">
+                        <svg class="h-5 w-5 flex-[0_0_20px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M22 22L2 22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M2 11L10.1259 4.49931C11.2216 3.62279 12.7784 3.62279 13.8741 4.49931L22 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path opacity="0.5" d="M15.5 5.5V3.5C15.5 3.22386 15.7239 3 16 3H18.5C18.7761 3 19 3.22386 19 3.5V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M4 22V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M20 22V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path opacity="0.5" d="M15 22V17C15 15.5858 15 14.8787 14.5607 14.4393C14.1213 14 13.4142 14 12 14C10.5858 14 9.87868 14 9.43934 14.4393C9 14.8787 9 15.5858 9 17V22" stroke="currentColor" stroke-width="1.5"/>
+                            <path opacity="0.5" d="M14 9.5C14 10.6046 13.1046 11.5 12 11.5C10.8954 11.5 10 10.6046 10 9.5C10 8.39543 10.8954 7.5 12 7.5C13.1046 7.5 14 8.39543 14 9.5Z" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        Start here
+                    </button>
+                </div>
+
+                <div class="mb-2 max-[860px]:flex max-[860px]:gap-1 max-[860px]:m-0 max-[860px]:pr-2 max-[860px]:mr-1 max-[860px]:border-r max-[860px]:border-r-emerald-900">
+                    <p class="ml-3 mb-[2px] text-[0.8rem] font-bold max-[860px]:hidden text-zinc-500">Set up</p>
+                    <button data-tab="classes" type="button" class="tab flex items-center gap-2 w-full min-h-[38px] px-3 py-1.5 m-0 bg-transparent border-0 rounded text-left font-normal hover:bg-emerald-900 hover:text-white active:bg-emerald-800 font-semibold">
+                        <svg class="h-5 w-5 flex-[0_0_20px]" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                            <g fill="currentColor"><path d="M81.44,116.972c23.206,0,42.007-18.817,42.007-42.008c0-23.215-18.801-42.016-42.007-42.016c-23.216,0-42.016,18.801-42.016,42.016C39.424,98.155,58.224,116.972,81.44,116.972z"/>
+                                <path d="M224.166,245.037c0-0.856-0.142-1.673-0.251-2.498l62.748-45.541c3.942-2.867,4.83-8.411,1.963-12.362c-1.664-2.285-4.342-3.652-7.17-3.652c-1.877,0-3.667,0.589-5.191,1.689l-62.874,45.636c-2.341-1.068-4.909-1.704-7.65-1.704h-34.178l-8.294-47.222c-4.555-23.811-14.112-42.51-34.468-42.51h-86.3C22.146,136.873,0,159.019,0,179.383v141.203c0,10.178,8.246,18.432,18.424,18.432c5.011,0,0,0,12.864,0l7.005,120.424c0,10.83,8.788,19.61,19.618,19.61c8.12,0,28.398,0,39.228,0c10.83,0,19.61-8.78,19.61-19.61l9.204-238.53h0.463l5.27,23.269c1.744,11.097,11.293,19.28,22.524,19.28h51.534C215.92,263.461,224.166,255.215,224.166,245.037z M68.026,218.861v-67.123h24.126v67.123l-12.817,15.118L68.026,218.861z"/>
+                                <polygon points="190.326 47.47 190.326 200.869 214.452 200.869 214.452 71.595 487.874 71.595 487.874 302.131 214.452 302.131 214.452 273.113 190.326 273.113 190.326 326.256 512 326.256 512 47.47"/>
+                                <path d="M311.81,388.597c0-18.801-15.235-34.029-34.028-34.029c-18.801,0-34.036,15.228-34.036,34.029c0,18.785,15.235,34.028,34.036,34.028C296.574,422.625,311.81,407.381,311.81,388.597z"/>
+                                <path d="M277.781,440.853c-24.259,0-44.866,15.919-52.782,38.199h105.565C322.648,456.771,302.04,440.853,277.781,440.853z"/>
+                                <path d="M458.573,388.597c0-18.801-15.235-34.029-34.028-34.029c-18.801,0-34.036,15.228-34.036,34.029c0,18.785,15.235,34.028,34.036,34.028C443.338,422.625,458.573,407.381,458.573,388.597z"/>
+                            </g>
+                        </svg>Classes
+                    </button>
+
+                    <button data-tab="subjects" type="button" class="tab flex items-center gap-2 w-full min-h-[38px] px-3 py-1.5 m-0 bg-transparent border-0 rounded text-left font-normal hover:bg-emerald-900 hover:text-white active:bg-emerald-800 max-[860px]:w-auto max-[860px]:whitespace-nowrap max-[860px]:min-h-[40px] max-[860px]:snap-start font-semibold">
+                        <svg class="h-5 w-5 flex-[0_0_20px]" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g fill="currentColor"> 
+                                <path d="M503.983,4.276H256H8.017C3.589,4.276,0,7.865,0,12.292v102.614v384.802c0,4.427,3.589,8.017,8.017,8.017H256h247.983c4.427,0,8.017-3.589,8.017-8.017V114.906V12.292C512,7.865,508.411,4.276,503.983,4.276z M495.967,491.691H256H16.033V122.923H256h239.967V491.691z M495.967,106.889H256H16.033v-86.58H256h239.967v86.58z"/> 
+                                <path d="M427.023,38.48H332.96c-4.427,0-8.017,3.589-8.017,8.017c0,4.427,3.589,8.017,8.017,8.017h94.063c4.427,0,8.017-3.589,8.017-8.017C435.04,42.07,431.45,38.48,427.023,38.48z"/> 
+                                <path d="M469.779,38.48h-17.102c-4.427,0-8.017,3.589-8.017,8.017c0,4.427,3.589,8.017,8.017,8.017h17.102c4.427,0,8.017-3.589,8.017-8.017C477.795,42.07,474.206,38.48,469.779,38.48z"/> 
+                                <path d="M264.551,29.929c-3.835,0-7.612,0.647-11.222,1.924c-0.009,0.003-0.016,0.008-0.025,0.01c-13.412,4.754-22.423,17.504-22.423,31.737c0,14.232,9.011,26.982,22.422,31.737c0.009,0.003,0.016,0.008,0.025,0.011c3.611,1.276,7.387,1.924,11.222,1.924c18.566,0,33.67-15.105,33.67-33.67S283.117,29.929,264.551,29.929z M264.551,81.236c-2.011,0-3.988-0.339-5.88-1.007c-0.001,0-0.002-0.001-0.003-0.001c-7.03-2.488-11.754-9.17-11.754-16.629s4.723-14.14,11.755-16.629c0.001-0.001,0.002-0.001,0.003-0.001c1.891-0.669,3.869-1.007,5.88-1.007c9.725,0,17.637,7.912,17.637,17.637S274.276,81.236,264.551,81.236z"/> 
+                                <path d="M170.489,29.929c-18.566,0-33.67,15.105-33.67,33.67s15.105,33.67,33.67,33.67s33.67-15.104,33.67-33.67S189.054,29.929,170.489,29.929z M170.489,81.236c-9.725,0-17.637-7.912-17.637-17.637s7.912-17.637,17.637-17.637s17.637,7.912,17.637,17.637S180.213,81.236,170.489,81.236z"/> 
+                                <path d="M76.426,29.929c-18.566,0-33.67,15.105-33.67,33.67s15.105,33.67,33.67,33.67s33.67-15.104,33.67-33.67S94.992,29.929,76.426,29.929z M76.426,81.236c-9.725,0-17.637-7.912-17.637-17.637s7.912-17.637,17.637-17.637s17.637,7.912,17.637,17.637S86.151,81.236,76.426,81.236z"/> 
+                                <path d="M480.454,214.537l-84.651-84.653c-3.131-3.131-8.207-3.131-11.338,0L330.5,183.85H256H72.15c-4.427,0-8.017,3.589-8.017,8.017s3.589,8.017,8.017,8.017H256h58.466l-64.135,64.135l-56.65,56.65H72.15c-4.427,0-8.017,3.589-8.017,8.017s3.589,8.017,8.017,8.017h105.497l-17.278,17.278c-0.009,0.009-0.017,0.017-0.027,0.027l-0.014,0.014c-0.025,0.025-0.045,0.051-0.069,0.077c-0.159,0.164-0.314,0.332-0.461,0.51c-0.055,0.065-0.1,0.135-0.153,0.202c-0.108,0.14-0.216,0.28-0.315,0.429c-0.065,0.097-0.122,0.199-0.183,0.299c-0.074,0.122-0.151,0.243-0.218,0.37c-0.068,0.128-0.127,0.26-0.188,0.39c-0.049,0.105-0.102,0.207-0.146,0.315c-0.067,0.162-0.124,0.329-0.181,0.495c-0.028,0.082-0.06,0.161-0.086,0.245c-0.064,0.212-0.117,0.426-0.162,0.642c-0.009,0.042-0.022,0.081-0.031,0.123l-0.005,0.025c-0.002,0.01-0.004,0.019-0.005,0.029l-19.862,99.316H72.15c-4.427,0-8.017,3.589-8.017,8.017c0,4.427,3.589,8.017,8.017,8.017h72.641c0.012,0,0.023,0.001,0.036,0.001c0.003,0,0.005,0,0.009,0c0.003,0,0.005,0,0.009,0c0.012,0,0.024-0.001,0.036-0.001h6.276c2.139,0,4.077-0.843,5.514-2.208l35.038-7.008c0.005-0.001,0.01-0.002,0.015-0.003l0.032-0.006l60.415-12.083c0.007-0.001,0.015-0.003,0.023-0.004l0.028-0.005c0.047-0.01,0.091-0.025,0.138-0.035c0.21-0.046,0.419-0.096,0.625-0.158c0.088-0.027,0.171-0.061,0.258-0.09c0.161-0.056,0.324-0.11,0.482-0.175c0.112-0.047,0.219-0.102,0.328-0.153c0.126-0.059,0.253-0.115,0.377-0.182c0.13-0.07,0.253-0.148,0.378-0.223c0.097-0.059,0.197-0.114,0.291-0.177c0.149-0.099,0.29-0.208,0.431-0.316c0.066-0.051,0.136-0.097,0.201-0.152c0.175-0.144,0.341-0.297,0.503-0.455c0.027-0.027,0.057-0.048,0.082-0.075l0.016-0.016c0.009-0.009,0.017-0.016,0.025-0.025l5.309-5.309l110.306-110.306l48.015-48.015l60.465-60.465C483.584,222.743,483.584,217.667,480.454,214.537z M202.669,334.353c0.001-0.001,0.002-0.002,0.003-0.002l58.998-58.998l68-68l15.872,15.873L193.208,375.56l-15.873-15.873L202.669,334.353z M356.878,234.564l18.896,18.896l-69.556,69.556l-55.886,55.886l-26.891,26.891l-18.896-18.896L356.878,234.564z M155.055,455.283l3.774-18.869l15.095,15.095L155.055,455.283z M192.819,447.731l-30.211-30.211l8.314-41.57l16.618,16.618l30.233,30.233l16.618,16.617L192.819,447.731z M360.637,323.016L250.65,433.002l-15.873-15.872l26.891-26.891l55.886-55.886l69.556-69.556l15.872,15.872L360.637,323.016z M414.32,269.332l-21.54-21.54l-30.234-30.233l-21.54-21.541l49.129-49.128l73.314,73.314L414.32,269.332z"/> 
+                                <path d="M394.211,169.096c-3.13-3.131-8.207-3.131-11.337,0l-19.24,19.24c-3.131,3.131-3.131,8.207,0,11.337c1.565,1.565,3.617,2.348,5.668,2.348s4.103-0.782,5.668-2.348l19.24-19.24C397.342,177.302,397.342,172.225,394.211,169.096z"/> 
+                            </g>
+                        </svg>
+                        Subjects
+                    </button>
+
+                    <button data-tab="terms" type="button" class="tab flex items-center gap-2 w-full min-h-[38px] px-3 py-1.5 m-0 bg-transparent border-0 rounded text-left font-normal hover:bg-emerald-900 hover:text-white active:bg-emerald-800 max-[860px]:w-auto max-[860px]:whitespace-nowrap max-[860px]:min-h-[40px] max-[860px]:snap-start font-semibold"> 
+                        <svg class="h-5 w-5 flex-[0_0_20px]" viewBox="0 0 501.333 501.333" fill="currentColor" xmlns="http://www.w3.org/2000/svg"> 
+                            <path d="M498.092,392.533V20.267C498.093,9.6,489.56,0,477.826,0h-454.4C12.759,0,3.16,8.533,3.16,20.267V393.6c0,10.667,8.533,20.267,20.267,20.267h84.267v67.2c0,10.667,8.533,20.267,20.267,20.267c10.667,0,20.267-9.6,20.267-20.267v-67.2h204.8v67.2c0,10.667,8.533,20.267,20.267,20.267s21.333-9.6,20.267-20.267v-67.2h84.267C489.559,413.867,499.159,405.333,498.092,392.533z M457.56,372.267H43.693V41.6H457.56V372.267z"/> 
+                            <path d="M250.626,74.666c-71.467,0-130.133,58.667-130.133,130.133s58.667,130.133,130.133,130.133S380.76,276.267,380.76,204.8S322.093,74.666,250.626,74.666z M250.626,292.266c-49.066,0-88.533-39.467-88.533-88.533S201.56,115.2,250.626,115.2s88.533,40.533,88.533,88.533C339.16,252.8,299.693,292.266,250.626,292.266z"/> 
+                            <path d="M301.826,204.8c0-10.667-8.533-20.267-20.267-20.267h-62.933c-10.667,0-20.267,8.533-20.267,20.267c0,10.667,8.533,20.267,20.267,20.267h62.933C293.293,225.067,302.893,215.467,301.826,204.8z"/> 
+                        </svg> 
+                        Terms
+                    </button>
+
+                    <button data-tab="grading" type="button" class="tab flex items-center gap-2 w-full min-h-[38px] px-3 py-1.5 m-0 bg-transparent border-0 rounded text-left font-normal hover:bg-emerald-900 hover:text-white active:bg-emerald-800 max-[860px]:w-auto max-[860px]:whitespace-nowrap max-[860px]:min-h-[40px] max-[860px]:snap-start font-semibold"> 
+                        <svg class="h-5 w-5 flex-[0_0_20px]" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"> 
+                            <path d="M981.333333 960h-21.333333V576a21.333333 21.333333 0 0 0-42.666667 0v384h-128V213.333333a42.666667 42.666667 0 0 1 42.666667-42.666666h42.666667a42.666667 42.666667 0 0 1 42.666666 42.666666v21.333334a21.333333 21.333333 0 0 0 42.666667 0v-21.333334a85.333333 85.333333 0 0 0-85.333333-85.333333h-42.666667a85.333333 85.333333 0 0 0-85.333333 85.333333v746.666667h-85.333334V426.666667a85.333333 85.333333 0 0 0-85.333333-85.333334h-42.666667a85.333333 85.333333 0 0 0-85.333333 85.333334v533.333333h-85.333333V640a85.333333 85.333333 0 0 0-85.333334-85.333333h-42.666666a85.333333 85.333333 0 0 0-85.333334 85.333333v320H64V42.666667a21.333333 21.333333 0 0 0-42.666667 0v938.666666a21.333333 21.333333 0 0 0 21.333334 21.333334h938.666666a21.333333 21.333333 0 0 0 0-42.666667z m-661.333333 0H192V640a42.666667 42.666667 0 0 1 42.666667-42.666667h42.666666a42.666667 42.666667 0 0 1 42.666667 42.666667z m298.666667 0h-128V426.666667a42.666667 42.666667 0 0 1 42.666666-42.666667h42.666667a42.666667 42.666667 0 0 1 42.666667 42.666667z" fill="currentColor"/> 
+                            <path d="M938.666667 384a21.333333 21.333333 0 0 0-21.333334 21.333333v85.333334a21.333333 21.333333 0 0 0 42.666667 0v-85.333334a21.333333 21.333333 0 0 0-21.333333-21.333333zM958.293333 311.893333a24.533333 24.533333 0 0 0-4.48-7.04l-3.2-2.56a16.213333 16.213333 0 0 0-3.84-1.92L942.933333 298.666667a21.333333 21.333333 0 0 0-12.373333 1.28 19.2 19.2 0 0 0-11.52 11.52 21.333333 21.333333 0 0 0-1.706667 8.533333 21.333333 21.333333 0 0 0 6.186667 15.146667 21.333333 21.333333 0 0 0 7.04 4.48A21.333333 21.333333 0 0 0 938.666667 341.333333a21.333333 21.333333 0 0 0 15.146666-6.186666A22.4 22.4 0 0 0 960 320a21.333333 21.333333 0 0 0-1.706667-8.106667z" fill="currentColor"/> 
+                        </svg> 
+                        Grading 
+                    </button>
+                </div>
+
+                <div class="mb-2 max-[860px]:flex max-[860px]:gap-1 max-[860px]:m-0 max-[860px]:pr-2 max-[860px]:mr-1 max-[860px]:border-r max-[860px]:border-r-emerald-900">
+                    <p class="ml-3 mb-[2px] text-[0.8rem] font-bold max-[860px]:hidden text-zinc-500">People</p>
+                    <button data-tab="teachers" type="button" class="tab flex items-center gap-2 w-full min-h-[38px] px-3 py-1.5 m-0 bg-transparent border-0 rounded text-left font-normal hover:bg-emerald-900 hover:text-white active:bg-emerald-800 max-[860px]:w-auto max-[860px]:whitespace-nowrap max-[860px]:min-h-[40px] max-[860px]:snap-start font-semibold"> 
+                        <svg class="h-5 w-5 flex-[0_0_20px]" viewBox="0 0 1920 1920" xmlns="http://www.w3.org/2000/svg" fill="currentColor"> 
+                            <path d="M640.376 734.118c121.977 0 121.977 112.94 245.083 112.94 58.937 0 89.362-26.5 118.905-53.795l2.013-1.862c3.354-3.104 6.705-6.211 10.094-9.283v64.94c0 155.747-126.607 282.354-282.353 282.354s-282.353-126.607-282.353-282.353v-11.294c25.49-10.364 44.24-26.974 62.816-43.79l3.012-2.727c30.625-27.73 61.743-55.13 122.783-55.13ZM1920-.012V1129.4h-338.824v-112.94h225.883V112.93H112.94v903.53h112.941v112.94H0V-.01h1920ZM1471.85 714.24l-356.33 948.932c-174.268 10.39-448.941 17.957-631.002-48.113l38.4-106.165c130.334 47.435 337.807 53.873 529.807 41.675l132.593-354.635-60.424-15.812c-46.758-12.197-93.854-21.346-141.176-29.138 88.207-72.509 145.694-181.045 145.694-303.925V734.118c0-217.977-177.318-395.294-395.294-395.294-217.977 0-395.294 177.317-395.294 395.294v112.94c0 122.655 57.374 231.078 145.242 303.587-56.019 9.374-111.473 20.894-166.024 36.48-120.734 34.334-205.1 146.371-205.1 272.075v329.11l34.898 14.457C332.273 1879.454 535.115 1920 734.118 1920c180.254 0 348.65-15.925 474.127-44.725 50.371-11.407 90.917-46.983 108.65-95.096l31.849-87.304c14.343-39.19 7.567-81.995-18.41-114.522-12.988-16.49-29.816-28.913-48.565-36.48l295.793-787.878-105.713-39.755Z" fill-rule="evenodd"/> 
+                        </svg> 
+                        Teachers 
+                    </button>
+
+                    <button data-tab="students" type="button" class="tab flex items-center gap-2 w-full min-h-[38px] px-3 py-1.5 m-0 bg-transparent border-0 rounded text-left font-normal hover:bg-emerald-900 hover:text-white active:bg-emerald-800 max-[860px]:w-auto max-[860px]:whitespace-nowrap max-[860px]:min-h-[40px] max-[860px]:snap-start font-semibold"> 
+                        <svg class="h-5 w-5 flex-[0_0_20px]" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" fill="currentColor"> 
+                            <path d="M225.26514,60.20508l-96-32a4.00487,4.00487,0,0,0-2.53028,0l-96,32c-.05713.019-.10815.04809-.16406.06958-.08545.033-.16821.06811-.251.10644a4.04126,4.04126,0,0,0-.415.22535c-.06714.04174-.13575.08007-.20044.12548a3.99,3.99,0,0,0-.47632.39307c-.02027.01953-.0437.0354-.06348.05542a3.97787,3.97787,0,0,0-.44556.53979c-.04077.0586-.07373.12183-.11132.18262a3.99741,3.99741,0,0,0-.23487.43262c-.03613.07837-.06811.15771-.09912.23852a3.96217,3.96217,0,0,0-.144.46412c-.01929.07714-.04126.15234-.05591.2312A3.98077,3.98077,0,0,0,28,64v80a4,4,0,0,0,8,0V69.55005l43.87524,14.625A59.981,59.981,0,0,0,104.272,175.09814a91.80574,91.80574,0,0,0-53.39062,38.71631,3.99985,3.99985,0,1,0,6.70117,4.36914,84.02266,84.02266,0,0,1,140.83447,0,3.99985,3.99985,0,1,0,6.70117-4.36914A91.80619,91.80619,0,0,0,151.728,175.09814a59.981,59.981,0,0,0,24.39673-90.92309l49.14038-16.38013a4.00037,4.00037,0,0,0,0-7.58984ZM180,120A52,52,0,1,1,87.92993,86.85986l38.80493,12.93506a4.00487,4.00487,0,0,0,2.53028,0l38.80493-12.93506A51.85133,51.85133,0,0,1,180,120ZM168.00659,78.44775l-.01294.0044L128,91.7832,44.64893,64,128,36.2168,211.35107,64Z"/> 
+                        </svg> 
+                        Student 
+                    </button>
+
+                    <button data-tab="parents" type="button" class="tab font-semibold flex items-center gap-2 w-full min-h-[38px] px-3 py-1.5 m-0 bg-transparent border-0 rounded text-left font-normal hover:bg-emerald-900 hover:text-white active:bg-emerald-800 max-[860px]:w-auto max-[860px]:whitespace-nowrap max-[860px]:min-h-[40px] max-[860px]:snap-start"> 
+                        <svg class="h-7 w-7 flex-[0_0_20px]" viewBox="0 0 397.665 397.665" xmlns="http://www.w3.org/2000/svg" fill="currentColor"> <path d="M194.461,279.318l-8.884-73.284c-0.599-4.936-5.082-8.456-10.018-7.852c-4.935,0.598-8.45,5.083-7.852,10.018l7.678,63.338h-4.325c-0.135-0.004-0.268-0.004-0.4,0h-60.788c-0.134-0.004-0.267-0.004-0.4,0h-4.318l12.087-99.7c0.598-4.935-2.917-9.42-7.852-10.018c-4.94-0.606-9.419,2.917-10.018,7.852L86.081,279.318c-0.03,0.222-0.052,0.447-0.066,0.674c-0.065,1.058,0.057,2.088,0.339,3.058c0.373,1.285,1.024,2.452,1.885,3.431c0.002,0.002,0.005,0.005,0.007,0.008c0,0,0,0.001,0.001,0.001c0.881,1,1.984,1.809,3.246,2.341c0.006,0.002,0.011,0.005,0.017,0.007h0c0.91,0.383,1.896,0.621,2.929,0.684c0.234,0.016,0.466,0.022,0.698,0.018h7.683l24.943,90.122h-19.457c-4.971,0-9,4.029-9,9s4.029,9,9,9h31.006c0.092,0.003,0.183,0.004,0.275,0.004c0.091,0,0.183-0.001,0.275-0.004h32.37c4.971,0,9-4.029,9-9s-4.029-9-9-9h-19.48l24.959-90.122h7.691c0.227,0.003,0.457-0.002,0.688-0.017c1.045-0.063,2.042-0.304,2.96-0.692c1.259-0.532,2.362-1.34,3.242-2.338c0.001-0.002,0.002-0.003,0.004-0.004c0.001-0.002,0.003-0.004,0.004-0.006c0.861-0.979,1.513-2.146,1.886-3.431c0.282-0.97,0.404-2.001,0.339-3.059C194.514,279.765,194.492,279.541,194.461,279.318z M140.26,357.33l-18.763-67.792h37.538L140.26,357.33z M294.934,256.337c20.194,0,36.624-16.43,36.624-36.624c0-20.195-16.43-36.625-36.624-36.625s-36.624,16.43-36.624,36.625C258.31,239.907,274.739,256.337,294.934,256.337z M294.934,201.088c10.27,0,18.624,8.355,18.624,18.625s-8.354,18.624-18.624,18.624c-10.269,0-18.624-8.354-18.624-18.624S284.665,201.088,294.934,201.088z M359.806,335.908l-20.234-57.065c-1.273-3.592-4.671-5.992-8.482-5.992h-10.708c-0.125-0.002-0.25-0.002-0.376,0h-50.14c-0.127-0.002-0.254-0.002-0.381,0h-16.395l-42.582-129.944c-6.063-18.211-15.34-40.509-33.429-51.559c-0.352-0.225-0.722-0.426-1.109-0.603c-0.971-0.444-1.988-0.701-3.009-0.783c-1.339-0.107-2.663,0.086-3.88,0.543c-1.229,0.458-2.363,1.187-3.307,2.16c-0.713,0.733-1.309,1.599-1.746,2.571c-0.171,0.378-0.313,0.763-0.429,1.152l-31.906,100.122c-1.509,4.735,1.106,9.798,5.843,11.308c4.736,1.507,9.799-1.106,11.308-5.843l27.813-87.28c7.998,9.61,13.246,23.308,16.758,33.856l44.599,136.102c1.212,3.697,4.662,6.197,8.553,6.197h15.98l21.008,88.81h-10.934c-4.971,0-9,4.029-9,9s4.029,9,9,9h22.038c0.088,0.003,0.177,0.004,0.266,0.004c0.005,0.002,0.012,0,0.016,0c0.089,0,0.178-0.001,0.266-0.004h22.037c4.971,0,9-4.029,9-9s-4.029-9-9-9h-10.933l19.973-84.431l16.557,46.694c1.662,4.685,6.807,7.138,11.49,5.475C359.016,345.737,361.467,340.593,359.806,335.908z M294.934,349.566l-13.889-58.716h27.779L294.934,349.566z M140.271,80.108c22.086,0,40.054-17.969,40.054-40.055S162.357,0,140.271,0c-22.086,0-40.055,17.968-40.055,40.054S118.185,80.108,140.271,80.108z M140.271,18c12.161,0,22.054,9.894,22.054,22.054c0,12.161-9.894,22.055-22.054,22.055c-12.161,0-22.055-9.894-22.055-22.055C118.216,27.894,128.11,18,140.271,18z M87.111,148.593l-32.23,96.824c-1.256,3.772-4.769,6.16-8.538,6.16c-0.943,0-1.901-0.149-2.844-0.464c-4.716-1.569-7.267-6.665-5.696-11.382l32.23-96.825c6.086-18.275,15.406-40.664,33.619-51.675c4.223-2.554,9.71-1.227,12.305,2.959l18.817,29.617c2.665,4.195,1.425,9.757-2.771,12.423c-4.195,2.663-9.758,1.425-12.423-2.771l-13.49-21.233C96.836,121.84,90.948,137.07,87.111,148.593z"/> 
+                        </svg> 
+                        Parent 
+                    </button>
+
+                    <button data-tab="promotion" type="button" class="tab font-semibold flex items-center gap-2 w-full min-h-[38px] px-3 py-1.5 m-0 bg-transparent border-0 rounded text-left font-normal hover:bg-emerald-900 hover:text-white active:bg-emerald-800 max-[860px]:w-auto max-[860px]:whitespace-nowrap max-[860px]:min-h-[40px] max-[860px]:snap-start"> 
+                        <svg class="h-5 w-5 flex-[0_0_20px]" viewBox="0 0 426.804 426.803" xmlns="http://www.w3.org/2000/svg" fill="currentColor"> 
+                            <g> 
+                                <g> 
+                                    <g> 
+                                        <path d="M425.314,109.025L377.021,29.18c-1.867-3.087-5.214-4.974-8.822-4.974c-3.607,0-6.953,1.886-8.82,4.974l-48.295,79.846c-1.926,3.184-1.986,7.158-0.158,10.399c1.826,3.242,5.261,5.246,8.98,5.246h16.188v75.504c0,5.694,4.613,10.31,10.31,10.31h43.59c5.695,0,10.311-4.616,10.311-10.31v-75.503h16.189c3.721,0,7.152-2.004,8.979-5.246C427.303,116.184,427.242,112.209,425.314,109.025z"/> 
+                                        <path d="M178.274,28.771c-54.54,0-84.725,28.262-84.174,82.721c0.8,74.585,32.494,119.833,84.174,119.042c0,0,84.13,3.412,84.13-119.042C262.404,57.032,233.982,28.771,178.274,28.771z"/> 
+                                        <path d="M327.084,287.145l-84.064-33.519l-19.686-16.589c-5.199-4.395-12.88-4.069-17.701,0.726l-27.368,27.218l-27.449-27.226c-4.825-4.787-12.494-5.096-17.688-0.717l-19.688,16.589l-84.066,33.521C2.304,297.93,2.324,393.797,0,402.598h356.498C354.178,393.819,354.166,297.917,327.084,287.145z"/> 
+                                    </g> 
+                                </g> 
+                            </g> 
+                        </svg> 
+                        Promotion 
+                    </button>
+                </div>
+
+                <div class="mb-2 max-[860px]:flex max-[860px]:gap-1 max-[860px]:m-0 max-[860px]:pr-2 max-[860px]:mr-1 max-[860px]:border-r max-[860px]:border-r-emerald-900">
+                    <p class="ml-3 mb-[2px] text-[0.8rem] font-bold max-[860px]:hidden text-zinc-500">Every term</p>
+                    <button data-tab="results" type="button" class="tab font-semibold flex items-center gap-2 w-full min-h-[38px] px-3 py-1.5 m-0 bg-transparent border-0 rounded text-left font-normal hover:bg-emerald-900 hover:text-white active:bg-emerald-800 max-[860px]:w-auto max-[860px]:whitespace-nowrap max-[860px]:min-h-[40px] max-[860px]:snap-start"> 
+                        <svg class="h-5 w-5 flex-[0_0_20px]" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"> 
+                            <g id="ICON"> 
+                                <path d="M10,15l-4,0c-0.796,0 -1.559,0.316 -2.121,0.879c-0.563,0.562 -0.879,1.325 -0.879,2.121c-0,2.509 -0,7.081 -0,12c-0,0.552 0.448,1 1,1c0.552,0 1,-0.448 1,-1l-0,-12c-0,-0.265 0.105,-0.52 0.293,-0.707c0.187,-0.188 0.442,-0.293 0.707,-0.293l4,0l-0,21c0,1.657 1.343,3 3,3l39,-0c0.796,-0 1.559,-0.316 2.121,-0.879c0.563,-0.562 0.879,-1.325 0.879,-2.121c0,-3.172 0,-9 0,-9c0,-0.552 -0.448,-1 -1,-1c-0.552,-0 -1,0.448 -1,1l-0,9c0,0.265 -0.105,0.52 -0.293,0.707c-0.187,0.188 -0.442,0.293 -0.707,0.293c-0,-0 -39,0 -39,0c-0.552,-0 -1,-0.448 -1,-1c-0,-0 0,-32 0,-32c0,-0.552 0.448,-1 1,-1c0,0 39,-0 39,-0c0.552,0 1,0.448 1,1c0,0 0,19 0,19c0,0.552 0.448,1 1,1c0.552,-0 1,-0.448 1,-1l0,-8l3,-0c0.265,0 0.52,0.105 0.707,0.293c0.188,0.187 0.293,0.442 0.293,0.707l-0,25l-54,0l-0,-9c-0,-0.552 -0.448,-1 -1,-1c-0.552,-0 -1,0.448 -1,1c-0,5.651 -0,11.154 -0,14c-0,0.796 0.316,1.559 0.879,2.121c0.562,0.563 1.325,0.879 2.121,0.879l4,0c0.552,0 1,-0.448 1,-1c-0,-0.552 -0.448,-1 -1,-1l-4,0c-0.265,-0 -0.52,-0.105 -0.707,-0.293c-0.188,-0.187 -0.293,-0.442 -0.293,-0.707l-0,-3l54,0l-0,3c0,0.265 -0.105,0.52 -0.293,0.707c-0.187,0.188 -0.442,0.293 -0.707,0.293l-44,0c-0.552,0 -1,0.448 -1,1c0,0.552 0.448,1 1,1l12.606,0c-0.16,2.682 -0.855,6.147 -3.417,8l-1.689,0c-0.552,-0 -1,0.448 -1,1c-0,0.552 0.448,1 1,1l21,0c0.552,-0 1,-0.448 1,-1c-0,-0.552 -0.448,-1 -1,-1l-1.689,0c-2.562,-1.854 -3.257,-5.318 -3.417,-8l20.606,0c0.796,-0 1.559,-0.316 2.121,-0.879c0.563,-0.562 0.879,-1.325 0.879,-2.121c-0,-6.028 -0,-23.972 -0,-30c0,-0.796 -0.316,-1.559 -0.879,-2.121c-0.562,-0.563 -1.325,-0.879 -2.121,-0.879l-3,-0l0,-9c-0,-1.657 -1.343,-3 -3,-3l-39,0c-1.657,0 -3,1.343 -3,3l0,9Zm25.394,36l-6.788,0c-0.155,2.531 -0.785,5.68 -2.585,8l11.958,0c-1.8,-2.32 -2.43,-5.47 -2.585,-8Zm-5.962,-19l-0.932,0c-0.552,0 -1,0.448 -1,1c0,0.552 0.448,1 1,1l0.182,0l-0.618,1.649c-0.194,0.517 0.068,1.094 0.585,1.287c0.517,0.194 1.094,-0.068 1.287,-0.585l0.882,-2.351l2.364,0l0.882,2.351c0.193,0.517 0.77,0.779 1.287,0.585c0.517,-0.193 0.779,-0.77 0.585,-1.287l-0.618,-1.649l0.182,0c0.552,0 1,-0.448 1,-1c0,-0.552 -0.448,-1 -1,-1l-0.932,0l-1.632,-4.351c-0.146,-0.39 -0.519,-0.649 -0.936,-0.649c-0.417,-0 -0.79,0.259 -0.936,0.649l-1.632,4.351Zm2.136,0l0.864,0l-0.432,-1.152l-0.432,1.152Zm-16.275,-10.293l2,2c0.39,0.391 1.024,0.391 1.414,0l3.967,-3.966c0.39,-0.391 0.39,-1.024 -0,-1.415c-0.391,-0.39 -1.024,-0.39 -1.415,0l-3.259,3.26c0,-0 -1.293,-1.293 -1.293,-1.293c-0.39,-0.39 -1.024,-0.39 -1.414,-0c-0.39,0.39 -0.39,1.024 -0,1.414Zm11.707,2.293l14,-0c0.552,0 1,-0.448 1,-1c0,-0.552 -0.448,-1 -1,-1l-14,-0c-0.552,0 -1,0.448 -1,1c0,0.552 0.448,1 1,1Zm-0,-4l21,-0c0.552,-0 1,-0.448 1,-1c-0,-0.552 -0.448,-1 -1,-1l-21,-0c-0.552,-0 -1,0.448 -1,1c0,0.552 0.448,1 1,1Zm0,-6l14,-0c0.552,0 1,-0.448 1,-1c0,-0.552 -0.448,-1 -1,-1l-14,-0c-0.552,0 -1,0.448 -1,1c0,0.552 0.448,1 1,1Zm-11.707,-2.293l2,2c0.39,0.391 1.024,0.391 1.414,0l3.967,-3.966c0.39,-0.391 0.39,-1.024 -0,-1.415c-0.391,-0.39 -1.024,-0.39 -1.415,0l-3.259,3.26c0,-0 -1.293,-1.293 -1.293,-1.293c-0.39,-0.39 -1.024,-0.39 -1.414,-0c-0.39,0.39 -0.39,1.024 -0,1.414Zm11.707,-1.707l21,-0c0.552,-0 1,-0.448 1,-1c-0,-0.552 -0.448,-1 -1,-1l-21,-0c-0.552,-0 -1,0.448 -1,1c0,0.552 0.448,1 1,1Z"/> 
+                            </g> 
+                        </svg> 
+                        Results 
+                    </button>
+
+                    <button data-tab="fees" type="button" class="tab font-semibold flex items-center gap-2 w-full min-h-[38px] px-3 py-1.5 m-0 bg-transparent border-0 rounded text-left font-normal hover:bg-emerald-900 hover:text-white active:bg-emerald-800 max-[860px]:w-auto max-[860px]:whitespace-nowrap max-[860px]:min-h-[40px] max-[860px]:snap-start"> 
+                        <svg class="h-5 w-5 flex-[0_0_20px]" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="currentColor"> 
+                            <g> 
+                                <path d="M55.5,15.21H8.5a5.008,5.008,0,0,0-5,5V43.79a5.008,5.008,0,0,0,5,5h47a5.008,5.008,0,0,0,5-5V20.21A5.008,5.008,0,0,0,55.5,15.21Zm3,28.58a3.009,3.009,0,0,1-3,3H8.5a3.009,3.009,0,0,1-3-3V27.4h53Zm0-18.39H5.5V23.32h53Zm0-4.08H5.5V20.21a3.009,3.009,0,0,1,3-3h47a3.009,3.009,0,0,1,3,3Z"/> 
+                                <path d="M48.3,30.49a6.074,6.074,0,0,0-3.58,1.16,5.986,5.986,0,0,0-3.55-1.16,6.1,6.1,0,1,0,3.55,11.03A6.095,6.095,0,1,0,48.3,30.49ZM41.17,40.68a4.1,4.1,0,1,1,4.09-4.1A4.106,4.106,0,0,1,41.17,40.68Zm7.13,0a4.069,4.069,0,0,1-2.14-.61,6.071,6.071,0,0,0,0-6.97,4.092,4.092,0,1,1,2.14,7.58Z"/> 
+                                <path d="M10.611,36.564h8.148a1,1,0,0,0,0-2H10.611a1,1,0,1,0,0,2Z"/> 
+                                <path d="M20.8,38.639H10.611a1,1,0,1,0,0,2H20.8a1,1,0,0,0,0-2Z"/> 
+                            </g> 
+                        </svg> 
+                        Fees 
+                    </button>
+                    
+                    <button data-tab="announcements" type="button" class="tab font-semibold flex items-center gap-2 w-full min-h-[38px] px-3 py-1.5 m-0 bg-transparent border-0 rounded text-left font-normal hover:bg-emerald-900 hover:text-white active:bg-emerald-800 max-[860px]:w-auto max-[860px]:whitespace-nowrap max-[860px]:min-h-[40px] max-[860px]:snap-start"> 
+                        <svg class="h-7 w-7 flex-[0_0_20px]" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M101.682 97.5197C109.977 87.2297 122.685 84.4431 134.97 89.8533C156.179 99.1929 169.981 118.98 169.981 143.521C169.981 248.937 9.86982 171.22 91.9238 93.392" stroke="currentColor" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                            <path d="M165.412 210.025C176.551 238.986 192.545 276.536 188.389 311.859" stroke="currentColor" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                            <path d="M166.443 212.253C167.642 232.605 166.443 293.567 155.387 341.465" stroke="currentColor" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                            <path d="M218.858 197.2C208.926 238.345 200.378 297.202 188.383 311.859" stroke="currentColor" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                            <path d="M220.938 190.969C235.424 179.708 245.713 191.358 229.247 203.433" stroke="currentColor" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                            <path d="M228.73 203.951C244.943 202.64 242.324 216.175 227.172 215.377" stroke="currentColor" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                            <path d="M206.91 133.321C211.658 146.086 220.188 182.231 220.413 183.177" stroke="currentColor" stroke-opacity="0.5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                            <path d="M207.949 131.244C234.932 111.605 262.93 92.9973 290.525 74.1155" stroke="currentColor" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                            <path d="M293.645 75.1538C298.546 103.584 303.119 134.019 311.821 161.365" stroke="currentColor" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                            <path d="M214.184 165.521C246.129 164.854 278.228 161.365 310.262 161.365" stroke="currentColor" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                            <path d="M151.87 175.958C151.064 171.093 150.066 164.915 149.574 160.624" stroke="currentColor" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                            <path d="M151.618 132.316C151.828 130.138 151.033 126.517 150.471 124.588" stroke="currentColor" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                            <path d="M132.676 134.085C132.774 132.316 132.592 129.901 132.396 127.288" stroke="currentColor" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                            <path d="M319.09 75.1553C324.742 69.5792 337.881 61.5808 341.941 58.5356" stroke="currentColor" stroke-opacity="0.5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                            <path d="M334.725 106.501C341.808 103.798 349.432 101.84 356.537 99.7498" stroke="currentColor" stroke-opacity="0.5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                            <path d="M335.707 143.708C342.73 146.275 349.655 146.305 356.999 146.305" stroke="currentColor" stroke-opacity="0.5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                            <path d="M193.928 141.631C180.731 158.383 193.312 166.049 208.47 159.808" stroke="currentColor" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                            <path d="M237.554 172.272C238.206 177.451 234.174 182.79 232.881 186.813" stroke="currentColor" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                            <path d="M78.5293 218.936C90.8485 261.118 97.4655 276.666 97.4655 341.465" stroke="currentColor" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                            <path d="M77.4148 218.936C67.4031 240.991 37.1441 326.551 45.4121 339.237" stroke="currentColor" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/> 
+                        </svg> 
+                        Announcement 
+                    </button>
+                </div>
+
+                <div class="mb-2 max-[860px]:flex max-[860px]:gap-1 max-[860px]:m-0 max-[860px]:pr-2 max-[860px]:mr-1 max-[860px]:border-r  max-[860px]:border-r-0">
+                    <p class="ml-3 mb-[2px] text-[0.8rem] font-bold max-[860px]:hidden text-zinc-500">School</p>
+                    <button data-tab="policies" type="button" class="tab font-semibold flex items-center gap-2 w-full min-h-[38px] px-3 py-1.5 m-0 bg-transparent border-0 rounded text-left font-normal hover:bg-emerald-900 hover:text-white active:bg-emerald-800 max-[860px]:w-auto max-[860px]:whitespace-nowrap max-[860px]:min-h-[40px] max-[860px]:snap-start"><img src="icons/policy-term-and-condition-term-svgrepo-com.svg" class="h-5 w-5 flex-[0_0_20px]">Policies</button>
+                    <button data-tab="account" type="button" class="tab font-semibold flex items-center gap-2 w-full min-h-[38px] px-3 py-1.5 m-0 bg-transparent border-0 rounded text-left font-normal hover:bg-emerald-900 hover:text-white active:bg-emerald-800 max-[860px]:w-auto max-[860px]:whitespace-nowrap max-[860px]:min-h-[40px] max-[860px]:snap-start"><img src="icons/account-avatar-profile-user-11-svgrepo-com.svg" class="h-6 w-6 flex-[0_0_20px]">Account</button>
+                </div>
+            </nav>
+
+            <!--Here will have the dash-content-->
+            <div class="p-[clamp(18px,3.5vw,40px)] max-w-[1020px] w-full min-w-0">
+                <h2 id="page-title" class="text-[clamp(1.6rem,3vw,2.1rem)] mb-[18px] pb-3 border-b-2 border-b-emerald-900">Start here</h2>
+
+                <!--Classes-->
+                <!--Start here-->
+                <section id="tab-start">
+                    <h2 class="mt-0 pt-0 border-t-0 font-bold font-mono text-lg">Welcome</h2>
+                    <p class="mb-[2px] font-semibold text-zinc-500">Follow these steps in order. Each one ticks itself when it is done.</p>
+                    <p id="start-progress"></p>
+                    <ol id="start-steps" class="list-none p-0 mt-4 "></ol>
+                    <!--Js will do that side(the p element and ol element)-->
+
+                    <h2 class="text-base mt-[30px] mb-[8px] pt-[18px] border-t border-solid border-t-[#d8dedb] font-bold">Your school's sign-in link</h2>
+                    <p class="mb-[2px] font-semibold text-zinc-500">Give this link to teachers and parents. Teachers sign in with their email and password. Parents sign in with their phone number and PIN</p>
+                    <p id="school-link-text" class="link-text"></p>
+                    <button id="copy-school-link-btn" type="button" class="bg-emerald-950 hover:bg-emerald-900 text-white font-bold py-2 px-4 rounded mt-4">Copy link</button>
+                    <p id="school-link-note" role="status"></p>
+
+                    <h2 class="text-base mt-[30px] mb-[8px] pt-[18px] border-t border-solid border-t-[#d8dedb] font-bold">At the start of every term</h2>
+                    <ol class="list-decimal list-inside p-0 mt-4 leading-10">
+                        <li>Terms tab: set the new term and click <strong>MAKE CURRENT.</strong></li>
+                        <li>Fees tab: set the fees for the new term, then click <strong>CHARGE STUDENTS FOR THIS TERM.</strong></li>
+                        <li>Teachers tab: check each teacher's classes and subjects, and click <strong>EDIT</strong> to change them.</li>
+                        <li>Announcements: tell parents the reopening date.</li>
+                        <li>Remind teachers to enter their scores before you publish them.</li>
+                        <li>At the start of a new academic year, use the <strong>PROMOTION</strong> tab first to move students up.</li>
+                    </ol>
+
+                    <!--Common problems-->
+                    <div>
+                        <h2 class="text-base mt-[30px] mb-[8px] pt-[18px] border-t border-solid border-t-[#d8dedb] font-bold">Common problems</h2>
+                        <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">A teacher forgot their password</summary><p class="mt-2">Open the teachers tab and click <strong class="font-semibold">RESET PASSWORD</strong> next to their name. A link will be emailed to them so they can choose a new one. If they never receive it, the email address may be wrong. Click <strong class="font-semibold">CHANGE EMAIL</strong> and enter the correct one. (They can also change it from their end)</p></details>
+
+                        <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">A parent forgot their PIN</summary><p class="mt-2">Open the parent tab and click <strong class="font-semibold">RESET PIN</strong> next to the parent. A new PIN appears on screen once, so write it down or copy it, then give it to the parent. The old PIN stops working. (They can also change it from their end)</p></details>
+
+                        <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">How do I move students to the next class?</summary><p class="mt-2">Open the promotion tab once a year, after the last term's results are published and printed. Choose where each class goes next, untick any students who repeat, and click <strong class="font-semibold">PROMOTE STUDENT.</strong> If you make a mistake, click <strong class="font-semibold">UNDO THIS PROMOTION</strong> straight away.</p></details>
+
+                        <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">A parent phone number or a student's name was typed wrongly</summary><p class="mt-2">Open the students tab and click <strong class="font-semibold">EDIT</strong> next to the student. If you change the phone number, open the parent tab afterwards and click <strong class="font-semibold">CREATE LOGINS</strong> so the number a PIN.</p></details>
+
+                        <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">A teacher has left the school</summary><p class="mt-2">Open the teachers tab and click <strong class="font-semibold">DELETE.</strong> They lose all access straiht away. The scores they entries stay on read. (A teacher can be deactivated too! You should you this if the teacher is suspended or on break)</p></details>
+
+                        <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">A teacher has a different class or subject</summary><p class="mt-2">Open the teachers tab, click <strong class="font-semibold">EDIT,</strong> add or remove their classes and subjects, then click <strong class="font-semibold">SAVE CHANGES.</strong></p></details>
+
+                        <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">A score was wrong after results, were published</summary><p class="mt-2">The teacher corrects the score and saves it. Then open the results tab, choose the class and term, and click <strong class="font-semibold">PUBLISH AGAIN (UPDATE).</strong></p></details>
+
+                        <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">A parent cannot see the results</summary><p class="mt-2">Check these in order. (1) Result tab: have the result been published for that class and term? . (2) Fees tab, overview: does the student show <strong class="font-semibold">WITHHELD</strong>? Record the payment, or click <strong class="font-semibold">ALLOW RESULTS.</strong> (3) Is the parent looking at the right term?</p></details>
+
+                        <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">A parent cannot sign in</summary><p class="mt-2">Check that they opened the school link above, typed the same phone number that is on the student's record, and used the PIN the PIN you gave them or the one they changed to. If in doubt, click <strong class="font-semibold">RESET PIN</strong> in the parents tab and give them the new one. (They can change it to their preferred PIN later at their end.)</p></details>
+                    </div>
+                    
+                    <h2 class="text-base mt-[30px] mb-[8px] pt-[18px] border-t border-solid border-t-[#d8dedb] font-bold">Need help?</h2>
+                    <p>Email <a href="mailto:support@schoolportal.com?subject=School-portal-help" class="text-emerald-950 hover:text-emerald-700 underline underline-offset-3">support@schoolportal.com</a>. Please include your school's name, your name, what you were doing, and a screenshot if you can.</p>
+                    <p>Thank you!</p>
+                </section>
+
+                 <!-- This contains the nav's contents-->
+
+                 <!-- classes-->
+                <section id="tab-classes" class="hidden">
+                    <div>
+                        <input id="class-name" type="text" placeholder="eg. JHS 1" aria-label="class name" class="w-4/5 max-md:w-full max-md:mb-2 p-3 rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border focus:border-emerald-800 text-xl border">
+                        <button id="add-class-btn" class="bg-emerald-900 max-md:w-full text-white p-3 rounded hover:bg-emerald-800 ml-2">Add class</button>
+                    </div>
+                    <p id="class-error" role="alert" class="error"></p>
+                    <ul id="class-list" class="list-none p-0 mt-4"></ul>
+                    <p id="empty-message" class="hidden">No class yet. Add your first class.</p>
+                </section>
+
+
+                <!--Subject-->
+                <section id="tab-subjects" class="hidden">
+                    <div>
+                        <input id="subject-name" type="text" placeholder="eg. Science" aria-label="subject name" class="w-4/5 max-md:w-full max-md:mb-2 p-3 rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border focus:border-emerald-800 border text-xl">
+                        <button id="add-subject-btn" class="max-md:w-full bg-emerald-900 text-white p-3 rounded hover:bg-emerald-800 ml-2">Add subject</button>
+                    </div>
+                    <p class="mt-[18px] mb-[6px] font-bold">Which classes take this subject?</p>
+                    <div id="class-checks" class="checks  flex flex-wrap gap-2"></div>
+                    <p id="subject-error" class="error" role="alert"></p>
+                    <ul id="subject-list" class="list-none p-0 mt-4"></ul>
+                    <p id="empty-subjects" class="hidden">No subjects yet. Add your subject above.</p>
+                </section>
+
+
+                <!--terms-->
+                <section id="tab-terms" class="hidden">
+                    <div>
+                        <input type="text" id="term-year" placeholder="Academic year, eg. 2026/2027" aria-label="Academic year" class="w-3/5 p-3 max-md:w-1/2 max-md:mb-2 rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border focus:border-emerald-800 border text-xl">
+                        <select id="term-number" aria-label="Term" class="w-1/4 max-md:w-2/5 p-3 rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border focus:border-emerald-800 ml-2 border text-xl">
+                            <option value="1">Term 1</option>
+                            <option value="2">Term 2</option>
+                            <option value="3">Term 3</option>
+                        </select>
+                        <button id="add-term-btn" class="bg-emerald-900 max-md:w-full text-white p-3 rounded hover:bg-emerald-800 ml-2">Add term</button>
+                    </div>
+                    <p id="term-error" class="error" role="alert"></p>
+                    <ul id="terms-list" class="list-none p-0 mt-4"></ul>
+                    <p id="empty-terms" class="hidden">No terms yet. Add the current term above.</p>
+                </section>
+
+                <!--Teachers-->
+                <section id="tab-teachers" class="hidden">
+                    <div>
+                        <div class="grid grid-cols-[225px_minmax(0,1fr)] items-center gap-x-3 gap-y-3 max-[860px]:grid-cols-1">
+                            <p id="teacher-editing" class="hidden col-span-2 max-[860px]:col-span-1 font-bold text-emerald-800"></p>
+
+                            <label for="teacher-name" class="text-lg font-medium">Full name</label>
+                            <input id="teacher-name" type="text" autocomplete="off" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2">
+
+                            <label for="teacher-email" class="text-lg font-medium">Email (the teacher will sign in with this)</label>
+                            <input type="email" id="teacher-email" autocomplete="off" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2">
+
+                            <label id="teacher-password-label" for="teacher-password" class="text-lg font-medium">Temporary password (at least 8 characters)</label>
+                            <input type="password" id="teacher-password" autocomplete="off" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2 mb-12">
+
+                            <div class="col-span-2 max-[860px]:col-span-1">
+                                <p class="mb-2 text-lg font-medium">Classes and subjects this teacher handles</p>
+
+                                <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_120px] gap-2 max-[860px]:grid-cols-2">
+                                    <select id="assign-class" aria-label="class" class="w-full mb-2 min-w-0 border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2"></select>
+                                    <select id="assign-subject" aria-label="subject" class="w-full mb-2 min-w-0 border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2"></select>
+                                    <button id="add-assign-btn" class="secondary p-2 w-full max-[860px]:col-span-2 border rounded py-2 px-4 hover:bg-zinc-200 bg-white font-bold text-emerald-800" type="button">Add</button>
+                                </div>
+                            </div>
+                            <div id="assign-chips" class="col-span-2 max-[860px]:col-span-1 flex flex-wrap gap-1.5 mt-[10px] mb-1 min-h-2"></div>
+
+                            <div class="col-span-2 max-[860px]:col-span-1 flex flex-wrap gap-2">
+                                <button id="create-teacher-btn" class="bg-emerald-800 text-white hover:bg-emerald-900 focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 font-medium p-2 rounded" type="button">Create teacher</button>
+                                <button id="cancel-edit-btn" class="hidden border rounded py-2 px-4 hover:bg-zinc-200 bg-white font-bold text-emerald-800" type="button">Cancel</button>
+                            </div>
+
+                            <div class="col-span-2 max-[860px]:col-span-1">
+                                <p id="teacher-error" role="alert" class="text-red-600"></p>
+                                <p id="teacher-success" role="status" class="text-emerald-800"></p>
+                            </div>
+                        </div>
+
+                        <ul id="teacher-list" class="list-none p-0 mt-4"></ul>
+                        <p id="empty-teachers" class="text-zinc-500">No teachers yet. Create the first one above.</p>
+                    </div>
+                </section>
+
+                <!--Student-->
+                <section id="tab-students" class="hidden">
+                    <div class="grid grid-cols-[225px_minmax(0,1fr)] items-center gap-x-3 gap-y-3 max-[860px]:grid-cols-1">
+                        <p id="student-editing" class="hidden col-span-2 max-[860px]:col-span-1 font-bold text-emerald-800"></p>
+
+                        <label for="student-name" class="text-lg font-medium">Student's full name</label>
+                        <input id="student-name" type="text" placeholder="eg. John Doe" autocomplete="off" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2">
+
+                        <label for="student-section" class="text-lg font-medium">Student's section/house.</label>
+                        <input type="text" id="student-section" placeholder="eg. Red/..Diamond" autocomplete="off" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2">
+
+                        <label for="student-class" class="text-lg font-medium">Class</label>
+                        <select id="student-class" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2"></select>
+
+                        <label for="parent-name" class="text-lg font-medium">Parent or guardian's name</label>
+                        <input id="parent-name" type="text" placeholder="eg. Jane Doe" autocomplete="off" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2">
+
+                        <label for="parent-phone" class="text-lg font-medium">Parent phone number</label>
+                        <input type="tel" id="parent-phone" placeholder="0537262296" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2">
+
+                        <div class="col-span-2 max-[860px]:col-span-1 flex flex-wrap gap-2 my-5">
+                            <button id="add-student-btn" class="bg-emerald-800 text-white hover:bg-emerald-900 focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 font-medium p-2 rounded" type="button">Add student</button>
+                            <button id="cancel-student-edit-btn" class="hidden border rounded py-2 px-4 hover:bg-zinc-200 bg-white font-bold text-emerald-800" type="button">Cancel</button>
+                        </div>
+
+                        <div class="col-span-2 max-[860px]:col-span-1 mb-5">
+                            <p id="student-error" role="alert" class="text-red-600"></p>
+                            <p id="student-success" role="status" class="text-emerald-800"></p>
+                        </div>
+                    </div>
+
+                    <details class="py-3 px-4 mb-2 border rounded-lg bg-white mb-5">
+                        <summary class="font-semibold">Import many student from file</summary>
+                        <div>
+                            <p class="mb-4 text-zinc-600">Use excel or Google sheets with these 5 columns in the first row: <strong>Name, student_section, class, parent_name, parent_phone</strong>. Then save it as <strong>csv</strong>. The class must match a class you already added.</p>
+                            <button id="template-btn" type="button" class="border rounded py-2 px-4 hover:bg-zinc-200 bg-white font-bold text-emerald-800 mb-4 block">Download template</button>
+
+                            <label for="csv-file" class="block mb-5 font-bold">Choose your csv file</label>
+                            <input type="file" id="csv-file" accept=".csv,text/csv" class="mb-4 border rounded p-2 w-full">
+
+                            <p id="import-summary" role="status"></p>
+                            <div id="import-preview" class=""></div>
+                            <button id="import-btn" type="button" class="hidden border rounded py-2 px-4 hover:bg-zinc-200 bg-white font-bold text-emerald-800">Import student</button>
+                            <p id="import-error" role="alert"></p>
+                        </div>
+                    </details>
+
+                    <div>
+                        <label for="student-filter" class="max-[860px]:m-0  max-[860px]:pt-3 font-bold">Show</label>
+                        <select id="student-filter" class="border rounded p-3"></select>
+                        <span id="student-count"></span>
+                        <ul id="student-list" class="list-none p-0 mt-4"></ul>
+                        <p id="empty-students">No student to show</p>
+                    </div>
+                </section>
+
+                <!--Grading-->
+                <section id="tab-grading" class="hidden">
+                    <div class="">
+                        <p class="text-zinc-500 text-lg">Set how a student's total is made up, and how the total becomes a grade. Match your school's report card.</p>
+                        
+                        <div class="grid grid-cols-2 gap-3 my-3 max-[860px]:grid-cols-1">
+                            <div>
+                                <label for="max-class" class="max-[860px]:m-0  max-[860px]:pt-3 block font-medium mb-2">Class score out of</label>
+                                <input id="max-class" type="number" min="1" max="99" inputmode="numeric" class="w-full p-2 rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border focus:border-emerald-800 border">
+                            </div>
+
+                            <div>
+                                <label for="max-exam" class="max-[860px]:m-0  max-[860px]:pt-3 block font-medium mb-2">Exam score out of</label>
+                                <input id="max-exam" type="number" min="1" max="99" inputmode="numeric" class="w-full p-2 rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border focus:border-emerald-800 border">
+                            </div>
+                        </div>
+                        <p id="grading-total" class="text-zinc-500 text-xl"></p>
+                        <p class="text-zinc-500 text-sm mb-12">The total score is calculated as a weighted average of the class and exam scores.</p>
+
+
+                        <p class="mb-6">Grade bands (The total is out of 100)</p>
+                        <div class="mb-6 flex flex-wrap gap-2">
+                            <button id="preset-letters" type="button" class="border rounded py-2 px-4 hover:bg-zinc-200 bg-white font-bold text-emerald-800">Start from A to F</button>
+                            <button id="preset-numbers" type="button" class="border rounded py-2 px-4 hover:bg-zinc-200 bg-white font-bold text-emerald-800">Start from 1 to 9</button>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <span>From</span><span>Grade</span><span>Remark</span><span></span>
+                        </div>
+                        <div id="band-rows" class="mb-6"></div>
+                        <button id="add-band-btn" type="button" class="border rounded py-2 px-4 hover:bg-zinc-200 bg-white font-bold text-emerald-800 block mb-4">Add a band</button>
+
+                        <button id="save-grading-btn" class="bg-emerald-800 text-white py-2 px-4 rounded hover:bg-emerald-700 focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 max-md:w-full font-bold mb-4">Save Grading</button>
+                        <p id="grading-error" role="alert" class="text-red-600 mb-4"></p>
+                        <p id="grading-success" role="status" class="text-zinc-500 mb-8"></p>
+
+                        <p class="mt-6 font-bold">Try it</p>
+                        <div class="grid grid-cols-2 gap-3 my-3 max-[860px]:grid-cols-1">
+                            <div>
+                                <label for="test-class" class="max-[860px]:m-0  max-[860px]:pt-3 block font-medium mb-2">Class score</label>
+                                <input id="test-class" type="number" min="0" inputmode="decimal" class="w-full p-2 rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border focus:border-emerald-800 border">
+                            </div>
+                            <div>
+                                <label for="test-exam" class="max-[860px]:m-0  max-[860px]:pt-3 block font-medium mb-2">Exam score</label>
+                                <input id="test-exam" type="number" min="0" inputmode="decimal" class="w-full p-2 rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border focus:border-emerald-800 border">
+                            </div>
+                        </div>
+                        <p id="test-result" role="status" class="text-zinc-500 font-semibold mt-5"></p>
+                    </div>
+                </section>
+
+                <!--Parents-->
+                <section id="tab-parents" class="hidden">
+                    <p class="text-zinc-600">Parents sign in with their phone number and PIN. Create the logins here, then give each parent their PIN.</p>
+                    <p id="parent-summary" class="font-semibold my-4"></p>
+                    <button id="create-parents-btn" type="button" class="bg-emerald-800 text-white hover:bg-emerald-900 focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 font-medium p-2 rounded">Create logins</button>
+                    <p id="parent-progress" role="status" class="text-zinc-600 mt-3"></p>
+                    <p id="parent-error" role="alert" class="text-red-600 mt-3"></p>
+
+                    <div id="parent-results" class="hidden mt-6">
+                        <p class="mb-4 text-zinc-600">New logins. Save these now: PINs are shown only once and cannot be looked up later.</p>
+                        <div id="parent-results-table" class="mb-4"></div>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="download-pins-btn" type="button" class="border rounded py-2 px-4 hover:bg-zinc-200 bg-white font-bold text-emerald-800 block mb-4">Download as csv</button>
+                            <button id="copy-pins-btn" type="button" class="border rounded py-2 px-4 hover:bg-zinc-200 bg-white font-bold text-emerald-800 mb-4">Copy as text</button>
+                        </div>
+                        <p id="copy-note" role="status" class="text-emerald-800"></p>
+                    </div>
+
+                    <ul id="parent-list" class="list-none p-0 mt-4"></ul>
+                    <p id="empty-parents" class="text-zinc-600 mt-12 hidden">Add students first. Parents are identified using the phone numbers on the students' records.</p>
+                </section>
+
+                <!--Announcement-->
+                <section id="tab-announcements" class="hidden">
+                    <div class="grid grid-cols-[225px_minmax(0,1fr)] items-center gap-x-3 gap-y-3 max-[860px]:grid-cols-1">
+                        <label for="notice-title" class="text-lg font-medium">Title</label>
+                        <input id="notice-title" type="text" maxlength="200" autocomplete="off" placeholder="eg. School reopens on Monday" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2 mb-4">
+                        <label for="notice-body" class="text-lg font-medium">Message</label>
+                        <textarea id="notice-body" maxlength="1000" rows="4" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2 mb-4"></textarea>
+                        <div class="col-span-2 max-[860px]:col-span-1 grid grid-cols-2 gap-3 my-3 max-[860px]:grid-cols-1">
+                            <div>
+                                <label for="notice-audience" class="text-lg font-medium">Who is it for?</label>
+                                <select id="notice-audience" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2 mb-4">
+                                    <option value="everyone">Everyone</option>
+                                    <option value="parents">Parents only</option>
+                                    <option value="teachers">Teachers only</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="notice-class" class="text-lg font-medium">Which class</label>
+                                <select id="notice-class" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2 mb-4"></select>
+                            </div>
+                        </div>
+                        <button id="post-notice-btn" type="button" class="bg-emerald-800 text-white py-2 px-4 rounded hover:bg-emerald-900 focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2">
+                            Post announcement
+                        </button>
+                        <p id="notice-error" role="alert" class="text-red-600"></p>
+                        <p id="notice-success" role="status" class="text-emerald-800"></p>
+                    </div>
+
+                    <ul id="notice-list" class="list-none p-0 mt-4"></ul>
+                    <p id="empty-notice" class="text-zinc-500">No announcement yet.</p>
+                </section>
+
+<!--RESULTS-->
+<section id="tab-results" class="hidden">
+    <p class="text-zinc-600 font-medium">Check that every teacher has entered scores, then publish. Parents see results only after you publish them.</p>
+    <div class="grid grid-cols-2 gap-3 my-3 max-[860px]:grid-cols-1 mt-12">
+        <div>
+            <label for="res-class" class="max-[860px]:m-0  max-[860px]:pt-3 block font-medium mb-2">Class</label>
+            <select id="res-class" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2"></select>
+        </div>
+        <div>
+            <label for="res-term" class="max-[860px]:m-0  max-[860px]:pt-3 block font-medium mb-2">Term</label>
+            <select id="res-term" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2"></select>
+        </div>
+    </div>
+
+    <p id="res-status" class="font-semibold my-4"></p>
+
+    <h2 class="font-bold text-lg mt-6 mb-2">Scores entered</h2>
+    <div id="res-completeness"></div>
+
+    <h2 class="font-bold text-lg mt-8 mb-2">Preview</h2>
+    <div id="res-preview" class="mb-6"></div>
+
+    <div class="flex flex-wrap gap-2">
+        <button id="publish-btn" type="button" class="hidden bg-emerald-800 text-white py-2 px-4 rounded hover:bg-emerald-900 focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2">Publish results</button>
+        <button id="unpublish-btn" type="button" class="hidden bg-zinc-600 text-white py-2 px-4 rounded hover:bg-zinc-700 focus:outline focus:outline-2 focus:outline-zinc-600 focus:outline-offset-2">Unpublish</button>
+        <button id="print-card-btn" type="button" class="bg-blue-800 text-white py-2 px-4 rounded hover:bg-blue-900 focus:outline focus:outline-2 focus:outline-blue-800 focus:outline-offset-2">Print report cards</button>
+    </div>
+    <div class="mt-4">
+        <p id="res-error" role="alert" class="text-red-600"></p>
+        <p id="res-success" role="status" class="text-emerald-800"></p>
+    </div>
+</section>
+
+<!--FEES-->
+<section id="tab-fees" class="hidden">
+    <h2 class="text-[1.15rem] mt-[30px] mx-0 mb-[8px] pt-[18px] font-semibold">Rule for results</h2>
+    <label class="flex items-center gap-[10px] font-normal my-[6px]"> <input type="checkbox" id="hide-owing" class="w-[20px] min-w-[20px] min-h-[20px] h-[20px] accent-emerald-800 flex-[0_0_20px]"> Hide a student's results while any fees are owing.</label>
+    <p class="text-zinc-500">You can still allow results for one student in the overview at the bottom.</p>
+    <p id="rule-note" role="status" class="text-emerald-800 mt-2"></p>
+
+    <h2 class="text-[1.15rem] mt-[30px] mx-0 mb-[8px] pt-[18px] font-bold">1. Set the fees for a term</h2>
+    <label for="fee-term" class="block font-medium mb-2">Term</label>
+    <select id="fee-term" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2 mb-4"></select>
+    <div id="fee-class-rows" class="grid grid-cols-[225px_minmax(0,1fr)] items-center gap-x-3 gap-y-3 max-[860px]:grid-cols-1"></div>
+
+    <div class="flex flex-wrap gap-2 my-4">
+        <button id="save-fee-btn" type="button" class="bg-emerald-800 text-white hover:bg-emerald-900 focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 font-medium p-2 rounded">Save fees</button>
+        <button id="bill-btn" type="button" class="border rounded py-2 px-4 hover:bg-zinc-200 bg-white font-bold text-emerald-800">Charge students for this term</button>
+    </div>
+    <p id="bill-note" class="text-zinc-600"></p>
+    <p id="fee-error" role="alert" class="text-red-600"></p>
+    <p id="fee-success" role="status" class="text-emerald-800"></p>
+
+
+    <h2 class="text-[1.15rem] mt-[30px] mx-0 mb-[8px] pt-[18px] font-bold">2. Record payment</h2>
+    <p class="text-zinc-500 mb-3">Search for a student by name, parent name or phone number, or choose their class below.</p>
+
+    <div class="mb-3 relative">
+        <label for="pay-search" class="block font-medium mb-1.5">Quick find student</label>
+        <input id="pay-search" type="search" autocomplete="off" placeholder="Type student name, parent name, or phone (e.g. Ama or 024...)" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2.5 bg-white">
+        <ul id="pay-search-results" class="hidden list-none p-0 mt-1 border rounded-lg bg-white shadow-md max-h-60 overflow-y-auto divide-y divide-zinc-100"></ul>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 max-[860px]:grid-cols-1">
+        <div>
+            <label for="pay-class" class="block font-medium mb-2">Class</label>
+            <select id="pay-class" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2"></select>
+        </div>
+        <div>
+            <label for="pay-student" class="block font-medium mb-2">Student</label>
+            <select id="pay-student" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2"></select>
+        </div>
+    </div>
+
+    <div id="pay-student-card" class="my-4"></div>
+    <p id="pay-hint" class="hidden text-zinc-600 font-semibold my-3"></p>
+
+    <div class="grid grid-cols-2 gap-3 max-[860px]:grid-cols-1">
+        <div>
+            <label for="pay-amount" class="block font-medium mb-2">Amount paid (GH&#8373;)</label>
+            <input id="pay-amount" type="number" min="0" step="0.01" inputmode="decimal" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2">
+        </div>
+        <div>
+            <label for="pay-date" class="block font-medium mb-2">Date</label>
+            <input id="pay-date" type="date" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2">
+        </div>
+        <div>
+            <label for="pay-method" class="block font-medium mb-2">Paid by</label>
+            <select id="pay-method" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2">
+                <option value="cash">Cash</option>
+                <option value="mobile_money">Mobile money</option>
+                <option value="bank">Bank</option>
+                <option value="cheque">Cheque</option>
+            </select>
+        </div>
+        <div>
+            <label for="pay-receipt" class="block font-medium mb-2">Receipt number</label>
+            <input id="pay-receipt" type="text" autocomplete="off" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2">
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <label for="pay-note" class="block font-medium mb-2">Note (optional)</label>
+        <input id="pay-note" type="text" maxlength="500" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2">
+    </div>
+
+    <button id="record-pay-btn" type="button" class="bg-emerald-800 text-white hover:bg-emerald-900 focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 font-medium p-2 rounded my-4">Record payment</button>
+    <p id="pay-error" role="alert" class="text-red-600"></p>
+    <p id="pay-success" role="status" class="text-emerald-800"></p>
+
+
+    <h2 class="text-[1.15rem] mt-[30px] mx-0 mb-[8px] pt-[18px] font-bold">3. Fee overview</h2>
+    <div class="max-w-sm">
+        <label for="ov-class" class="block font-medium mb-2">Show</label>
+        <select id="ov-class" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2"></select>
+    </div>
+    <div class="flex flex-wrap items-center gap-3 my-3">
+        <label class="flex items-center gap-[10px] font-normal"><input type="checkbox" id="ov-owing" class="w-[20px] min-w-[20px] min-h-[20px] h-[20px] accent-emerald-800 flex-[0_0_20px]"> Owing only</label>
+        <button id="ov-csv-btn" type="button" class="border rounded py-2 px-4 hover:bg-zinc-200 bg-white font-bold text-emerald-800">Download CSV</button>
+    </div>
+    <p id="ov-error" role="alert" class="text-red-600"></p>
+    <p class="text-zinc-500 text-sm mb-2">Swipe sideways to see more columns. Balances count every term.</p>
+    <div id="fee-overview"></div>
+</section>
+
+                <!--Promotion-->
+                <section id="tab-promotion" class="hidden">
+                    <p class="text-zinc-600 mb-4">Use this once a year, after the last term's results are published and printed. It moves students up to their next class together. Nothing moves until you press Promote.</p>
+
+                    <h2 class="font-bold text-lg">1. Where does each class go next?</h2>
+                    <div id="promo-map" class="mb-4"></div>
+                    <p id="promo-map-error" role="alert"></p>
+                    <p id="promo-map-success" role="status"></p>
+
+                    <h2 class="font-bold text-lg mb-4 mt-6">2. Choose who moves up</h2>
+                    <p class="text-zinc-600 mb-4">Everyone is ticked. Untick the students who repeat the year.</p>
+                    <div id="promo-preview"></div>
+                    <p id="promo-summary"></p>
+                    <button id="promote-btn" type="button" class="bg-emerald-800 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded my-4">Promote students</button>
+                    <p id="promo-error" role="alert"></p>
+                    <p id="promo-success" role="status"></p>
+
+                    <h2 class="font-bold text-lg my-4">Last promotion</h2>
+                    <div id="promo-history"></div>
+                </section>
+
+                <!--POLICIES-->
+                <section id="tab-policies" class="hidden">
+                    <p class="text-zinc-600 mb-4">Parents and teachers can read these on their own screens. Change the wording to match your school, then click Save. The starter wording is only a guide.</p>
+                    <details class="py-3 px-4 mb-2 border rounded-lg bg-white mb-5">
+                        <summary class="font-semibold">Terms of use accepted by your school.</summary>
+                        <div id="policy-terms"></div>
+                    </details>
+
+                    <div class="grid grid-cols-[225px_minmax(0,1fr)] items-center gap-x-3 gap-y-3 max-[860px]:grid-cols-1">
+                        <label for="policy-fees" class="text-lg font-medium">Fees policy (shown to parents)</label>
+                        <textarea id="policy-fees" rows="5" maxlength="3000" class="w-full p-2 rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border focus:border-emerald-800 border"></textarea>
+                        <label for="policy-results" class="text-lg font-medium">Results policy (shown to parents)</label>
+                        <textarea id="policy-results" rows="5" maxlength="3000" class="w-full p-2 rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border focus:border-emerald-800 border"></textarea>
+                        <label for="policy-privacy" class="text-lg font-medium">Privacy notice (shown to parents and teachers)</label>
+                        <textarea id="policy-privacy" rows="5" maxlength="3000" class="w-full p-2 rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border focus:border-emerald-800 border"></textarea>
+                        <label for="policy-staff" class="text-lg font-medium">Rules for teachers (shown to teachers)</label>
+                        <textarea id="policy-staff" rows="5" maxlength="3000" class="w-full p-2 rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border focus:border-emerald-800 border"></textarea>
+                        <div class="col-span-2 max-[860px]:col-span-1 flex flex-wrap gap-2 my-4">
+                            <button id="save-policies-btn" type="button" class="bg-emerald-800 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded">Save policies</button>
+                            <button id="restore-policies-btn" type="button" class="border rounded py-2 px-4 hover:bg-zinc-200 bg-white font-bold text-emerald-800">Restore starter wording</button>
+                        </div>
+                        <div class="col-span-2 max-[860px]:col-span-1">
+                            <p id="policy-error" role="alert" class="text-red-600"></p>
+                            <p id="policy-success" role="status" class="text-emerald-800"></p>
+                        </div>
+                    </div>
+                </section>
+
+                <!--ACCOUNT-->
+                <section id="tab-account" class="hidden">
+                    <h2 class="text-[1.15rem] mt-[30px] mx-0 mb-[8px] pt-[18px] font-bold">Change my password</h2>
+                    <div id="admin-password-form"></div>
+
+                    <h2 class="text-[1.15rem] mt-[30px] mx-0 mb-[8px] pt-[18px] font-bold">School administrators</h2>
+                    <p class="text-zinc-600">An administrator can manage everything in this system. Add the people who will run it, and give them the email and temporary password. They can change the password themselves after signing in.</p>
+                    <div class="grid grid-cols-[225px_minmax(0,1fr)] items-center gap-x-3 gap-y-3 max-[860px]:grid-cols-1 mt-12">
+                        <label for="admin-name" class="text-lg font-medium">Full name</label>
+                        <input id="admin-name" type="text" autocomplete="off" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2">
+                        <label for="admin-email" class="text-lg font-medium">Email</label>
+                        <input id="admin-email" type="email" autocomplete="off" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2">
+                        <label for="admin-password" class="text-lg font-medium">Temporary password (at least 6 characters)</label>
+                        <input id="admin-password" type="password" autocomplete="off" class="w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2">
+                        <button id="create-admin-btn" type="button" class="bg-emerald-800 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded my-4">Add administrator</button>
+                    </div>
+                    <p id="admin-error" role="alert"></p>
+                    <p id="admin-success" role="status"></p>
+                    <ul id="admin-list" class="list-none p-0 mt-4"></ul>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!--TERMS SCREEN-->
+    <main id="terms-screen" class="hidden min-h-screen py-8 px-4">
+        <div class="max-w-[820px] w-full mx-auto bg-white border border-zinc-200 rounded-2xl overflow-hidden shadow-[6px_6px_0_rgba(0,0,0,0.22)]">
+            <header class="bg-emerald-900 text-white border-b-4 border-b-amber-400 px-[clamp(18px,3.5vw,36px)] py-4 flex items-center gap-2.5">
+                <img src="icons/school-svgrepo-com.svg" alt="" class="w-5 h-5">
+                <strong id="terms-school" class="text-white font-bold text-lg">School Portal</strong>
+            </header>
+            <div class="p-[clamp(18px,3.5vw,36px)]">
+                <h1 class="text-2xl font-bold mb-2">Terms of use</h1>
+                <p class="text-zinc-600 mb-4">Please read these terms and accept them on behalf of your school before you continue.</p>
+                <div id="terms-body" class="border rounded-lg p-4 mb-4 bg-[#f3f5f4] max-h-[55vh] overflow-y-auto"></div>
+                <label class="flex items-start gap-2.5 my-4 cursor-pointer">
+                    <input type="checkbox" id="terms-check" class="w-[20px] min-w-[20px] h-[20px] mt-1 accent-emerald-800">
+                    <span>I have read these terms and I accept them on behalf of the school.</span>
+                </label>
+
+                <div class="flex flex-wrap gap-2 mt-4">
+                    <button id="terms-accept-btn" type="button" class="bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-2 px-4 rounded">Accept and continue</button>
+                    <button id="terms-logout" type="button" class="border rounded py-2 px-4 hover:bg-zinc-200 bg-white font-bold text-emerald-800">Sign out</button>
+                </div>
+                <p id="terms-error" role="alert" class="text-red-600 mt-3"></p>
+            </div>
+        </div>
+    </main>
+
+    <!--PLATFORM OWNER-->
+    <main id="super-screen" class="hidden min-h-screen py-8 px-4">
+        <div class="max-w-[780px] w-full mx-auto bg-white border border-zinc-200 rounded-2xl shadow-sm p-[clamp(22px,4vw,38px)]">
+            <header class="flex items-center justify-between gap-3 pb-5 mb-6 border-b border-zinc-200">
+                <h1 class="text-2xl font-bold text-zinc-900">Platform owner</h1>
+                <button id="super-logout" type="button" class="border border-zinc-300 rounded-lg py-2 px-4 bg-white hover:bg-zinc-100 text-zinc-800 text-sm font-semibold transition-colors">Sign out</button>
+            </header>
+
+            <section>
+                <h2 class="text-base font-bold text-zinc-900 mb-1">Schools</h2>
+                <p id="school-count" class="text-sm text-zinc-500 mb-4"></p>
+                <ul id="school-list" class="list-none p-0 divide-y divide-zinc-200"></ul>
+                <p id="school-error" role="alert" class="text-sm text-red-600 font-medium mt-3"></p>
+                <p id="school-note" role="status" class="text-sm text-emerald-800 font-medium mt-3"></p>
+            </section>
+
+            <section class="mt-8 pt-6 border-t border-zinc-200">
+                <h2 class="text-base font-bold text-zinc-900 mb-4">Add a school</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label for="school-name" class="block text-sm font-semibold text-zinc-800 mb-1.5">School name</label>
+                        <input id="school-name" type="text" autocomplete="off" class="w-full border border-zinc-300 rounded-lg px-3.5 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-emerald-800">
+                    </div>
+                    <div>
+                        <label for="school-slug" class="block text-sm font-semibold text-zinc-800 mb-1.5">School code (letters, numbers and hyphens, used in the school's link)</label>
+                        <input id="school-slug" type="text" autocomplete="off" placeholder="e.g. kings-academy" class="w-full border border-zinc-300 rounded-lg px-3.5 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-emerald-800">
+                    </div>
+                    <div>
+                        <label for="school-admin-name" class="block text-sm font-semibold text-zinc-800 mb-1.5">School administrator's name</label>
+                        <input id="school-admin-name" type="text" autocomplete="off" class="w-full border border-zinc-300 rounded-lg px-3.5 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-emerald-800">
+                    </div>
+                    <div>
+                        <label for="school-admin-email" class="block text-sm font-semibold text-zinc-800 mb-1.5">School administrator's email</label>
+                        <input id="school-admin-email" type="email" autocomplete="off" class="w-full border border-zinc-300 rounded-lg px-3.5 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-emerald-800">
+                    </div>
+                    <div>
+                        <label for="school-admin-password" class="block text-sm font-semibold text-zinc-800 mb-1.5">Temporary password (at least 8 characters)</label>
+                        <input id="school-admin-password" type="password" autocomplete="off" class="w-full border border-zinc-300 rounded-lg px-3.5 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-emerald-800">
+                    </div>
+                    <div class="pt-1">
+                        <button id="create-school-btn" type="button" class="bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-sm py-2.5 px-5 rounded-lg transition-colors">Add school</button>
+                    </div>
+                    <div>
+                        <p id="school-add-error" class="text-sm text-red-600 font-medium" role="alert"></p>
+                        <p id="school-add-success" class="text-sm text-emerald-800 font-medium" role="status"></p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-8 pt-6 border-t border-zinc-200">
+                <h2 class="text-base font-bold text-zinc-900 mb-1">Terms of use for schools</h2>
+                <p id="terms-version" class="text-sm text-zinc-500 mb-3"></p>
+                <textarea id="terms-text" rows="12" maxlength="12000" class="w-full border border-zinc-300 rounded-lg p-3.5 text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-emerald-800 mb-3"></textarea>
+                <div class="flex flex-wrap gap-2">
+                    <button id="save-terms-btn" type="button" class="bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-sm py-2.5 px-5 rounded-lg transition-colors">Save new version</button>
+                </div>
+                <p id="terms-save-error" role="alert" class="text-sm text-red-600 font-medium mt-2"></p>
+                <p id="terms-save-success" role="status" class="text-sm text-emerald-800 font-medium mt-2"></p>
+            </section>
+
+            <section class="mt-8 pt-6 border-t border-zinc-200">
+                <h2 class="text-base font-bold text-zinc-900 mb-2">Change my password</h2>
+                <div id="super-password-form"></div>
+            </section>
+        </div>
+    </main>
+
+    <!--Teacher's screen-->
+    <main id="teacher-screen" class="hidden min-h-screen py-8 px-4">
+        <div class="max-w-[920px] w-full mx-auto bg-white border border-zinc-200 rounded-2xl shadow-sm overflow-hidden">
+            <header class="bg-emerald-900 text-white border-b-4 border-b-amber-400 px-[clamp(20px,4vw,38px)] py-5 flex items-center justify-between gap-4 flex-wrap">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 mb-1">
+                        <img src="icons/school-svgrepo-com.svg" alt="" class="w-5 h-5">
+                        <span id="teacher-school-name" class="text-white font-bold text-lg">School Portal</span>
+                        <span class="text-amber-300 text-xs font-bold uppercase tracking-wider">· Teacher Portal</span>
+                    </div>
+                    <h1 id="teacher-welcome" class="text-xl font-semibold text-white/95 overflow-hidden text-ellipsis whitespace-nowrap">Welcome</h1>
+                </div>
+                <button id="teacher-logout" type="button" class="border border-white/80 rounded-lg py-2 px-4 bg-emerald-950/40 hover:bg-white hover:text-emerald-900 text-white text-sm font-semibold transition-colors">Sign out</button>
+            </header>
+
+            <div class="p-[clamp(20px,4vw,38px)]">
+                <div id="teacher-notices" class="mb-6"></div>
+
+                <section class="pt-4 border-t border-zinc-200">
+                    <h2 class="text-base font-bold text-zinc-900 mb-3">Enter student scores</h2>
+
+                    <p id="teacher-empty" class="hidden text-sm text-zinc-600 bg-zinc-50 border border-zinc-200 rounded-xl p-4">No classes have been assigned to you yet. Ask the school admin.</p>
+
+                    <div id="score-section">
+                        <div id="score-controls" class="grid grid-cols-2 gap-4 my-3 max-[860px]:grid-cols-1">
+                            <div>
+                                <label for="score-assignment" class="block text-sm font-semibold text-zinc-800 mb-1.5">Class and subject</label>
+                                <select id="score-assignment" class="w-full border border-zinc-300 rounded-lg px-3.5 py-2.5 text-base bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-emerald-800"></select>
+                            </div>
+
+                            <div>
+                                <label for="score-term" class="block text-sm font-semibold text-zinc-800 mb-1.5">Term</label>
+                                <select id="score-term" class="w-full border border-zinc-300 rounded-lg px-3.5 py-2.5 text-base bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-emerald-800"></select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p id="score-hint" class="text-sm text-zinc-600 bg-zinc-50 border border-zinc-200 rounded-lg px-3.5 py-2.5 my-4"></p>
+                    <div id="score-table-wrap"></div>
+                    <button id="save-scores-btn" type="button" class="hidden bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-sm py-2.5 px-5 rounded-lg my-4 transition-colors">Save scores</button>
+                    <div>
+                        <p id="score-error" role="alert" class="text-sm text-red-600 font-medium"></p>
+                        <p id="score-success" role="status" class="text-sm text-emerald-800 font-medium"></p>
+                    </div>
+                </section>
+
+                <div id="teacher-policies" class="mt-8 pt-6 border-t border-zinc-200"></div>
+
+                <details class="py-3.5 px-4 border border-zinc-200 rounded-xl bg-zinc-50/60 mt-6">
+                    <summary class="font-semibold text-base text-zinc-900 cursor-pointer">Change my password</summary>
+                    <div id="teacher-password-form"></div>
+                </details>
+            </div>
+        </div>
+    </main>
+
+    <!--PARENT SCREEN-->
+    <main id="parent-screen" class="hidden min-h-screen py-8 px-4">
+        <div class="max-w-[920px] w-full mx-auto bg-white border border-zinc-200 rounded-2xl shadow-sm overflow-hidden">
+            <header class="bg-emerald-900 text-white border-b-4 border-b-amber-400 px-[clamp(20px,4vw,38px)] py-5 flex items-center justify-between gap-4 flex-wrap">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 mb-1">
+                        <img src="icons/school-svgrepo-com.svg" alt="" class="w-5 h-5">
+                        <span id="parent-school-name" class="text-white font-bold text-lg">School Portal</span>
+                        <span class="text-amber-300 text-xs font-bold uppercase tracking-wider">· Parent &amp; Guardian Portal</span>
+                    </div>
+                    <h1 id="parent-welcome" class="text-xl font-semibold text-white/95 overflow-hidden text-ellipsis whitespace-nowrap">Welcome</h1>
+                </div>
+                <button id="parent-logout" type="button" class="border border-white/80 rounded-lg py-2 px-4 bg-emerald-950/40 hover:bg-white hover:text-emerald-900 text-white text-sm font-semibold transition-colors">Sign out</button>
+            </header>
+
+            <div class="p-[clamp(20px,4vw,38px)]">
+                <div id="parent-notices" class="mb-6"></div>
+
+                <section class="pt-4 border-t border-zinc-200">
+                    <h2 class="text-base font-bold text-zinc-900 mb-3">Results &amp; fee statements</h2>
+                    <div id="parent-term-wrap" class="max-w-sm">
+                        <label for="parent-term" class="block text-sm font-semibold text-zinc-800 mb-1.5">Term</label>
+                        <select id="parent-term" class="w-full border border-zinc-300 rounded-lg px-3.5 py-2.5 text-base bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-emerald-800"></select>
+                    </div>
+                    <p id="parent-hint" class="text-sm text-zinc-500 mt-2 mb-4"></p>
+                    <p id="children-error" role="alert" class="text-sm text-red-600 font-medium"></p>
+
+                    <div id="children-results" class="mt-4"></div>
+                </section>
+
+                <div id="parent-policies" class="mt-8 pt-6 border-t border-zinc-200"></div>
+
+                <details class="py-3.5 px-4 border border-zinc-200 rounded-xl bg-zinc-50/60 mt-6">
+                    <summary class="font-semibold text-base text-zinc-900 cursor-pointer">Change my PIN</summary>
+                    <div id="parent-password-form"></div>
+                </details>
+            </div>
+        </div>
+    </main>
+
+    <div id="print-area" aria-hidden="true"></div>
+    <script src="js/script.js"></script>
+    <script src="js/classes.js"></script>
+    <script src="js/subjects.js"></script>
+    <script src="js/terms.js"></script>
+    <script src="js/grading.js"></script>
+    <script src="js/teachers.js"></script>
+    <script src="js/students.js"></script>
+    <script src="js/parents.js"></script>
+    <script src="js/scores.js"></script>
+    <script src="js/notices.js"></script>
+    <script src="js/results.js"></script>
+    <script src="js/fees.js"></script>
+    <script src="js/policies.js"></script>
+    <script src="js/parentPortal.js"></script>
+    <script src="js/account.js"></script>
+    <script src="js/owner.js"></script>
+</body> 
+</html>
