@@ -1,6 +1,4 @@
 // FEES TAB (admin)
-// Uses API_URL from script.js (loaded first)
-
 (function () {
 
     const $ = (id) => document.getElementById(id);

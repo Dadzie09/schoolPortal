@@ -57,7 +57,7 @@ async function getBalance(schoolId, studentId) {
 }
 
 
-// ---------- THE RESULTS RULE ----------
+//THE RESULTS RULE
 
 router.get('/settings', async (req, res) => {
     try {
@@ -94,7 +94,7 @@ router.put('/settings', async (req, res) => {
 });
 
 
-// ---------- FEES FOR A TERM ----------
+//FEES FOR A TERM
 
 router.get('/', async (req, res) => {
     const termId = positiveInt(req.query.termId);
@@ -232,7 +232,7 @@ router.put('/', async (req, res) => {
 });
 
 
-// ---------- CHARGE STUDENTS FOR A TERM ----------
+//CHARGE STUDENTS FOR A TERM
 
 router.post('/charge', async (req, res) => {
     const termId = positiveInt(req.body.termId);
@@ -274,7 +274,7 @@ router.post('/charge', async (req, res) => {
 });
 
 
-// ---------- PAYMENTS ----------
+//PAYMENTS
 
 router.get('/balance', async (req, res) => {
     const studentId = positiveInt(req.query.studentId);
@@ -345,7 +345,7 @@ router.post('/payments', async (req, res) => {
         return res.status(400).json({ message: 'Enter an amount above 0, with at most 2 decimals.' });
     }
 
-    // A real date that is not in the future
+    // Validate date in YYYY-MM-DD format and not in the future
     const parsed = new Date(date + 'T00:00:00Z');
 
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(parsed.getTime()) ||
@@ -473,7 +473,7 @@ router.get('/payments', async (req, res) => {
 });
 
 
-// ---------- OVERVIEW ----------
+//OVERVIEW
 
 router.get('/overview', async (req, res) => {
     const termId = positiveInt(req.query.termId);
@@ -551,7 +551,7 @@ router.get('/overview', async (req, res) => {
 });
 
 
-// ---------- ALLOW OR WITHHOLD RESULTS FOR ONE STUDENT ----------
+//ALLOW OR WITHHOLD RESULTS FOR ONE STUDENT
 
 router.put('/releases', async (req, res) => {
     const studentId = positiveInt(req.body.studentId);

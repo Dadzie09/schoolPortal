@@ -1,7 +1,4 @@
-// ==========================================
 // SCREENS AND ELEMENTS
-// ==========================================
-
 const loginScreen = document.getElementById("login-screen");
 const dashboardScreen = document.getElementById("dashboard-screen");
 const teacherScreen = document.getElementById("teacher-screen");
@@ -46,10 +43,7 @@ const teacherWelcome = document.getElementById("teacher-welcome");
 const parentWelcome = document.getElementById("parent-welcome");
 
 
-// ==========================================
 // SETTINGS
-// ==========================================
-
 const API_URL =
     window.location.protocol === "file:" ||
     window.location.hostname === "localhost" ||
@@ -67,9 +61,7 @@ let LOGIN_SCHOOL =
 let schoolName = "";
 
 
-// ==========================================
 // PHONE NUMBER CLEANING
-// ==========================================
 
 function cleanPhone(value) {
 
@@ -80,10 +72,7 @@ function cleanPhone(value) {
 }
 
 
-// ==========================================
 // SHOW SCREEN FUNCTION
-// ==========================================
-
 function showScreen(screen) {
 
     [
@@ -105,10 +94,7 @@ function showScreen(screen) {
 }
 
 
-// ==========================================
 // SCHOOL LOOKUP
-// ==========================================
-
 async function findSchool(code) {
 
     const response = await fetch(
@@ -126,10 +112,7 @@ async function findSchool(code) {
 }
 
 
-// ==========================================
 // DISPLAY SCHOOL INFORMATION
-// ==========================================
-
 function getSchoolSignInLink() {
     if (!LOGIN_SCHOOL) {
         return "";
@@ -181,11 +164,7 @@ function displaySchool(school) {
 
 }
 
-
-// ==========================================
 // OPEN LOGIN
-// ==========================================
-
 function openRoleLogin(role) {
 
     loginMode = role;
@@ -254,9 +233,7 @@ function openRoleLogin(role) {
 }
 
 
-// ==========================================
 // ENTER THE APP AFTER SIGN IN (OR AFTER REFRESH)
-// ==========================================
 
 function enterApp(user, terms) {
 
@@ -297,8 +274,6 @@ function enterApp(user, terms) {
 
         showScreen(teacherScreen);
 
-        // scores.js and notices.js assign these after this file loads.
-        // On a fresh sign-in they already exist. On refresh, startPortal
         // waits for the network, so they exist by the time we get here.
         if (typeof loadTeacherScreen === "function") {
             loadTeacherScreen();
@@ -334,10 +309,7 @@ function enterApp(user, terms) {
 }
 
 
-// ==========================================
 // SIGN OUT
-// ==========================================
-
 function signOut() {
 
     sessionStorage.removeItem("token");
@@ -364,9 +336,7 @@ function signOut() {
 });
 
 
-// ==========================================
 // PARENT AND STAFF BUTTONS
-// ==========================================
 
 landRoles.querySelectorAll("[data-role]").forEach((button) => {
 
@@ -379,9 +349,7 @@ landRoles.querySelectorAll("[data-role]").forEach((button) => {
 });
 
 
-// ==========================================
 // SCHOOL CODE CONTINUE BUTTON
-// ==========================================
 
 continueBtn.addEventListener("click", async () => {
 
@@ -423,9 +391,7 @@ continueBtn.addEventListener("click", async () => {
 });
 
 
-// ==========================================
 // STAFF SIGN-IN LINK AT THE TOP
-// ==========================================
 
 document.getElementById("land-staff-link").addEventListener("click", () => {
 
@@ -434,10 +400,7 @@ document.getElementById("land-staff-link").addEventListener("click", () => {
 });
 
 
-// ==========================================
 // LOGIN BACK BUTTON
-// ==========================================
-
 document.getElementById("login-back").addEventListener("click", () => {
 
     loginError.textContent = "";
@@ -448,10 +411,7 @@ document.getElementById("login-back").addEventListener("click", () => {
 });
 
 
-// ==========================================
 // CHECK SCHOOL LINK WHEN PAGE OPENS
-// ==========================================
-
 async function checkSchoolLink() {
 
     if (!LOGIN_SCHOOL) {
@@ -480,10 +440,7 @@ async function checkSchoolLink() {
 }
 
 
-// ==========================================
 // LOGIN
-// ==========================================
-
 loginBtn.addEventListener("click", async () => {
 
     const typed = loginUserInput.value.trim();
@@ -543,7 +500,6 @@ loginBtn.addEventListener("click", async () => {
             };
 
         }
-
 
         // PARENT LOGIN
         else {
@@ -622,10 +578,7 @@ loginBtn.addEventListener("click", async () => {
 });
 
 
-// ==========================================
 // DASHBOARD TAB NAVIGATION
-// ==========================================
-
 document.querySelectorAll(".tab").forEach((btn) => {
 
     btn.addEventListener("click", () => {
@@ -679,10 +632,8 @@ document.querySelectorAll(".tab").forEach((btn) => {
 });
 
 
-// ==========================================
-// START HERE TAB (CHECKLIST & SCHOOL LINK)
-// ==========================================
 
+// START HERE TAB (CHECKLIST & SCHOOL LINK)
 const copySchoolLinkBtn = document.getElementById("copy-school-link-btn");
 const schoolLinkNote = document.getElementById("school-link-note");
 const startProgress = document.getElementById("start-progress");
@@ -790,11 +741,7 @@ async function loadStartTab() {
     }
 }
 
-
-// ==========================================
 // RESTORE THE SESSION AFTER A REFRESH
-// ==========================================
-
 async function restoreSession() {
 
     const token = sessionStorage.getItem("token");
@@ -846,10 +793,7 @@ async function restoreSession() {
 }
 
 
-// ==========================================
 // START THE PORTAL
-// ==========================================
-
 async function startPortal() {
 
     // Signed in before? Hide everything while we check, so

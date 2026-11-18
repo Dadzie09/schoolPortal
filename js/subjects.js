@@ -1,6 +1,3 @@
-// SUBJECTS TAB
-// Uses API_URL from script.js (loaded first)
-
 (function () {
 
     const nameInput = document.getElementById("subject-name");

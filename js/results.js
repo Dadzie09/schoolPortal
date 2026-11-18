@@ -1,6 +1,4 @@
 // RESULTS TAB (admin)
-// Uses API_URL from script.js (loaded first)
-
 (function () {
 
     const classSelect = document.getElementById("res-class");

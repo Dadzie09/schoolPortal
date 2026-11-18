@@ -1,6 +1,4 @@
 // PARENTS TAB
-// Uses API_URL from script.js (loaded first)
-
 (function () {
 
     const summaryText = document.getElementById("parent-summary");
@@ -50,7 +48,7 @@
 
     }
 
-    // ---- The PIN table, download and copy ----
+    //The PIN table, download and copy
 
     function showResults(logins) {
 
@@ -202,7 +200,7 @@
 
     }
 
-    // ---- The parent list ----
+    //The parent list
 
     function renderSummary() {
 
@@ -302,7 +300,7 @@
 
     }
 
-    // ---- Actions ----
+    //Actions
 
     async function createLogins() {
 

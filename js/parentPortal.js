@@ -1,7 +1,4 @@
 // PARENT SCREEN
-// Uses API_URL from script.js (loaded first).
-// script.js calls loadParentScreen() when a parent signs in or refreshes the page.
-
 (function () {
 
     const termSelect = document.getElementById("parent-term");
@@ -126,7 +123,7 @@
 
     }
 
-    // ---- The report card on screen ----
+    //The report card on screen
 
     function renderReport(report) {
 
@@ -170,8 +167,7 @@
 
     }
 
-    // ---- Printing ----
-
+    //Printing
     // Only the report card shows when printing. Everything else is hidden.
     function addPrintStyles() {
 
@@ -275,7 +271,7 @@
 
     addPrintStyles();
 
-    // ---- Fees ----
+    //Fees
 
     function renderFees(fees) {
 
@@ -321,7 +317,7 @@
 
     }
 
-    // ---- One card per child ----
+    //One card per child
 
     function renderChild(child) {
 

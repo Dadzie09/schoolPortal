@@ -1,6 +1,4 @@
 // TERMS TAB
-// Uses API_URL from script.js (loaded first)
-
 (function () {
 
     const yearInput = document.getElementById("term-year");
@@ -17,7 +15,6 @@
         };
     }
 
-    // Sends a request and shows any error message. Returns true when it worked.
     async function send(path, method, body) {
 
         errorText.textContent = "";

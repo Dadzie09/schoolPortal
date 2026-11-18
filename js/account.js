@@ -1,7 +1,3 @@
-// CHANGE MY PASSWORD / PIN
-// Fills the password forms for admins, teachers and parents.
-// Uses API_URL from script.js (loaded first).
-
 (function () {
 
     const inputClass = "w-full border rounded focus:outline focus:outline-2 focus:outline-emerald-800 focus:outline-offset-2 focus:border-emerald-800 p-2";
@@ -152,7 +148,7 @@
 
     });
 
-    // ---- School administrators (Account tab) ----
+    //School administrators (Account tab)
 
     const adminNameInput = document.getElementById("admin-name");
     const adminEmailInput = document.getElementById("admin-email");

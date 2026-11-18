@@ -1,8 +1,5 @@
 // ANNOUNCEMENTS
 // Admins post from the Announcements tab.
-// Teachers and parents only see the notices meant for them.
-// Uses API_URL from script.js (loaded first).
-
 (function () {
 
     const titleInput = document.getElementById("notice-title");

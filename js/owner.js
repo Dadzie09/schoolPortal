@@ -1,9 +1,7 @@
 // PLATFORM OWNER SCREEN AND TERMS OF USE ACCEPTANCE
-// Uses API_URL, schoolName and enterApp() from script.js (loaded first).
-
 (function () {
 
-    // ---- Terms acceptance screen (shown to school admins when a new version is out) ----
+    //Terms acceptance screen (shown to school admins when a new version is out) ----
 
     const termsSchool = document.getElementById("terms-school");
     const termsBody = document.getElementById("terms-body");
@@ -11,7 +9,7 @@
     const termsAcceptBtn = document.getElementById("terms-accept-btn");
     const termsError = document.getElementById("terms-error");
 
-    // ---- Platform owner screen ----
+    // Platform owner screen
 
     const schoolCount = document.getElementById("school-count");
     const schoolList = document.getElementById("school-list");
@@ -63,10 +61,7 @@
             .slice(0, 50);
     }
 
-    // ==========================================
     // TERMS ACCEPTANCE SCREEN (FOR SCHOOL ADMINS)
-    // ==========================================
-
     function loadTermsScreen(user, terms) {
 
         pendingUser = user;
@@ -141,11 +136,8 @@
         termsAcceptBtn.addEventListener("click", acceptTerms);
     }
 
-    // ==========================================
     // PLATFORM OWNER SCREEN
-    // ==========================================
-
-    function makeButton(text, onClick, isDanger) {
+     function makeButton(text, onClick, isDanger) {
 
         const button = document.createElement("button");
         button.type = "button";

@@ -6,7 +6,7 @@ const { requireAuth, requireRole } = require('../middleware/auth');
 
 const router = express.Router();
 
-// Everything here is for the platform owner only
+//the platform owner only
 router.use(requireAuth);
 router.use(requireRole('platform_admin'));
 

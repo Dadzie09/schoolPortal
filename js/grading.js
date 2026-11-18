@@ -1,6 +1,4 @@
 // GRADING TAB
-// Uses API_URL from script.js (loaded first)
-
 (function () {
 
     const maxClassInput = document.getElementById("max-class");

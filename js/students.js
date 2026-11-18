@@ -1,6 +1,3 @@
-// STUDENTS TAB
-// Uses API_URL and cleanPhone() from script.js (loaded first)
-
 (function () {
 
     const nameInput = document.getElementById("student-name");

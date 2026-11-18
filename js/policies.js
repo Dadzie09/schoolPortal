@@ -1,7 +1,5 @@
 // POLICIES
 // Admins edit them in the Policies tab. Teachers and parents read the ones meant for them.
-// Uses API_URL from script.js (loaded first).
-
 (function () {
 
     const termsBox = document.getElementById("policy-terms");

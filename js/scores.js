@@ -1,7 +1,5 @@
 // TEACHER SCORE ENTRY
-// Uses API_URL from script.js (loaded first).
 // script.js calls loadTeacherScreen() when a teacher signs in or refreshes the page.
-
 (function () {
 
     const emptyText = document.getElementById("teacher-empty");
@@ -105,7 +103,7 @@
 
     }
 
-    // ---- The score table ----
+    //The score table
 
     // Reads one box. Returns null (empty), a number, or NaN (not a valid number).
     function readBox(input) {
@@ -294,7 +292,7 @@
 
     }
 
-    // ---- Loading ----
+    //Loading
 
     async function loadStudents() {
 
@@ -411,7 +409,7 @@
 
     window.loadTeacherScreen = loadTeacherScreen;
 
-    // ---- Saving ----
+    //Saving
 
     async function saveScores() {
 
