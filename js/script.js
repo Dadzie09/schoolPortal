@@ -690,7 +690,17 @@ function resizeBadgeImage(file) {
                 canvas.height = height;
                 const ctx = canvas.getContext("2d");
                 ctx.drawImage(img, 0, 0, width, height);
-                resolve(canvas.toDataURL("image/png"));
+                const webp = canvas.toDataURL("image/webp", 0.85);
+                if (webp.startsWith("data:image/webp") && webp.length <= 350000) {
+                    resolve(webp);
+                    return;
+                }
+                const png = canvas.toDataURL("image/png");
+                if (png.length <= 350000) {
+                    resolve(png);
+                    return;
+                }
+                resolve(canvas.toDataURL("image/jpeg", 0.85));
             };
             img.src = reader.result;
         };

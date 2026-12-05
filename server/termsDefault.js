@@ -11,13 +11,13 @@ module.exports = `1. What this system is. This system helps your school record c
 
 5. Children's information. Information about children is sensitive. Use it only to run the school, and never for advertising. Your school is responsible for having any permission it needs from parents under Ghana's Data Protection Act, 2012 (Act 843). Tell parents what is kept and why, using the privacy notice in the Policies tab.
 
-6. Security. An account is locked for 15 minutes after 5 wrong tries, and every sign-in ends after 8 hours. The provider takes reasonable steps to protect the data, but no system is perfectly secure. Report anything suspicious straight away by email.
+6. Security. Repeated wrong password or PIN tries temporarily hold the account (up to 8 hours on the 5th wrong try), and every sign-in ends after 8 hours. The provider takes reasonable steps to protect the data, but no system is perfectly secure. Report anything suspicious straight away by email.
 
 7. Keeping records correct. A student or teacher who already has scores, payments or other records cannot be deleted. They can only be made inactive. This keeps old results and fee records correct.
 
 8. Availability and your own copies. The provider will try to keep the system running, but cannot promise it will always be available or free of errors. Keep your own copies of important records, such as printed report cards and downloaded fee lists.
 
-9. Support. Contact the provider by email at support@schoolportal.com. Please include the school name, your name, what you were doing, and a screenshot if you can.
+9. Support. Contact the provider by email at yconnects3@gmail.com. Please include the school name, your name, what you were doing, and a screenshot if you can.
 
 10. Fees and stopping. Any fee for using the system is agreed separately in writing. The provider may switch off a school that does not pay or that breaks these terms. If your school stops using the system, the provider will delete your school's data when asked. Deleted data cannot be recovered.
 

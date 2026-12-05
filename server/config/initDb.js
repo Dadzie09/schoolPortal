@@ -1,3 +1,4 @@
+const bcrypt = require("bcrypt");
 const db = require("./db");
 
 const TABLE_QUERIES = [
@@ -447,13 +448,13 @@ const DEFAULT_TERMS_TEXT = `1. What this system is. This system helps your schoo
 
 5. Children's information. Information about children is sensitive. Use it only to run the school, and never for advertising. Your school is responsible for having any permission it needs from parents under Ghana's Data Protection Act, 2012 (Act 843). Tell parents what is kept and why, using the privacy notice in the Policies tab.
 
-6. Security. An account is locked for 15 minutes after 5 wrong tries, and every sign-in ends after 8 hours. The provider takes reasonable steps to protect the data, but no system is perfectly secure. Report anything suspicious straight away by email.
+6. Security. Repeated wrong password or PIN tries temporarily hold the account (up to 8 hours on the 5th wrong try), and every sign-in ends after 8 hours. The provider takes reasonable steps to protect the data, but no system is perfectly secure. Report anything suspicious straight away by email.
 
 7. Keeping records correct. A student or teacher who already has scores, payments or other records cannot be deleted. They can only be made inactive. This keeps old results and fee records correct.
 
 8. Availability and your own copies. The provider will try to keep the system running, but cannot promise it will always be available or free of errors. Keep your own copies of important records, such as printed report cards and downloaded fee lists.
 
-9. Support. Contact the provider by email at geralddadzie123@gmail.com. Please include the school name, your name, what you were doing, and a screenshot if you can.
+9. Support. Contact the provider by email at yconnects3@gmail.com. Please include the school name, your name, what you were doing, and a screenshot if you can.
 
 10. Fees and stopping. Any fee for using the system is agreed separately in writing. The provider may switch off a school that does not pay or that breaks these terms. If your school stops using the system, the provider will delete your school's data when asked. Deleted data cannot be recovered.
 
@@ -480,21 +481,30 @@ async function initDb() {
     await ensureColumn("schools", "badge_url", "mediumtext COLLATE utf8mb4_unicode_ci DEFAULT NULL");
     await ensureColumn("attendance", "term_id", "int unsigned DEFAULT NULL");
 
-    const [admins] = await db.query("SELECT platform_admin_id FROM platform_admins LIMIT 1");
-    let adminId = admins.length > 0 ? admins[0].platform_admin_id : null;
+    const ownerEmail = (process.env.OWNER_EMAIL || "").trim().toLowerCase();
+    const ownerPassword = process.env.OWNER_PASSWORD || "";
+    const ownerName = (process.env.OWNER_NAME || "Platform Owner").trim();
 
-    if (!adminId) {
-        const [result] = await db.query(
+    if (ownerEmail && ownerPassword.length >= 8) {
+        if (ownerEmail !== "me@example.com") {
+            await db.query("DELETE FROM platform_admins WHERE email = 'me@example.com'");
+        }
+        const hash = await bcrypt.hash(ownerPassword, 10);
+        await db.query(
             `INSERT INTO platform_admins (full_name, email, password_hash, status)
-             VALUES (?, ?, ?, 'active')`,
-            [
-                "Gerald Dadzie",
-                "me@example.com",
-                "$2b$10$gywSm70wFDj6kJLneuaymuOPd5NUR7JnAn/WuGnhA0abl2Fzepmdm"
-            ]
+             VALUES (?, ?, ?, 'active')
+             ON DUPLICATE KEY UPDATE
+                full_name = VALUES(full_name),
+                password_hash = VALUES(password_hash),
+                status = 'active',
+                failed_attempts = 0,
+                locked_until = NULL`,
+            [ownerName, ownerEmail, hash]
         );
-        adminId = result.insertId;
     }
+
+    const [admins] = await db.query("SELECT platform_admin_id FROM platform_admins LIMIT 1");
+    const adminId = admins.length > 0 ? admins[0].platform_admin_id : null;
 
     const [settings] = await db.query("SELECT setting_id FROM platform_settings LIMIT 1");
     if (settings.length === 0 && adminId) {

@@ -25,7 +25,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const rootDir = path.join(__dirname, '..');
 
-app.use(express.json());
+app.use(express.json({ limit: '512kb' }));
 app.use(cors());
 
 // STATIC FRONTEND ASSETS

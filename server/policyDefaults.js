@@ -24,7 +24,7 @@ Why. Only to run the school: recording and sharing results and notices, and mana
 
 Who can see it. The school's administrators see all of the school's records. A teacher sees only the students and scores of the classes and subjects given to them. A parent sees only their own child's information. The system provider stores the records for the school, does not sell them, and does not share them with anyone else, except where the law requires.
 
-How it is protected. Passwords and PINs are stored in a scrambled form. Too many wrong tries lock an account for 15 minutes, and every sign-in ends after 8 hours. Keep your PIN or password private, and sign out when you use a shared device.
+How it is protected. Passwords and PINs are stored in a scrambled form. Repeated wrong tries temporarily hold an account (up to 8 hours on the 5th wrong try), and every sign-in ends after 8 hours. Keep your PIN or password private, and sign out when you use a shared device.
 
 Your rights. You can ask the school to show you the information it keeps about your child, or to correct wrong information. The school is responsible for handling it lawfully under Ghana's Data Protection Act, 2012 (Act 843). Please speak to the school office with any questions.`,
 

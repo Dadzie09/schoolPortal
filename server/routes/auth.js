@@ -7,7 +7,11 @@ const { requireAuth, requireRole } = require('../middleware/auth');
 const router = express.Router();
 
 const MAX_ATTEMPTS = 5;
-const LOCK_MINUTES = 15;
+const HOLD_STEPS_MINUTES = {
+    3: { minutes: 2, label: '2 minutes' },
+    4: { minutes: 15, label: '15 minutes' },
+    5: { minutes: 480, label: '8 hours' }
+};
 
 // Checks whether a school still needs to accept the latest terms of use.
 // Returns { version, text } when acceptance is needed, or null when up to date.
@@ -56,7 +60,7 @@ async function checkAccount(res, account, secret, table, idColumn, wrongMessage)
     }
 
     if (account.is_locked) {
-        res.status(429).json({ message: 'Too many wrong tries. Try again in ' + LOCK_MINUTES + ' minutes.' });
+        res.status(429).json({ message: 'This account is temporarily locked due to too many wrong tries. Please wait before trying again.' });
         return false;
     }
 
@@ -64,20 +68,39 @@ async function checkAccount(res, account, secret, table, idColumn, wrongMessage)
 
     if (!ok) {
         const attempts = account.failed_attempts + 1;
+        const hold = HOLD_STEPS_MINUTES[attempts];
 
         if (attempts >= MAX_ATTEMPTS) {
+            const finalHold = HOLD_STEPS_MINUTES[MAX_ATTEMPTS];
             await db.query(
                 `UPDATE ${table} SET failed_attempts = 0,
                  locked_until = DATE_ADD(NOW(), INTERVAL ? MINUTE)
                  WHERE ${idColumn} = ?`,
-                [LOCK_MINUTES, account.id]
+                [finalHold.minutes, account.id]
             );
-        } else {
-            await db.query(
-                `UPDATE ${table} SET failed_attempts = ? WHERE ${idColumn} = ?`,
-                [attempts, account.id]
-            );
+            res.status(429).json({
+                message: 'Too many wrong tries. Account locked for ' + finalHold.label + '.'
+            });
+            return false;
         }
+
+        if (hold) {
+            await db.query(
+                `UPDATE ${table} SET failed_attempts = ?,
+                 locked_until = DATE_ADD(NOW(), INTERVAL ? MINUTE)
+                 WHERE ${idColumn} = ?`,
+                [attempts, hold.minutes, account.id]
+            );
+            res.status(429).json({
+                message: 'Too many wrong tries. Wait ' + hold.label + ' before trying again.'
+            });
+            return false;
+        }
+
+        await db.query(
+            `UPDATE ${table} SET failed_attempts = ? WHERE ${idColumn} = ?`,
+            [attempts, account.id]
+        );
 
         res.status(401).json({ message: wrongMessage });
         return false;
@@ -669,11 +692,11 @@ router.put('/school-badge', requireAuth, requireRole('school_admin'), async (req
         }
     }
 
-    const isDataImage = /^data:image\/(png|jpeg|jpg|webp|gif|svg\+xml);base64,/i.test(badgeUrl);
+    const isDataImage = /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(badgeUrl);
     const isHttpsUrl = /^https:\/\/.+/i.test(badgeUrl);
 
     if (!isDataImage && !isHttpsUrl) {
-        return res.status(400).json({ message: 'Choose a valid image file (PNG, JPG, WebP, or SVG).' });
+        return res.status(400).json({ message: 'Choose a valid image file (PNG, JPG, or WebP).' });
     }
 
     if (badgeUrl.length > 350000) {
