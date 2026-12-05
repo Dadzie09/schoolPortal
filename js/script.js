@@ -279,6 +279,10 @@ function enterApp(user, terms) {
             loadTeacherScreen();
         }
 
+        if (typeof loadAttendanceScreen === "function") {
+            loadAttendanceScreen();
+        }
+
         if (typeof loadPolicies === "function") {
             loadPolicies();
         }

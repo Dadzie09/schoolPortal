@@ -471,7 +471,7 @@
         schoolError.textContent = "";
         schoolNote.textContent = "";
 
-        if (!confirm("Delete " + school.school_name + "? This cannot be undone.")) {
+        if (!confirm("Permanently delete " + school.school_name + " and ALL of its records (students, scores, fees, attendance, staff, and notices)? This cannot be undone.")) {
             return;
         }
 

@@ -412,6 +412,26 @@ const TABLE_QUERIES = [
       KEY \`fk_acceptances_school_user\` (\`school_id\`,\`accepted_by\`),
       CONSTRAINT \`fk_acceptances_school\` FOREIGN KEY (\`school_id\`) REFERENCES \`schools\` (\`school_id\`),
       CONSTRAINT \`fk_acceptances_school_user\` FOREIGN KEY (\`school_id\`, \`accepted_by\`) REFERENCES \`users\` (\`school_id\`, \`user_id\`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+
+    `CREATE TABLE IF NOT EXISTS \`attendance\` (
+      \`attendance_id\` int unsigned NOT NULL AUTO_INCREMENT,
+      \`school_id\` int unsigned NOT NULL,
+      \`class_id\` int unsigned NOT NULL,
+      \`student_id\` int unsigned NOT NULL,
+      \`attendance_date\` date NOT NULL,
+      \`status\` enum('present','absent') COLLATE utf8mb4_unicode_ci NOT NULL,
+      \`marked_by\` int unsigned NOT NULL,
+      \`created_at\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      \`updated_at\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      PRIMARY KEY (\`attendance_id\`),
+      UNIQUE KEY \`uq_attendance_student_date\` (\`school_id\`,\`class_id\`,\`student_id\`,\`attendance_date\`),
+      KEY \`fk_attendance_school_student\` (\`school_id\`,\`student_id\`),
+      KEY \`fk_attendance_school_user\` (\`school_id\`,\`marked_by\`),
+      CONSTRAINT \`fk_attendance_school\` FOREIGN KEY (\`school_id\`) REFERENCES \`schools\` (\`school_id\`),
+      CONSTRAINT \`fk_attendance_school_class\` FOREIGN KEY (\`school_id\`, \`class_id\`) REFERENCES \`classes\` (\`school_id\`, \`class_id\`),
+      CONSTRAINT \`fk_attendance_school_student\` FOREIGN KEY (\`school_id\`, \`student_id\`) REFERENCES \`students\` (\`school_id\`, \`student_id\`),
+      CONSTRAINT \`fk_attendance_school_user\` FOREIGN KEY (\`school_id\`, \`marked_by\`) REFERENCES \`users\` (\`school_id\`, \`user_id\`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`
 ];
 

@@ -263,7 +263,7 @@ router.patch('/schools/:id/admin-email', async (req, res) => {
 });
 
 
-// DELETE A SCHOOL (if it has no students, scores or payments yet)
+// DELETE A SCHOOL AND ALL OF ITS DATA PERMANENTLY
 router.delete('/schools/:id', async (req, res) => {
     const id = Number(req.params.id);
 
@@ -282,26 +282,40 @@ router.delete('/schools/:id', async (req, res) => {
 
         await connection.beginTransaction();
 
+        await connection.query('DELETE FROM attendance WHERE school_id = ?', [id]);
+        await connection.query('DELETE FROM payments WHERE school_id = ?', [id]);
+        await connection.query('DELETE FROM student_charges WHERE school_id = ?', [id]);
+        await connection.query('DELETE FROM school_fees WHERE school_id = ?', [id]);
+        await connection.query('DELETE FROM result_releases WHERE school_id = ?', [id]);
+        await connection.query('DELETE FROM result_publications WHERE school_id = ?', [id]);
+        await connection.query('DELETE FROM scores WHERE school_id = ?', [id]);
+        await connection.query('DELETE FROM promotion_history WHERE school_id = ?', [id]);
+        await connection.query('DELETE FROM teacher_assignments WHERE school_id = ?', [id]);
+        await connection.query('DELETE FROM class_subjects WHERE school_id = ?', [id]);
         await connection.query('DELETE FROM terms_acceptances WHERE school_id = ?', [id]);
         await connection.query('DELETE FROM school_policies WHERE school_id = ?', [id]);
         await connection.query('DELETE FROM announcements WHERE school_id = ?', [id]);
-        await connection.query('DELETE FROM teacher_assignments WHERE school_id = ?', [id]);
-        await connection.query('DELETE FROM class_subjects WHERE school_id = ?', [id]);
+        await connection.query('DELETE FROM students WHERE school_id = ?', [id]);
+        await connection.query('DELETE FROM parent_accounts WHERE school_id = ?', [id]);
+        await connection.query(
+            `DELETE gb FROM grade_bands gb
+             JOIN grading_settings gs ON gs.grading_id = gb.grading_id
+             WHERE gs.school_id = ?`,
+            [id]
+        );
+        await connection.query('DELETE FROM grading_settings WHERE school_id = ?', [id]);
+        await connection.query('DELETE FROM terms WHERE school_id = ?', [id]);
+        await connection.query('DELETE FROM subjects WHERE school_id = ?', [id]);
+        await connection.query('DELETE FROM classes WHERE school_id = ?', [id]);
         await connection.query('DELETE FROM users WHERE school_id = ?', [id]);
         await connection.query('DELETE FROM schools WHERE school_id = ?', [id]);
 
         await connection.commit();
 
-        res.json({ message: 'School deleted.' });
+        res.json({ message: 'School and all its data deleted.' });
 
     } catch (error) {
         await connection.rollback();
-
-        if (error.code === 'ER_ROW_IS_REFERENCED_2') {
-            return res.status(409).json({
-                message: 'This school already has students, classes, scores or fee records, so it cannot be deleted. Switch it off instead.'
-            });
-        }
 
         console.error('Delete school error:', error.message);
         res.status(500).json({ message: 'Could not delete the school.' });

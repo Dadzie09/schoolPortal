@@ -967,6 +967,38 @@
             <div class="p-[clamp(20px,4vw,38px)]">
                 <div id="teacher-notices" class="mb-6"></div>
 
+                <section class="pt-4 border-t border-zinc-200 mb-8">
+                    <h2 class="text-base font-bold text-zinc-900 mb-3">Take attendance</h2>
+
+                    <p id="attendance-empty" class="hidden text-sm text-zinc-600 bg-zinc-50 border border-zinc-200 rounded-xl p-4">No classes have been assigned to you yet. Ask the school admin.</p>
+
+                    <div id="attendance-section">
+                        <div class="grid grid-cols-2 gap-4 my-3 max-[860px]:grid-cols-1">
+                            <div>
+                                <label for="attendance-class" class="block text-sm font-semibold text-zinc-800 mb-1.5">Class</label>
+                                <select id="attendance-class" class="w-full border border-zinc-300 rounded-lg px-3.5 py-2.5 text-base bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-emerald-800"></select>
+                            </div>
+
+                            <div>
+                                <label for="attendance-date" class="block text-sm font-semibold text-zinc-800 mb-1.5">Date</label>
+                                <input id="attendance-date" type="date" class="w-full border border-zinc-300 rounded-lg px-3.5 py-2.5 text-base bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-emerald-800">
+                            </div>
+                        </div>
+
+                        <div id="attendance-toolbar" class="hidden flex items-center justify-between gap-3 flex-wrap my-3 bg-zinc-50 border border-zinc-200 rounded-lg px-3.5 py-2.5">
+                            <p id="attendance-summary" class="text-sm text-zinc-700 font-medium"></p>
+                            <button id="mark-all-present-btn" type="button" class="border border-zinc-300 rounded-lg py-1.5 px-3 bg-white hover:bg-zinc-100 text-zinc-800 text-xs font-semibold transition-colors">Mark all present</button>
+                        </div>
+
+                        <div id="attendance-table-wrap"></div>
+                        <button id="save-attendance-btn" type="button" class="hidden bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-sm py-2.5 px-5 rounded-lg my-4 transition-colors">Save attendance</button>
+                        <div>
+                            <p id="attendance-error" role="alert" class="text-sm text-red-600 font-medium"></p>
+                            <p id="attendance-success" role="status" class="text-sm text-emerald-800 font-medium"></p>
+                        </div>
+                    </div>
+                </section>
+
                 <section class="pt-4 border-t border-zinc-200">
                     <h2 class="text-base font-bold text-zinc-900 mb-3">Enter student scores</h2>
 
@@ -1055,6 +1087,7 @@
     <script src="js/students.js"></script>
     <script src="js/parents.js"></script>
     <script src="js/scores.js"></script>
+    <script src="js/attendance.js"></script>
     <script src="js/notices.js"></script>
     <script src="js/results.js"></script>
     <script src="js/fees.js"></script>
