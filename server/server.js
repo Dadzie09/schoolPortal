@@ -28,6 +28,13 @@ const rootDir = path.join(__dirname, '..');
 app.use(express.json({ limit: '512kb' }));
 app.use(cors());
 
+// Never cache API responses in the browser
+app.use('/api', (req, res, next) => {
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    res.set('Pragma', 'no-cache');
+    next();
+});
+
 // STATIC FRONTEND ASSETS
 app.use('/js', express.static(path.join(rootDir, 'js')));
 app.use('/icons', express.static(path.join(rootDir, 'icons')));

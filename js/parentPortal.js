@@ -475,4 +475,11 @@
 
     termSelect.addEventListener("change", loadChildren);
 
+    document.addEventListener("visibilitychange", () => {
+        const parentScreen = document.getElementById("parent-screen");
+        if (document.visibilityState === "visible" && parentScreen && !parentScreen.classList.contains("hidden") && termSelect.value) {
+            loadChildren();
+        }
+    });
+
 })();

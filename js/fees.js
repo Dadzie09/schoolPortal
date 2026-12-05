@@ -933,12 +933,15 @@
         fillSelect(payClass, classes, (c) => c.class_id, (c) => c.class_name);
         fillSelect(ovClass, classes, (c) => c.class_id, (c) => c.class_name, { value: "all", label: "All classes" });
 
-        // Start on the current term
+        // Start on the current term, and re-sync if the current term changed in the Terms tab
         const current = terms.find((t) => t.is_current);
+        const currentId = current ? String(current.term_id) : "";
+        const previousCurrentId = feeTerm.dataset.currentTermId || "";
 
-        if (current) {
-            if (!feeTerm.dataset.touched) { feeTerm.value = current.term_id; }
+        if (current && (!feeTerm.dataset.touched || previousCurrentId !== currentId)) {
+            feeTerm.value = current.term_id;
         }
+        feeTerm.dataset.currentTermId = currentId;
 
         if (!payDate.value) {
             payDate.value = new Date().toLocaleDateString("en-CA");
