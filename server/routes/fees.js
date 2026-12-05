@@ -473,6 +473,38 @@ router.get('/payments', async (req, res) => {
 });
 
 
+router.delete('/payments/:id', async (req, res) => {
+    const paymentId = positiveInt(req.params.id);
+
+    if (!paymentId) {
+        return res.status(400).json({ message: 'Invalid payment.' });
+    }
+
+    try {
+        const [rows] = await db.query(
+            'SELECT payment_id, student_id FROM payments WHERE payment_id = ? AND school_id = ?',
+            [paymentId, req.user.schoolId]
+        );
+
+        if (rows.length === 0) {
+            return res.status(404).json({ message: 'Payment not found.' });
+        }
+
+        await db.query(
+            'DELETE FROM payments WHERE payment_id = ? AND school_id = ?',
+            [paymentId, req.user.schoolId]
+        );
+
+        const balance = await getBalance(req.user.schoolId, rows[0].student_id);
+        res.json({ message: 'Payment voided.', ...balance });
+
+    } catch (error) {
+        console.error('Void payment error:', error.message);
+        res.status(500).json({ message: 'Could not void the payment.' });
+    }
+});
+
+
 //OVERVIEW
 
 router.get('/overview', async (req, res) => {

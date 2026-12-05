@@ -555,16 +555,41 @@
                 list.className = "list-none p-0 mt-2 space-y-1 text-zinc-700";
                 stuPayments.forEach((p) => {
                     const li = document.createElement("li");
-                    li.className = "flex justify-between flex-wrap gap-2 py-1 border-b border-zinc-100 last:border-b-0";
+                    li.className = "flex items-center justify-between flex-wrap gap-2 py-1.5 border-b border-zinc-100 last:border-b-0";
                     const leftSpan = document.createElement("span");
                     leftSpan.textContent =
                         p.date + " · " + p.term_label + " · " + (p.method.replace("_", " ")) +
                         (p.receipt ? " (Receipt: " + p.receipt + ")" : "");
-                    const rightSpan = document.createElement("span");
-                    rightSpan.className = "font-bold text-emerald-800";
-                    rightSpan.textContent = money(p.amount);
+                    const rightGroup = document.createElement("span");
+                    rightGroup.className = "flex items-center gap-2";
+                    const amountSpan = document.createElement("span");
+                    amountSpan.className = "font-bold text-emerald-800";
+                    amountSpan.textContent = money(p.amount);
+
+                    const voidBtn = document.createElement("button");
+                    voidBtn.type = "button";
+                    voidBtn.textContent = "Void";
+                    voidBtn.className = "border border-red-200 rounded-lg py-0.5 px-2 bg-white hover:bg-red-50 text-red-700 text-xs font-semibold transition-colors";
+                    voidBtn.addEventListener("click", async () => {
+                        if (!confirm("Void this payment of " + money(p.amount) + " on " + p.date + "? The student's balance will be updated.")) {
+                            return;
+                        }
+                        say(payError, paySuccess, "error", "");
+                        voidBtn.disabled = true;
+                        const delRes = await request("/api/fees/payments/" + p.payment_id, "DELETE", null, payError);
+                        voidBtn.disabled = false;
+                        if (!delRes || !delRes.ok) {
+                            if (delRes) say(payError, paySuccess, "error", delRes.data.message);
+                            return;
+                        }
+                        await Promise.all([loadOverview(), updateHint()]);
+                        say(payError, paySuccess, "success", "Payment voided. New balance: " + money(delRes.data.balance) + ".");
+                    });
+
+                    rightGroup.appendChild(amountSpan);
+                    rightGroup.appendChild(voidBtn);
                     li.appendChild(leftSpan);
-                    li.appendChild(rightSpan);
+                    li.appendChild(rightGroup);
                     list.appendChild(li);
                 });
                 details.appendChild(list);

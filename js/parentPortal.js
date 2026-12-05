@@ -152,8 +152,6 @@
         summary.appendChild(el("span", "Position: " + (s.position === null ? "-" : ordinal(s.position) + " of " + report.classSize)));
         const att = s.attendance;
         summary.appendChild(el("span", "Attendance: " + (att && att.total > 0 ? att.present + " / " + att.total + " days" : "-")));
-        const att = s.attendance;
-        summary.appendChild(el("span", "Attendance: " + (att && att.total > 0 ? att.present + " / " + att.total + " days" : "-")));
 
         box.appendChild(summary);
 
@@ -264,8 +262,6 @@
         summary.appendChild(el("span", "Total marks: " + (s.total_marks === null ? "-" : s.total_marks)));
         summary.appendChild(el("span", "Average: " + (s.average === null ? "-" : s.average)));
         summary.appendChild(el("span", "Position: " + (s.position === null ? "-" : ordinal(s.position) + " of " + report.classSize)));
-        const att = s.attendance;
-        summary.appendChild(el("span", "Attendance: " + (att && att.total > 0 ? att.present + " / " + att.total + " days" : "-")));
         const att = s.attendance;
         summary.appendChild(el("span", "Attendance: " + (att && att.total > 0 ? att.present + " / " + att.total + " days" : "-")));
         card.appendChild(summary);
