@@ -65,7 +65,11 @@ let schoolName = "";
 
 function cleanPhone(value) {
 
-    const digits = value.replace(/\D/g, "");
+    let digits = String(value).replace(/\D/g, "");
+
+    if (/^[1-9]\d{8}$/.test(digits)) {
+        digits = "0" + digits;
+    }
 
     return /^0\d{9}$/.test(digits) ? digits : "";
 

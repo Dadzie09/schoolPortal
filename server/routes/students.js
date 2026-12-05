@@ -9,9 +9,12 @@ router.use(requireAuth);
 router.use(requireRole('school_admin'));
 
 
-// A valid phone number has 10 digits and starts with 0
+// A valid phone number has 10 digits and starts with 0 (restores leading 0 if Excel stripped it)
 function cleanPhone(value) {
-    const digits = String(value).replace(/\D/g, '');
+    let digits = String(value).replace(/\D/g, '');
+    if (/^[1-9]\d{8}$/.test(digits)) {
+        digits = '0' + digits;
+    }
     return /^0\d{9}$/.test(digits) ? digits : '';
 }
 

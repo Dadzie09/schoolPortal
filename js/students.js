@@ -504,6 +504,14 @@
             const file = csvFileInput.files && csvFileInput.files[0];
             if (!file) return;
 
+            if (/\.(xlsx|xls)$/i.test(file.name)) {
+                if (importError) {
+                    importError.textContent =
+                        "This is an Excel (" + file.name.split(".").pop() + ") file. In Excel, click File → Save As → CSV (Comma delimited) (.csv) and upload the .csv file.";
+                }
+                return;
+            }
+
             const text = await file.text();
             const lines = text.split(/\r?\n/).filter((l) => l.trim() !== "");
 
