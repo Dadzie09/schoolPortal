@@ -113,11 +113,29 @@ router.get('/children', async (req, res) => {
         const released = new Set(releases.map((r) => r.student_id));
 
         const [schoolRows] = await db.query(
-            'SELECT hide_results_when_owing FROM schools WHERE school_id = ?',
+            'SELECT hide_results_when_owing, badge_url FROM schools WHERE school_id = ?',
             [schoolId]
         );
 
         const rule = schoolRows.length > 0 && schoolRows[0].hide_results_when_owing === 1;
+        const schoolBadge = schoolRows.length > 0 ? (schoolRows[0].badge_url || null) : null;
+
+        const attendanceMap = {};
+        const [attRows] = await db.query(
+            `SELECT student_id,
+                    SUM(CASE WHEN status = 'present' THEN 1 ELSE 0 END) AS present_days,
+                    COUNT(*) AS total_days
+             FROM attendance
+             WHERE school_id = ? AND term_id = ? AND student_id IN (?)
+             GROUP BY student_id`,
+            [schoolId, termId, ids]
+        );
+        attRows.forEach((r) => {
+            attendanceMap[r.student_id] = {
+                present: Number(r.present_days) || 0,
+                total: Number(r.total_days) || 0
+            };
+        });
 
         // The published results for this term, one per class
         const [publications] = await db.query(
@@ -167,6 +185,7 @@ router.get('/children', async (req, res) => {
                     status: 'published',
                     report: {
                         schoolName: snapshot.schoolName,
+                        schoolBadge: schoolBadge || snapshot.schoolBadge || null,
                         className: snapshot.className,
                         termLabel: snapshot.termLabel,
                         maxClass: snapshot.maxClass,
@@ -178,7 +197,8 @@ router.get('/children', async (req, res) => {
                             subjects: entry.subjects,
                             total_marks: entry.total_marks,
                             average: entry.average,
-                            position: entry.position
+                            position: entry.position,
+                            attendance: attendanceMap[child.student_id] || entry.attendance || { present: 0, total: 0 }
                         }
                     }
                 };

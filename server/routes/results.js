@@ -45,7 +45,7 @@ async function computeResult(schoolId, classId, termId) {
     }
 
     const [schoolRows] = await db.query(
-        'SELECT school_name FROM schools WHERE school_id = ?',
+        'SELECT school_name, badge_url FROM schools WHERE school_id = ?',
         [schoolId]
     );
 
@@ -139,6 +139,26 @@ async function computeResult(schoolId, classId, termId) {
         teacherMap[t.subject_id].push(t.full_name);
     });
 
+    // Attendance summary for this term
+    const attendanceMap = {};
+    if (studentRows.length > 0) {
+        const [attRows] = await db.query(
+            `SELECT student_id,
+                    SUM(CASE WHEN status = 'present' THEN 1 ELSE 0 END) AS present_days,
+                    COUNT(*) AS total_days
+             FROM attendance
+             WHERE school_id = ? AND term_id = ? AND student_id IN (?)
+             GROUP BY student_id`,
+            [schoolId, termId, studentRows.map((s) => s.student_id)]
+        );
+        attRows.forEach((r) => {
+            attendanceMap[r.student_id] = {
+                present: Number(r.present_days) || 0,
+                total: Number(r.total_days) || 0
+            };
+        });
+    }
+
     // Each student's results
     const students = studentRows.map((st) => {
 
@@ -178,7 +198,8 @@ async function computeResult(schoolId, classId, termId) {
             total_marks: entered.length > 0 ? totalMarks : null,
             average: entered.length > 0 ? round2(totalMarks / entered.length) : null,
             subjects_entered: entered.length,
-            position: null
+            position: null,
+            attendance: attendanceMap[st.student_id] || { present: 0, total: 0 }
         };
     });
 
@@ -215,6 +236,7 @@ async function computeResult(schoolId, classId, termId) {
 
     return {
         schoolName: schoolRows.length > 0 ? schoolRows[0].school_name : '',
+        schoolBadge: schoolRows.length > 0 ? (schoolRows[0].badge_url || null) : null,
         className: classRows[0].class_name,
         termLabel: termRows[0].academic_year + ', Term ' + termRows[0].term_number,
         maxClass,

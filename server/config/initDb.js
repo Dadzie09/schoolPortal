@@ -35,6 +35,7 @@ const TABLE_QUERIES = [
       \`created_at\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
       \`updated_at\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
       \`hide_results_when_owing\` tinyint(1) NOT NULL DEFAULT '0',
+      \`badge_url\` mediumtext COLLATE utf8mb4_unicode_ci DEFAULT NULL,
       PRIMARY KEY (\`school_id\`),
       UNIQUE KEY \`school_slug\` (\`school_slug\`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
@@ -419,6 +420,7 @@ const TABLE_QUERIES = [
       \`school_id\` int unsigned NOT NULL,
       \`class_id\` int unsigned NOT NULL,
       \`student_id\` int unsigned NOT NULL,
+      \`term_id\` int unsigned DEFAULT NULL,
       \`attendance_date\` date NOT NULL,
       \`status\` enum('present','absent') COLLATE utf8mb4_unicode_ci NOT NULL,
       \`marked_by\` int unsigned NOT NULL,
@@ -459,10 +461,24 @@ const DEFAULT_TERMS_TEXT = `1. What this system is. This system helps your schoo
 
 By ticking the box you confirm that you are allowed to accept these terms for your school.`;
 
+async function ensureColumn(tableName, columnName, definition) {
+    const [cols] = await db.query(
+        `SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
+         WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?`,
+        [tableName, columnName]
+    );
+    if (cols.length === 0) {
+        await db.query(`ALTER TABLE \`${tableName}\` ADD COLUMN \`${columnName}\` ${definition}`);
+    }
+}
+
 async function initDb() {
     for (const sql of TABLE_QUERIES) {
         await db.query(sql);
     }
+
+    await ensureColumn("schools", "badge_url", "mediumtext COLLATE utf8mb4_unicode_ci DEFAULT NULL");
+    await ensureColumn("attendance", "term_id", "int unsigned DEFAULT NULL");
 
     const [admins] = await db.query("SELECT platform_admin_id FROM platform_admins LIMIT 1");
     let adminId = admins.length > 0 ? admins[0].platform_admin_id : null;

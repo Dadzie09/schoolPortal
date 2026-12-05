@@ -74,7 +74,7 @@ app.get('/api/schools/lookup', async (req, res) => {
     try {
 
         const [schools] = await db.query(
-            `SELECT school_id, school_name, school_slug
+            `SELECT school_id, school_name, school_slug, badge_url
              FROM schools
              WHERE school_slug = ?
              LIMIT 1`,

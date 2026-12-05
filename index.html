@@ -369,6 +369,19 @@
                     <ol id="start-steps" class="list-none p-0 mt-4 "></ol>
                     <!--Js will do that side(the p element and ol element)-->
 
+                    <h2 class="text-base mt-[30px] mb-[8px] pt-[18px] border-t border-solid border-t-[#d8dedb] font-bold">School badge</h2>
+                    <p class="mb-3 font-semibold text-zinc-500">Upload your school's badge or crest. It appears in the portal header and on printed report cards.</p>
+                    <div class="flex items-center gap-4 flex-wrap bg-zinc-50 border border-zinc-200 rounded-xl p-4">
+                        <img id="admin-badge-preview" src="icons/school-svgrepo-com.svg" alt="School badge preview" class="w-14 h-14 rounded-lg object-cover border border-zinc-300 bg-emerald-900 p-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <label for="school-badge-input" class="cursor-pointer bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-sm py-2 px-4 rounded-lg transition-colors">Upload badge</label>
+                            <input id="school-badge-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden">
+                            <button id="school-badge-reset" type="button" class="hidden border border-zinc-300 rounded-lg py-2 px-3 bg-white hover:bg-zinc-100 text-zinc-800 text-sm font-semibold transition-colors">Use default</button>
+                        </div>
+                    </div>
+                    <p id="school-badge-error" role="alert" class="text-sm text-red-600 font-medium mt-2"></p>
+                    <p id="school-badge-note" role="status" class="text-sm text-emerald-800 font-medium mt-2"></p>
+
                     <h2 class="text-base mt-[30px] mb-[8px] pt-[18px] border-t border-solid border-t-[#d8dedb] font-bold">Your school's sign-in link</h2>
                     <p class="mb-[2px] font-semibold text-zinc-500">Give this link to teachers and parents. Teachers sign in with their email and password. Parents sign in with their phone number and PIN</p>
                     <p id="school-link-text" class="link-text"></p>
@@ -967,8 +980,15 @@
             <div class="p-[clamp(20px,4vw,38px)]">
                 <div id="teacher-notices" class="mb-6"></div>
 
-                <section class="pt-4 border-t border-zinc-200 mb-8">
-                    <h2 class="text-base font-bold text-zinc-900 mb-3">Take attendance</h2>
+                <div class="flex flex-wrap gap-2 mb-5 pb-4 border-b border-zinc-200">
+                    <button id="teacher-tab-scores" type="button" class="bg-emerald-800 text-white font-semibold text-sm py-2 px-4 rounded-lg transition-colors">Enter student scores</button>
+                    <button id="teacher-tab-attendance" type="button" class="border border-zinc-300 bg-white hover:bg-zinc-100 text-zinc-800 font-semibold text-sm py-2 px-4 rounded-lg transition-colors">Take attendance</button>
+                </div>
+
+                <section id="teacher-attendance-panel" class="hidden mb-6">
+                    <div class="flex items-center justify-between gap-3 flex-wrap mb-3">
+                        <h2 class="text-base font-bold text-zinc-900">Take attendance</h2>
+                    </div>
 
                     <p id="attendance-empty" class="hidden text-sm text-zinc-600 bg-zinc-50 border border-zinc-200 rounded-xl p-4">No classes have been assigned to you yet. Ask the school admin.</p>
 
@@ -999,7 +1019,7 @@
                     </div>
                 </section>
 
-                <section class="pt-4 border-t border-zinc-200">
+                <section id="teacher-scores-panel">
                     <h2 class="text-base font-bold text-zinc-900 mb-3">Enter student scores</h2>
 
                     <p id="teacher-empty" class="hidden text-sm text-zinc-600 bg-zinc-50 border border-zinc-200 rounded-xl p-4">No classes have been assigned to you yet. Ask the school admin.</p>

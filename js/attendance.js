@@ -2,6 +2,11 @@
 // script.js calls loadAttendanceScreen() when a teacher signs in or refreshes the page.
 (function () {
 
+    const scoresTabBtn = document.getElementById("teacher-tab-scores");
+    const attendanceTabBtn = document.getElementById("teacher-tab-attendance");
+    const scoresPanel = document.getElementById("teacher-scores-panel");
+    const attendancePanel = document.getElementById("teacher-attendance-panel");
+
     const emptyText = document.getElementById("attendance-empty");
     const section = document.getElementById("attendance-section");
     const classSelect = document.getElementById("attendance-class");
@@ -15,7 +20,26 @@
     const successText = document.getElementById("attendance-success");
 
     let classes = [];
-    let students = []; // { student_id, student_name, section, status: 'present' | 'absent' | null }
+    let students = []; // { student_id, student_name, section, status, present_days, absent_days }
+
+    const ACTIVE_TAB_CLASS = "bg-emerald-800 text-white font-semibold text-sm py-2 px-4 rounded-lg transition-colors";
+    const INACTIVE_TAB_CLASS = "border border-zinc-300 bg-white hover:bg-zinc-100 text-zinc-800 font-semibold text-sm py-2 px-4 rounded-lg transition-colors";
+
+    function switchTeacherView(view) {
+        const showAttendance = view === "attendance";
+        attendancePanel.classList.toggle("hidden", !showAttendance);
+        scoresPanel.classList.toggle("hidden", showAttendance);
+        attendanceTabBtn.className = showAttendance ? ACTIVE_TAB_CLASS : INACTIVE_TAB_CLASS;
+        scoresTabBtn.className = showAttendance ? INACTIVE_TAB_CLASS : ACTIVE_TAB_CLASS;
+        if (showAttendance) {
+            loadClassAttendance();
+        }
+    }
+
+    if (scoresTabBtn && attendanceTabBtn) {
+        scoresTabBtn.addEventListener("click", () => switchTeacherView("scores"));
+        attendanceTabBtn.addEventListener("click", () => switchTeacherView("attendance"));
+    }
 
     function authHeaders() {
         return {
@@ -88,6 +112,37 @@
         }
     }
 
+    function buildAbsenceBadge(student) {
+        const absent = Number(student.absent_days) || 0;
+        const present = Number(student.present_days) || 0;
+        const total = absent + present;
+
+        if (absent < 2) {
+            return null;
+        }
+        if (absent === 2 && (total === 0 || present / total >= 0.75)) {
+            return null;
+        }
+
+        const badge = document.createElement("span");
+        badge.textContent = "Missed " + absent + (absent === 1 ? " day" : " days");
+        badge.style.display = "inline-block";
+        badge.style.marginLeft = "8px";
+        badge.style.padding = "2px 8px";
+        badge.style.borderRadius = "9999px";
+        badge.style.fontSize = "11px";
+        badge.style.fontWeight = "600";
+
+        if (absent >= 5) {
+            badge.style.backgroundColor = "#fee2e2";
+            badge.style.color = "#991b1b";
+        } else {
+            badge.style.backgroundColor = "#fef3c7";
+            badge.style.color = "#92400e";
+        }
+        return badge;
+    }
+
     function renderStudents() {
         tableWrap.innerHTML = "";
 
@@ -110,14 +165,20 @@
 
         const thead = document.createElement("thead");
         const headRow = document.createElement("tr");
-        headRow.className = "border-b border-zinc-200 text-left text-zinc-600";
+        headRow.className = "border-b border-zinc-200 text-zinc-600";
 
-        ["Student", "Attendance"].forEach((label, idx) => {
-            const th = document.createElement("th");
-            th.className = idx === 1 ? "py-2.5 px-2 font-semibold text-right" : "py-2.5 px-2 font-semibold";
-            th.textContent = label;
-            headRow.appendChild(th);
-        });
+        const thStudent = document.createElement("th");
+        thStudent.className = "py-2.5 px-2 font-semibold";
+        thStudent.style.textAlign = "left";
+        thStudent.textContent = "Student";
+
+        const thAtt = document.createElement("th");
+        thAtt.className = "py-2.5 px-2 font-semibold";
+        thAtt.style.textAlign = "right";
+        thAtt.textContent = "Attendance";
+
+        headRow.appendChild(thStudent);
+        headRow.appendChild(thAtt);
         thead.appendChild(headRow);
         table.appendChild(thead);
 
@@ -129,13 +190,32 @@
 
             const nameTd = document.createElement("td");
             nameTd.className = "py-3 px-2 font-medium text-zinc-900";
-            nameTd.textContent = student.student_name + (student.section ? " (" + student.section + ")" : "");
+
+            const nameSpan = document.createElement("span");
+            nameSpan.textContent = student.student_name + (student.section ? " (" + student.section + ")" : "");
+            nameTd.appendChild(nameSpan);
+
+            const badge = buildAbsenceBadge(student);
+            if (badge) {
+                nameTd.appendChild(badge);
+            }
+
+            const totalMarked = (Number(student.present_days) || 0) + (Number(student.absent_days) || 0);
+            if (totalMarked > 0) {
+                const sub = document.createElement("div");
+                sub.className = "text-xs text-zinc-500 mt-0.5";
+                sub.textContent = "Term total: " + (student.present_days || 0) + " / " + totalMarked + " days present";
+                nameTd.appendChild(sub);
+            }
 
             const actionTd = document.createElement("td");
             actionTd.className = "py-3 px-2";
+            actionTd.style.textAlign = "right";
 
             const btnGroup = document.createElement("div");
-            btnGroup.className = "flex justify-end gap-2";
+            btnGroup.style.display = "flex";
+            btnGroup.style.justifyContent = "flex-end";
+            btnGroup.style.gap = "8px";
 
             const presentBtn = document.createElement("button");
             presentBtn.type = "button";
@@ -259,6 +339,7 @@
             return;
         }
 
+        await loadClassAttendance();
         showSuccess("Attendance saved for " + date + ".");
     });
 
@@ -271,6 +352,7 @@
         tableWrap.innerHTML = "";
         toolbar.classList.add("hidden");
         saveBtn.classList.add("hidden");
+        switchTeacherView("scores");
 
         if (!dateInput.value) {
             dateInput.value = todayString();
@@ -304,8 +386,6 @@
             opt.textContent = c.class_name;
             classSelect.appendChild(opt);
         });
-
-        await loadClassAttendance();
     };
 
 })();

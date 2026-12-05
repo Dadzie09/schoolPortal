@@ -150,6 +150,10 @@
         summary.appendChild(el("span", "Total marks: " + (s.total_marks === null ? "-" : s.total_marks)));
         summary.appendChild(el("span", "Average: " + (s.average === null ? "-" : s.average)));
         summary.appendChild(el("span", "Position: " + (s.position === null ? "-" : ordinal(s.position) + " of " + report.classSize)));
+        const att = s.attendance;
+        summary.appendChild(el("span", "Attendance: " + (att && att.total > 0 ? att.present + " / " + att.total + " days" : "-")));
+        const att = s.attendance;
+        summary.appendChild(el("span", "Attendance: " + (att && att.total > 0 ? att.present + " / " + att.total + " days" : "-")));
 
         box.appendChild(summary);
 
@@ -209,6 +213,18 @@
 
         const card = el("div", null, "report-card");
 
+        if (report.schoolBadge) {
+            const logo = document.createElement("img");
+            logo.src = report.schoolBadge;
+            logo.alt = report.schoolName + " badge";
+            logo.style.display = "block";
+            logo.style.width = "56px";
+            logo.style.height = "56px";
+            logo.style.objectFit = "contain";
+            logo.style.margin = "0 auto 6px";
+            card.appendChild(logo);
+        }
+
         card.appendChild(el("h1", report.schoolName));
         card.appendChild(el("h2", "Report card · " + report.termLabel));
 
@@ -248,6 +264,10 @@
         summary.appendChild(el("span", "Total marks: " + (s.total_marks === null ? "-" : s.total_marks)));
         summary.appendChild(el("span", "Average: " + (s.average === null ? "-" : s.average)));
         summary.appendChild(el("span", "Position: " + (s.position === null ? "-" : ordinal(s.position) + " of " + report.classSize)));
+        const att = s.attendance;
+        summary.appendChild(el("span", "Attendance: " + (att && att.total > 0 ? att.present + " / " + att.total + " days" : "-")));
+        const att = s.attendance;
+        summary.appendChild(el("span", "Attendance: " + (att && att.total > 0 ? att.present + " / " + att.total + " days" : "-")));
         card.appendChild(summary);
 
         card.appendChild(el("p", "Printed on " + new Date().toLocaleDateString(undefined, { dateStyle: "long" }), "printed"));

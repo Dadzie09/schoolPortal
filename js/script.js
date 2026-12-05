@@ -160,8 +160,33 @@ function displaySchool(school) {
         }
     });
 
+    applySchoolBadge(school.badge_url || null);
+
     updateSchoolLinkDisplay();
 
+}
+
+function applySchoolBadge(badgeUrl) {
+    const src = badgeUrl || "icons/school-svgrepo-com.svg";
+
+    document.querySelectorAll('img[src="icons/school-svgrepo-com.svg"], img[data-school-badge="true"]').forEach((img) => {
+        img.dataset.schoolBadge = "true";
+        img.src = src;
+        if (badgeUrl) {
+            img.classList.add("rounded-md", "object-cover");
+        } else {
+            img.classList.remove("rounded-md", "object-cover");
+        }
+    });
+
+    const preview = document.getElementById("admin-badge-preview");
+    const resetBtn = document.getElementById("school-badge-reset");
+    if (preview) {
+        preview.src = src;
+    }
+    if (resetBtn) {
+        resetBtn.classList.toggle("hidden", !badgeUrl);
+    }
 }
 
 // OPEN LOGIN
@@ -643,6 +668,83 @@ const schoolLinkNote = document.getElementById("school-link-note");
 const startProgress = document.getElementById("start-progress");
 const startSteps = document.getElementById("start-steps");
 const forgotBtn = document.getElementById("forgot-btn");
+const schoolBadgeInput = document.getElementById("school-badge-input");
+const schoolBadgeReset = document.getElementById("school-badge-reset");
+const schoolBadgeError = document.getElementById("school-badge-error");
+const schoolBadgeNote = document.getElementById("school-badge-note");
+
+function resizeBadgeImage(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Could not read image file."));
+        reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("Invalid image file."));
+            img.onload = () => {
+                const maxSide = 160;
+                const scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+                const width = Math.max(1, Math.round(img.width * scale));
+                const height = Math.max(1, Math.round(img.height * scale));
+                const canvas = document.createElement("canvas");
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0, width, height);
+                resolve(canvas.toDataURL("image/png"));
+            };
+            img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+async function saveSchoolBadge(badgeUrl) {
+    if (schoolBadgeError) schoolBadgeError.textContent = "";
+    if (schoolBadgeNote) schoolBadgeNote.textContent = "";
+
+    const token = sessionStorage.getItem("token");
+    if (!token) return;
+
+    try {
+        const response = await fetch(API_URL + "/api/auth/school-badge", {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            },
+            body: JSON.stringify({ badgeUrl: badgeUrl })
+        });
+        const data = await response.json();
+        if (!response.ok) {
+            if (schoolBadgeError) schoolBadgeError.textContent = data.message || "Could not update badge.";
+            return;
+        }
+        applySchoolBadge(data.badge_url || null);
+        if (schoolBadgeNote) schoolBadgeNote.textContent = data.message || "School badge updated.";
+    } catch (err) {
+        if (schoolBadgeError) schoolBadgeError.textContent = "Cannot reach the server. Is it running?";
+    }
+}
+
+if (schoolBadgeInput) {
+    schoolBadgeInput.addEventListener("change", async () => {
+        const file = schoolBadgeInput.files && schoolBadgeInput.files[0];
+        schoolBadgeInput.value = "";
+        if (!file) return;
+        try {
+            const dataUrl = await resizeBadgeImage(file);
+            await saveSchoolBadge(dataUrl);
+        } catch (err) {
+            if (schoolBadgeError) schoolBadgeError.textContent = err.message;
+        }
+    });
+}
+
+if (schoolBadgeReset) {
+    schoolBadgeReset.addEventListener("click", () => {
+        saveSchoolBadge("");
+    });
+}
 
 if (forgotBtn) {
     forgotBtn.addEventListener("click", () => {

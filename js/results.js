@@ -523,6 +523,18 @@
         const card = document.createElement("div");
         card.className = "report-card";
 
+        if (data.schoolBadge) {
+            const logo = document.createElement("img");
+            logo.src = data.schoolBadge;
+            logo.alt = data.schoolName + " badge";
+            logo.style.display = "block";
+            logo.style.width = "56px";
+            logo.style.height = "56px";
+            logo.style.objectFit = "contain";
+            logo.style.margin = "0 auto 6px";
+            card.appendChild(logo);
+        }
+
         card.appendChild(textElement("h1", data.schoolName));
         card.appendChild(textElement("h2", "Report card · " + data.termLabel));
 
@@ -566,6 +578,11 @@
         summary.appendChild(textElement(
             "span",
             "Position: " + (student.position === null ? "-" : ordinal(student.position) + " of " + data.classSize)
+        ));
+        const att = student.attendance;
+        summary.appendChild(textElement(
+            "span",
+            "Attendance: " + (att && att.total > 0 ? att.present + " / " + att.total + " days" : "-")
         ));
         card.appendChild(summary);
 

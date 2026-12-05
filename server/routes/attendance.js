@@ -76,27 +76,67 @@ router.get('/', async (req, res) => {
             [req.user.schoolId, classId]
         );
 
+        const [currentTermRows] = await db.query(
+            'SELECT term_id FROM terms WHERE school_id = ? AND is_current = 1 LIMIT 1',
+            [req.user.schoolId]
+        );
+        const currentTermId = currentTermRows.length > 0 ? currentTermRows[0].term_id : null;
+
         const statusMap = {};
+        const summaryMap = {};
 
         if (students.length > 0) {
+            const studentIds = students.map((s) => s.student_id);
+
             const [attRows] = await db.query(
                 `SELECT student_id, status
                  FROM attendance
                  WHERE school_id = ? AND class_id = ? AND attendance_date = ? AND student_id IN (?)`,
-                [req.user.schoolId, classId, date, students.map((s) => s.student_id)]
+                [req.user.schoolId, classId, date, studentIds]
             );
 
             attRows.forEach((r) => {
                 statusMap[r.student_id] = r.status;
             });
+
+            const summarySql = currentTermId
+                ? `SELECT student_id,
+                          SUM(CASE WHEN status = 'present' THEN 1 ELSE 0 END) AS present_days,
+                          SUM(CASE WHEN status = 'absent' THEN 1 ELSE 0 END) AS absent_days
+                   FROM attendance
+                   WHERE school_id = ? AND class_id = ? AND student_id IN (?) AND (term_id = ? OR term_id IS NULL)
+                   GROUP BY student_id`
+                : `SELECT student_id,
+                          SUM(CASE WHEN status = 'present' THEN 1 ELSE 0 END) AS present_days,
+                          SUM(CASE WHEN status = 'absent' THEN 1 ELSE 0 END) AS absent_days
+                   FROM attendance
+                   WHERE school_id = ? AND class_id = ? AND student_id IN (?)
+                   GROUP BY student_id`;
+
+            const summaryParams = currentTermId
+                ? [req.user.schoolId, classId, studentIds, currentTermId]
+                : [req.user.schoolId, classId, studentIds];
+
+            const [sumRows] = await db.query(summarySql, summaryParams);
+            sumRows.forEach((r) => {
+                summaryMap[r.student_id] = {
+                    present_days: Number(r.present_days) || 0,
+                    absent_days: Number(r.absent_days) || 0
+                };
+            });
         }
 
-        const list = students.map((s) => ({
-            student_id: s.student_id,
-            student_name: s.student_name,
-            section: s.section,
-            status: statusMap[s.student_id] || null
-        }));
+        const list = students.map((s) => {
+            const sum = summaryMap[s.student_id] || { present_days: 0, absent_days: 0 };
+            return {
+                student_id: s.student_id,
+                student_name: s.student_name,
+                section: s.section,
+                status: statusMap[s.student_id] || null,
+                present_days: sum.present_days,
+                absent_days: sum.absent_days
+            };
+        });
 
         res.json({
             date,
@@ -153,16 +193,22 @@ router.post('/', async (req, res) => {
             }
         }
 
+        const [currentTermRows] = await db.query(
+            'SELECT term_id FROM terms WHERE school_id = ? AND is_current = 1 LIMIT 1',
+            [req.user.schoolId]
+        );
+        const currentTermId = currentTermRows.length > 0 ? currentTermRows[0].term_id : null;
+
         const connection = await db.getConnection();
         try {
             await connection.beginTransaction();
 
             for (const r of records) {
                 await connection.query(
-                    `INSERT INTO attendance (school_id, class_id, student_id, attendance_date, status, marked_by)
-                     VALUES (?, ?, ?, ?, ?, ?)
-                     ON DUPLICATE KEY UPDATE status = VALUES(status), marked_by = VALUES(marked_by)`,
-                    [req.user.schoolId, classId, Number(r.studentId), date, r.status, req.user.userId]
+                    `INSERT INTO attendance (school_id, class_id, student_id, term_id, attendance_date, status, marked_by)
+                     VALUES (?, ?, ?, ?, ?, ?, ?)
+                     ON DUPLICATE KEY UPDATE status = VALUES(status), marked_by = VALUES(marked_by), term_id = COALESCE(VALUES(term_id), term_id)`,
+                    [req.user.schoolId, classId, Number(r.studentId), currentTermId, date, r.status, req.user.userId]
                 );
             }
 

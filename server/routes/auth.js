@@ -109,7 +109,7 @@ router.post('/staff-login', async (req, res) => {
                 `SELECT u.user_id AS id, u.school_id, u.full_name, u.password_hash AS hash,
                         u.role, u.status, u.failed_attempts,
                         (u.locked_until IS NOT NULL AND u.locked_until > NOW()) AS is_locked,
-                        s.status AS school_status, s.school_name, s.school_slug
+                        s.status AS school_status, s.school_name, s.school_slug, s.badge_url, s.school_name, s.school_slug, s.badge_url
                  FROM users u
                  JOIN schools s ON s.school_id = u.school_id
                  WHERE s.school_slug = ? AND u.email = ?`,
@@ -140,7 +140,7 @@ router.post('/staff-login', async (req, res) => {
                 return res.json({
                     token,
                     user: { name: user.full_name, role: user.role },
-                    school: { school_name: user.school_name, school_slug: user.school_slug },
+                    school: { school_name: user.school_name, school_slug: user.school_slug, badge_url: user.badge_url || null },
                     terms
                 });
             }
@@ -206,7 +206,7 @@ router.post('/parent-login', async (req, res) => {
             `SELECT p.parent_id AS id, p.school_id, p.parent_name, p.pin_hash AS hash,
                     p.status, p.failed_attempts,
                     (p.locked_until IS NOT NULL AND p.locked_until > NOW()) AS is_locked,
-                    s.status AS school_status
+                    s.status AS school_status, s.school_name, s.school_slug, s.badge_url
              FROM parent_accounts p
              JOIN schools s ON s.school_id = p.school_id
              WHERE s.school_slug = ? AND p.phone = ?`,
@@ -231,7 +231,8 @@ router.post('/parent-login', async (req, res) => {
 
         res.json({
             token,
-            user: { name: parent.parent_name, role: 'parent' }
+            user: { name: parent.parent_name, role: 'parent' },
+            school: { school_name: parent.school_name, school_slug: parent.school_slug, badge_url: parent.badge_url || null }
         });
 
     } catch (error) {
@@ -270,7 +271,7 @@ router.get('/me', requireAuth, async (req, res) => {
         if (req.user.role === 'parent') {
             [rows] = await db.query(
                 `SELECT p.parent_name AS name, p.status,
-                        s.school_name, s.school_slug, s.status AS school_status
+                        s.school_name, s.school_slug, s.badge_url, s.status AS school_status
                  FROM parent_accounts p
                  JOIN schools s ON s.school_id = p.school_id
                  WHERE p.parent_id = ? AND p.school_id = ?`,
@@ -279,7 +280,7 @@ router.get('/me', requireAuth, async (req, res) => {
         } else {
             [rows] = await db.query(
                 `SELECT u.full_name AS name, u.status,
-                        s.school_name, s.school_slug, s.status AS school_status
+                        s.school_name, s.school_slug, s.badge_url, s.status AS school_status
                  FROM users u
                  JOIN schools s ON s.school_id = u.school_id
                  WHERE u.user_id = ? AND u.school_id = ?`,
@@ -299,7 +300,7 @@ router.get('/me', requireAuth, async (req, res) => {
 
         res.json({
             user: { name: account.name, role: req.user.role },
-            school: { school_name: account.school_name, school_slug: account.school_slug },
+            school: { school_name: account.school_name, school_slug: account.school_slug, badge_url: account.badge_url || null },
             terms
         });
 
@@ -383,7 +384,7 @@ router.post('/change-secret', requireAuth, async (req, res) => {
             [rows] = await db.query(
                 `SELECT p.parent_id AS id, p.pin_hash AS hash, p.status, p.failed_attempts,
                         (p.locked_until IS NOT NULL AND p.locked_until > NOW()) AS is_locked,
-                        s.status AS school_status
+                        s.status AS school_status, s.school_name, s.school_slug, s.badge_url
                  FROM parent_accounts p
                  JOIN schools s ON s.school_id = p.school_id
                  WHERE p.parent_id = ? AND p.school_id = ?`,
@@ -406,7 +407,7 @@ router.post('/change-secret', requireAuth, async (req, res) => {
             [rows] = await db.query(
                 `SELECT u.user_id AS id, u.password_hash AS hash, u.status, u.failed_attempts,
                         (u.locked_until IS NOT NULL AND u.locked_until > NOW()) AS is_locked,
-                        s.status AS school_status
+                        s.status AS school_status, s.school_name, s.school_slug, s.badge_url
                  FROM users u
                  JOIN schools s ON s.school_id = u.school_id
                  WHERE u.user_id = ? AND u.school_id = ?`,
@@ -650,6 +651,44 @@ router.delete('/admins/:id', requireAuth, requireRole('school_admin'), async (re
 
         console.error('Delete admin error:', error.message);
         res.status(500).json({ message: 'Could not delete the administrator.' });
+    }
+});
+
+
+// UPDATE OR RESET THE SCHOOL BADGE (school admins only)
+router.put('/school-badge', requireAuth, requireRole('school_admin'), async (req, res) => {
+    const badgeUrl = typeof req.body.badgeUrl === 'string' ? req.body.badgeUrl.trim() : '';
+
+    if (!badgeUrl) {
+        try {
+            await db.query('UPDATE schools SET badge_url = NULL WHERE school_id = ?', [req.user.schoolId]);
+            return res.json({ message: 'School badge reset to default.', badge_url: null });
+        } catch (error) {
+            console.error('Reset badge error:', error.message);
+            return res.status(500).json({ message: 'Could not reset the school badge.' });
+        }
+    }
+
+    const isDataImage = /^data:image\/(png|jpeg|jpg|webp|gif|svg\+xml);base64,/i.test(badgeUrl);
+    const isHttpsUrl = /^https:\/\/.+/i.test(badgeUrl);
+
+    if (!isDataImage && !isHttpsUrl) {
+        return res.status(400).json({ message: 'Choose a valid image file (PNG, JPG, WebP, or SVG).' });
+    }
+
+    if (badgeUrl.length > 350000) {
+        return res.status(400).json({ message: 'The badge image is too large. Please choose a smaller image.' });
+    }
+
+    try {
+        await db.query(
+            'UPDATE schools SET badge_url = ? WHERE school_id = ?',
+            [badgeUrl, req.user.schoolId]
+        );
+        res.json({ message: 'School badge updated.', badge_url: badgeUrl });
+    } catch (error) {
+        console.error('Update badge error:', error.message);
+        res.status(500).json({ message: 'Could not save the school badge.' });
     }
 });
 
