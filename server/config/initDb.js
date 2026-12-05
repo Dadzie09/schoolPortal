@@ -486,21 +486,43 @@ async function initDb() {
     const ownerName = (process.env.OWNER_NAME || "Platform Owner").trim();
 
     if (ownerEmail && ownerPassword.length >= 8) {
-        if (ownerEmail !== "me@example.com") {
-            await db.query("DELETE FROM platform_admins WHERE email = 'me@example.com'");
-        }
         const hash = await bcrypt.hash(ownerPassword, 10);
-        await db.query(
-            `INSERT INTO platform_admins (full_name, email, password_hash, status)
-             VALUES (?, ?, ?, 'active')
-             ON DUPLICATE KEY UPDATE
-                full_name = VALUES(full_name),
-                password_hash = VALUES(password_hash),
-                status = 'active',
-                failed_attempts = 0,
-                locked_until = NULL`,
-            [ownerName, ownerEmail, hash]
+        const [existingOwner] = await db.query(
+            "SELECT platform_admin_id FROM platform_admins WHERE email = ? LIMIT 1",
+            [ownerEmail]
         );
+
+        if (existingOwner.length > 0) {
+            await db.query(
+                `UPDATE platform_admins
+                 SET full_name = ?, password_hash = ?, status = 'active', failed_attempts = 0, locked_until = NULL
+                 WHERE platform_admin_id = ?`,
+                [ownerName, hash, existingOwner[0].platform_admin_id]
+            );
+            if (ownerEmail !== "me@example.com") {
+                await db.query(
+                    "UPDATE platform_admins SET status = 'disabled' WHERE email = 'me@example.com'"
+                );
+            }
+        } else {
+            const [legacy] = await db.query(
+                "SELECT platform_admin_id FROM platform_admins WHERE email = 'me@example.com' LIMIT 1"
+            );
+            if (legacy.length > 0) {
+                await db.query(
+                    `UPDATE platform_admins
+                     SET full_name = ?, email = ?, password_hash = ?, status = 'active', failed_attempts = 0, locked_until = NULL
+                     WHERE platform_admin_id = ?`,
+                    [ownerName, ownerEmail, hash, legacy[0].platform_admin_id]
+                );
+            } else {
+                await db.query(
+                    `INSERT INTO platform_admins (full_name, email, password_hash, status)
+                     VALUES (?, ?, ?, 'active')`,
+                    [ownerName, ownerEmail, hash]
+                );
+            }
+        }
     }
 
     const [admins] = await db.query("SELECT platform_admin_id FROM platform_admins LIMIT 1");
