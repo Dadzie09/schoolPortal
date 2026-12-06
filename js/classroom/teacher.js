@@ -14,7 +14,8 @@
     const INPUT_CLS = "w-full border border-zinc-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800";
 
     let assignments = []; // teacher's class-subject assignments
-    let activeSubTab = "notes"; // 'notes' | 'create' | 'submissions'
+    let assignmentsLoaded = false;
+    let activeSubTab = sessionStorage.getItem("classroomSubTab") || "notes"; // 'notes' | 'create' | 'submissions'
     let builderQuestions = [];
     let currentSubmissionsData = null;
 
@@ -55,8 +56,9 @@
         return p;
     }
 
-    function openClassroomPanel() {
+    async function openClassroomPanel() {
         if (!window.SCHOOL_CLASSROOM_ENABLED) return;
+        sessionStorage.setItem("teacherTab", "classroom");
         if (scoresPanel) scoresPanel.classList.add("hidden");
         if (attPanel) attPanel.classList.add("hidden");
         panel.classList.remove("hidden");
@@ -64,6 +66,11 @@
         if (scoresBtn) scoresBtn.className = INACTIVE_TAB;
         if (attBtn) attBtn.className = INACTIVE_TAB;
         tabBtn.className = ACTIVE_TAB;
+
+        if (!assignmentsLoaded) {
+            panel.innerHTML = '<p class="text-sm text-zinc-500">Loading Classroom...</p>';
+            await window.loadTeacherClassroom();
+        }
 
         renderShell();
     }
@@ -96,6 +103,7 @@
             b.className = activeSubTab === t.id ? ACTIVE_TAB : INACTIVE_TAB;
             b.addEventListener("click", () => {
                 activeSubTab = t.id;
+                sessionStorage.setItem("classroomSubTab", t.id);
                 renderShell();
             });
             subBar.appendChild(b);
@@ -1017,6 +1025,7 @@
         const res = await api("/teacher/assignments");
         if (res.ok) {
             assignments = res.data.assignments || [];
+            assignmentsLoaded = true;
         }
     };
 })();

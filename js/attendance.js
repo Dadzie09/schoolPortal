@@ -26,6 +26,7 @@
     const INACTIVE_TAB_CLASS = "border border-zinc-300 bg-white hover:bg-zinc-100 text-zinc-800 font-semibold text-sm py-2 px-4 rounded-lg transition-colors";
 
     function switchTeacherView(view) {
+        sessionStorage.setItem("teacherTab", view);
         const showAttendance = view === "attendance";
         const classroomPanel = document.getElementById("teacher-classroom-panel");
         const classroomTabBtn = document.getElementById("teacher-tab-classroom");
@@ -357,7 +358,12 @@
         tableWrap.innerHTML = "";
         toolbar.classList.add("hidden");
         saveBtn.classList.add("hidden");
-        switchTeacherView("scores");
+        const savedTeacherTab = sessionStorage.getItem("teacherTab");
+        if (savedTeacherTab === "attendance") {
+            switchTeacherView("attendance");
+        } else if (savedTeacherTab !== "classroom" || !window.SCHOOL_CLASSROOM_ENABLED) {
+            switchTeacherView("scores");
+        }
 
         if (!dateInput.value) {
             dateInput.value = todayString();

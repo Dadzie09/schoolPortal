@@ -1,17 +1,50 @@
 // CLASSROOM — STUDENT / PARENT PORTAL
 (function () {
     const section = document.getElementById("parent-classroom-section");
+    const resultsPanel = document.getElementById("parent-results-panel");
+    const tabResultsBtn = document.getElementById("parent-tab-results");
+    const tabClassroomBtn = document.getElementById("parent-tab-classroom");
     if (!section) return;
 
     const BTN_PRIMARY = "bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-sm py-2 px-4 rounded-lg transition-colors";
     const BTN_OUTLINE = "border border-zinc-300 bg-white hover:bg-zinc-100 text-zinc-800 font-semibold text-sm py-2 px-4 rounded-lg transition-colors";
 
     let children = [];
+    let childrenLoaded = false;
     let selectedStudent = null;
     let selectedSubject = null;
     let activeAttempt = null;
     let currentQIndex = 0;
     let saveTimer = null;
+    let deadlineTimer = null;
+
+    function switchParentView(view) {
+        if (!window.SCHOOL_CLASSROOM_ENABLED) {
+            section.classList.add("hidden");
+            if (resultsPanel) resultsPanel.classList.remove("hidden");
+            return;
+        }
+        sessionStorage.setItem("parentTab", view);
+        const showClassroom = view === "classroom";
+        section.classList.toggle("hidden", !showClassroom);
+        if (resultsPanel) resultsPanel.classList.toggle("hidden", showClassroom);
+        if (tabResultsBtn) tabResultsBtn.className = showClassroom ? BTN_OUTLINE : BTN_PRIMARY;
+        if (tabClassroomBtn) tabClassroomBtn.className = showClassroom ? BTN_PRIMARY : BTN_OUTLINE;
+
+        if (showClassroom) {
+            if (!childrenLoaded) {
+                section.innerHTML = '<p class="text-sm text-zinc-500">Loading Classroom...</p>';
+                window.loadStudentClassroom(true);
+            } else if (!activeAttempt && !selectedSubject) {
+                renderSubjects();
+            }
+        }
+    }
+
+    if (tabResultsBtn && tabClassroomBtn) {
+        tabResultsBtn.addEventListener("click", () => switchParentView("results"));
+        tabClassroomBtn.addEventListener("click", () => switchParentView("classroom"));
+    }
 
     async function api(path, method, body) {
         try {
@@ -139,7 +172,7 @@
         subjects.forEach((sub) => {
             const card = document.createElement("button");
             card.type = "button";
-            card.className = "text-left border border-zinc-200 rounded-xl p-4 bg-white hover:border-emerald-700 hover:shadow-sm transition-all";
+            card.className = "text-left border border-zinc-200 border-l-4 border-l-emerald-800 rounded-xl p-4 bg-white hover:shadow-md transition-all";
 
             const name = document.createElement("p");
             name.className = "font-bold text-base text-zinc-900";
@@ -462,11 +495,29 @@
         submitBtn.type = "button";
         submitBtn.textContent = "Submit Assignment";
         submitBtn.className = BTN_PRIMARY;
+
+        function checkDeadlineLive() {
+            if (!activeAttempt || !activeAttempt.due_at) return false;
+            const past = Date.now() > new Date(activeAttempt.due_at).getTime();
+            if (past) {
+                submitBtn.classList.add("hidden");
+                errP.textContent = "The deadline has passed. Submission is closed.";
+            }
+            return past;
+        }
+
+        clearInterval(deadlineTimer);
+        if (!checkDeadlineLive()) {
+            deadlineTimer = setInterval(checkDeadlineLive, 5000);
+        }
+
         submitBtn.addEventListener("click", async () => {
+            if (checkDeadlineLive()) return;
             if (!confirm("Submit your assignment now? You cannot change answers after submitting.")) return;
             submitBtn.disabled = true;
             submitBtn.textContent = "Submitting...";
             clearTimeout(saveTimer);
+            clearInterval(deadlineTimer);
             if (q.type === "written") {
                 await saveCurrentAnswer(q, null, q.written_text || "", saveStat);
             }
@@ -569,17 +620,23 @@
         appendFooter();
     }
 
-    window.loadStudentClassroom = async function () {
+    window.loadStudentClassroom = async function (forceOpen) {
         if (!window.SCHOOL_CLASSROOM_ENABLED) {
             section.classList.add("hidden");
             return;
         }
-        section.classList.remove("hidden");
         const res = await api("/student/children");
         if (!res.ok) return;
         children = res.data.children || [];
+        childrenLoaded = true;
         selectedStudent = children[0] || null;
         selectedSubject = null;
-        renderSubjects();
+
+        if (forceOpen || sessionStorage.getItem("parentTab") === "classroom") {
+            switchParentView("classroom");
+            renderSubjects();
+        } else {
+            switchParentView("results");
+        }
     };
 })();

@@ -171,9 +171,13 @@ function displaySchool(school) {
     if (teacherClsBtn) {
         teacherClsBtn.classList.toggle("hidden", !window.SCHOOL_CLASSROOM_ENABLED);
     }
+    const parentClsTabs = document.getElementById("parent-view-tabs");
+    if (parentClsTabs) {
+        parentClsTabs.classList.toggle("hidden", !window.SCHOOL_CLASSROOM_ENABLED);
+    }
     const parentClsSection = document.getElementById("parent-classroom-section");
-    if (parentClsSection) {
-        parentClsSection.classList.toggle("hidden", !window.SCHOOL_CLASSROOM_ENABLED);
+    if (parentClsSection && !window.SCHOOL_CLASSROOM_ENABLED) {
+        parentClsSection.classList.add("hidden");
     }
 
     updateSchoolLinkDisplay();
@@ -323,7 +327,12 @@ function enterApp(user, terms) {
         }
 
         if (window.SCHOOL_CLASSROOM_ENABLED && typeof loadTeacherClassroom === "function") {
-            loadTeacherClassroom();
+            loadTeacherClassroom().then(() => {
+                if (sessionStorage.getItem("teacherTab") === "classroom") {
+                    const clsBtn = document.getElementById("teacher-tab-classroom");
+                    if (clsBtn) clsBtn.click();
+                }
+            });
         }
 
         if (typeof loadPolicies === "function") {
@@ -365,6 +374,8 @@ function signOut() {
 
     sessionStorage.removeItem("token");
     sessionStorage.removeItem("tab");
+    sessionStorage.removeItem("teacherTab");
+    sessionStorage.removeItem("parentTab");
 
     // Reload gives a clean page. The school is remembered,
     // so the landing page shows the school name again.
