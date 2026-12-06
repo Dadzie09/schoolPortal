@@ -15,6 +15,7 @@ const policyRoutes = require('./routes/policies');
 const parentPortalRoutes = require('./routes/parentPortal');
 const ownerRoutes = require('./routes/owner');
 const attendanceRoutes = require('./routes/attendance');
+const classroomRoutes = require('./classroom/routes');
 const express = require('express');
 const cors = require('cors');
 const db = require('./config/db');
@@ -128,6 +129,7 @@ app.use('/api/policies', policyRoutes);
 app.use('/api/parent', parentPortalRoutes);
 app.use('/api/owner', ownerRoutes);
 app.use('/api/attendance', attendanceRoutes);
+app.use('/api/classroom', classroomRoutes);
 
 console.log('RUNNING FILE:', __filename);
 console.log('SCHOOL LOOKUP ROUTE REGISTERED');

@@ -166,6 +166,16 @@ function displaySchool(school) {
 
     applySchoolBadge(school.badge_url || null);
 
+    window.SCHOOL_CLASSROOM_ENABLED = Boolean(school.classroom_enabled);
+    const teacherClsBtn = document.getElementById("teacher-tab-classroom");
+    if (teacherClsBtn) {
+        teacherClsBtn.classList.toggle("hidden", !window.SCHOOL_CLASSROOM_ENABLED);
+    }
+    const parentClsSection = document.getElementById("parent-classroom-section");
+    if (parentClsSection) {
+        parentClsSection.classList.toggle("hidden", !window.SCHOOL_CLASSROOM_ENABLED);
+    }
+
     updateSchoolLinkDisplay();
 
 }
@@ -312,6 +322,10 @@ function enterApp(user, terms) {
             loadAttendanceScreen();
         }
 
+        if (window.SCHOOL_CLASSROOM_ENABLED && typeof loadTeacherClassroom === "function") {
+            loadTeacherClassroom();
+        }
+
         if (typeof loadPolicies === "function") {
             loadPolicies();
         }
@@ -335,6 +349,10 @@ function enterApp(user, terms) {
         }
         if (typeof loadParentScreen === "function") {
             loadParentScreen();
+        }
+
+        if (window.SCHOOL_CLASSROOM_ENABLED && typeof loadStudentClassroom === "function") {
+            loadStudentClassroom();
         }
 
     }

@@ -986,7 +986,10 @@
                 <div class="flex flex-wrap gap-2 mb-5 pb-4 border-b border-zinc-200">
                     <button id="teacher-tab-scores" type="button" class="bg-emerald-800 text-white font-semibold text-sm py-2 px-4 rounded-lg transition-colors">Enter student scores</button>
                     <button id="teacher-tab-attendance" type="button" class="border border-zinc-300 bg-white hover:bg-zinc-100 text-zinc-800 font-semibold text-sm py-2 px-4 rounded-lg transition-colors">Take attendance</button>
+                    <button id="teacher-tab-classroom" type="button" class="hidden border border-zinc-300 bg-white hover:bg-zinc-100 text-zinc-800 font-semibold text-sm py-2 px-4 rounded-lg transition-colors">Classroom</button>
                 </div>
+
+                <section id="teacher-classroom-panel" class="hidden mb-6"></section>
 
                 <section id="teacher-attendance-panel" class="hidden mb-6">
                     <div class="flex items-center justify-between gap-3 flex-wrap mb-3">
@@ -1090,6 +1093,8 @@
                     <div id="children-results" class="mt-4"></div>
                 </section>
 
+                <section id="parent-classroom-section" class="hidden mt-8 pt-6 border-t border-zinc-200"></section>
+
                 <div id="parent-policies" class="mt-8 pt-6 border-t border-zinc-200"></div>
 
                 <details class="py-3.5 px-4 border border-zinc-200 rounded-xl bg-zinc-50/60 mt-6">
@@ -1111,6 +1116,8 @@
     <script src="js/parents.js"></script>
     <script src="js/scores.js"></script>
     <script src="js/attendance.js"></script>
+    <script src="js/classroom/teacher.js"></script>
+    <script src="js/classroom/student.js"></script>
     <script src="js/notices.js"></script>
     <script src="js/results.js"></script>
     <script src="js/fees.js"></script>

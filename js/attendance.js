@@ -27,6 +27,11 @@
 
     function switchTeacherView(view) {
         const showAttendance = view === "attendance";
+        const classroomPanel = document.getElementById("teacher-classroom-panel");
+        const classroomTabBtn = document.getElementById("teacher-tab-classroom");
+        if (classroomPanel) classroomPanel.classList.add("hidden");
+        if (classroomTabBtn) classroomTabBtn.className = INACTIVE_TAB_CLASS + (window.SCHOOL_CLASSROOM_ENABLED ? "" : " hidden");
+
         attendancePanel.classList.toggle("hidden", !showAttendance);
         scoresPanel.classList.toggle("hidden", showAttendance);
         attendanceTabBtn.className = showAttendance ? ACTIVE_TAB_CLASS : INACTIVE_TAB_CLASS;

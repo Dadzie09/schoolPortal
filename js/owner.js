@@ -190,6 +190,16 @@
             }
             titleRow.appendChild(badge);
 
+            const clsBadge = document.createElement("span");
+            if (s.classroom_enabled) {
+                clsBadge.className = "bg-amber-100 text-amber-800 font-semibold py-0.5 px-2.5 rounded-full text-xs";
+                clsBadge.textContent = "Classroom: ON";
+            } else {
+                clsBadge.className = "bg-zinc-100 text-zinc-600 font-semibold py-0.5 px-2.5 rounded-full text-xs";
+                clsBadge.textContent = "Classroom: OFF";
+            }
+            titleRow.appendChild(clsBadge);
+
             // Code + Admin email
             const codeLine = document.createElement("p");
             codeLine.className = "text-sm text-zinc-600";
@@ -259,6 +269,12 @@
                 s.status === "active" ? "Switch off" : "Switch on",
                 () => toggleSchoolStatus(s),
                 s.status === "active"
+            ));
+
+            buttons.appendChild(makeButton(
+                s.classroom_enabled ? "Disable Classroom" : "Enable Classroom",
+                () => toggleClassroom(s),
+                false
             ));
 
             buttons.appendChild(makeButton("Delete school", () => {
@@ -464,6 +480,34 @@
             schoolError.textContent = "Cannot reach the server. Is it running?";
         }
 
+    }
+
+    async function toggleClassroom(school) {
+        schoolError.textContent = "";
+        schoolNote.textContent = "";
+
+        const nextEnabled = !school.classroom_enabled;
+
+        try {
+            const response = await fetch(API_URL + "/api/owner/schools/" + school.school_id + "/classroom", {
+                method: "PATCH",
+                headers: authHeaders(),
+                body: JSON.stringify({ enabled: nextEnabled })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                schoolError.textContent = data.message || "Could not update Classroom.";
+                return;
+            }
+
+            await loadSchools();
+            schoolNote.textContent =
+                "Classroom for " + school.school_name + " is now " + (nextEnabled ? "enabled." : "disabled.");
+        } catch (error) {
+            schoolError.textContent = "Cannot reach the server. Is it running?";
+        }
     }
 
     async function deleteSchool(school) {

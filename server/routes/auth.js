@@ -132,7 +132,7 @@ router.post('/staff-login', async (req, res) => {
                 `SELECT u.user_id AS id, u.school_id, u.full_name, u.password_hash AS hash,
                         u.role, u.status, u.failed_attempts,
                         (u.locked_until IS NOT NULL AND u.locked_until > NOW()) AS is_locked,
-                        s.status AS school_status, s.school_name, s.school_slug, s.badge_url, s.school_name, s.school_slug, s.badge_url
+                        s.status AS school_status, s.school_name, s.school_slug, s.badge_url, s.classroom_enabled, s.classroom_enabled, s.school_name, s.school_slug, s.badge_url
                  FROM users u
                  JOIN schools s ON s.school_id = u.school_id
                  WHERE s.school_slug = ? AND u.email = ?`,
@@ -163,7 +163,7 @@ router.post('/staff-login', async (req, res) => {
                 return res.json({
                     token,
                     user: { name: user.full_name, role: user.role },
-                    school: { school_name: user.school_name, school_slug: user.school_slug, badge_url: user.badge_url || null },
+                    school: { school_name: user.school_name, school_slug: user.school_slug, badge_url: user.badge_url || null, classroom_enabled: user.classroom_enabled === 1 },
                     terms
                 });
             }
@@ -229,7 +229,7 @@ router.post('/parent-login', async (req, res) => {
             `SELECT p.parent_id AS id, p.school_id, p.parent_name, p.pin_hash AS hash,
                     p.status, p.failed_attempts,
                     (p.locked_until IS NOT NULL AND p.locked_until > NOW()) AS is_locked,
-                    s.status AS school_status, s.school_name, s.school_slug, s.badge_url
+                    s.status AS school_status, s.school_name, s.school_slug, s.badge_url, s.classroom_enabled
              FROM parent_accounts p
              JOIN schools s ON s.school_id = p.school_id
              WHERE s.school_slug = ? AND p.phone = ?`,
@@ -255,7 +255,7 @@ router.post('/parent-login', async (req, res) => {
         res.json({
             token,
             user: { name: parent.parent_name, role: 'parent' },
-            school: { school_name: parent.school_name, school_slug: parent.school_slug, badge_url: parent.badge_url || null }
+            school: { school_name: parent.school_name, school_slug: parent.school_slug, badge_url: parent.badge_url || null, classroom_enabled: parent.classroom_enabled === 1 }
         });
 
     } catch (error) {
@@ -294,7 +294,7 @@ router.get('/me', requireAuth, async (req, res) => {
         if (req.user.role === 'parent') {
             [rows] = await db.query(
                 `SELECT p.parent_name AS name, p.status,
-                        s.school_name, s.school_slug, s.badge_url, s.status AS school_status
+                        s.school_name, s.school_slug, s.badge_url, s.classroom_enabled, s.status AS school_status
                  FROM parent_accounts p
                  JOIN schools s ON s.school_id = p.school_id
                  WHERE p.parent_id = ? AND p.school_id = ?`,
@@ -303,7 +303,7 @@ router.get('/me', requireAuth, async (req, res) => {
         } else {
             [rows] = await db.query(
                 `SELECT u.full_name AS name, u.status,
-                        s.school_name, s.school_slug, s.badge_url, s.status AS school_status
+                        s.school_name, s.school_slug, s.badge_url, s.classroom_enabled, s.status AS school_status
                  FROM users u
                  JOIN schools s ON s.school_id = u.school_id
                  WHERE u.user_id = ? AND u.school_id = ?`,
@@ -323,7 +323,7 @@ router.get('/me', requireAuth, async (req, res) => {
 
         res.json({
             user: { name: account.name, role: req.user.role },
-            school: { school_name: account.school_name, school_slug: account.school_slug, badge_url: account.badge_url || null },
+            school: { school_name: account.school_name, school_slug: account.school_slug, badge_url: account.badge_url || null, classroom_enabled: account.classroom_enabled === 1 },
             terms
         });
 
@@ -407,7 +407,7 @@ router.post('/change-secret', requireAuth, async (req, res) => {
             [rows] = await db.query(
                 `SELECT p.parent_id AS id, p.pin_hash AS hash, p.status, p.failed_attempts,
                         (p.locked_until IS NOT NULL AND p.locked_until > NOW()) AS is_locked,
-                        s.status AS school_status, s.school_name, s.school_slug, s.badge_url
+                        s.status AS school_status, s.school_name, s.school_slug, s.badge_url, s.classroom_enabled, s.classroom_enabled
                  FROM parent_accounts p
                  JOIN schools s ON s.school_id = p.school_id
                  WHERE p.parent_id = ? AND p.school_id = ?`,
@@ -430,7 +430,7 @@ router.post('/change-secret', requireAuth, async (req, res) => {
             [rows] = await db.query(
                 `SELECT u.user_id AS id, u.password_hash AS hash, u.status, u.failed_attempts,
                         (u.locked_until IS NOT NULL AND u.locked_until > NOW()) AS is_locked,
-                        s.status AS school_status, s.school_name, s.school_slug, s.badge_url
+                        s.status AS school_status, s.school_name, s.school_slug, s.badge_url, s.classroom_enabled, s.classroom_enabled
                  FROM users u
                  JOIN schools s ON s.school_id = u.school_id
                  WHERE u.user_id = ? AND u.school_id = ?`,

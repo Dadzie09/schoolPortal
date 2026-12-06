@@ -19,7 +19,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 router.get('/schools', async (req, res) => {
     try {
         const [schools] = await db.query(
-            `SELECT s.school_id, s.school_name, s.school_slug, s.status, s.created_at,
+            `SELECT s.school_id, s.school_name, s.school_slug, s.status, s.classroom_enabled, s.created_at,
                     (SELECT u.email FROM users u
                       WHERE u.school_id = s.school_id AND u.role = 'school_admin'
                       ORDER BY u.user_id ASC LIMIT 1) AS admin_email,
@@ -57,6 +57,7 @@ router.get('/schools', async (req, res) => {
                 school_name: s.school_name,
                 school_slug: s.school_slug,
                 status: s.status,
+                classroom_enabled: s.classroom_enabled === 1,
                 created_at: s.created_at,
                 admin_email: s.admin_email,
                 admin_name: s.admin_name,
@@ -177,6 +178,34 @@ router.patch('/schools/:id/status', async (req, res) => {
 });
 
 
+// ENABLE OR DISABLE CLASSROOM FOR A SCHOOL
+router.patch('/schools/:id/classroom', async (req, res) => {
+    const id = Number(req.params.id);
+    const enabled = req.body.enabled;
+
+    if (!Number.isInteger(id) || id < 1 || typeof enabled !== 'boolean') {
+        return res.status(400).json({ message: 'Invalid request.' });
+    }
+
+    try {
+        const [found] = await db.query('SELECT school_id FROM schools WHERE school_id = ?', [id]);
+        if (found.length === 0) {
+            return res.status(404).json({ message: 'School not found.' });
+        }
+
+        await db.query(
+            'UPDATE schools SET classroom_enabled = ? WHERE school_id = ?',
+            [enabled ? 1 : 0, id]
+        );
+
+        res.json({ message: 'Classroom updated.', classroom_enabled: enabled });
+    } catch (error) {
+        console.error('Toggle classroom error:', error.message);
+        res.status(500).json({ message: 'Could not update Classroom.' });
+    }
+});
+
+
 // RESET A SCHOOL ADMINISTRATOR'S PASSWORD
 router.patch('/schools/:id/admin-password', async (req, res) => {
     const id = Number(req.params.id);
@@ -282,6 +311,12 @@ router.delete('/schools/:id', async (req, res) => {
 
         await connection.beginTransaction();
 
+        await connection.query('DELETE FROM classroom_reopens WHERE school_id = ?', [id]);
+        await connection.query('DELETE FROM classroom_answers WHERE school_id = ?', [id]);
+        await connection.query('DELETE FROM classroom_attempts WHERE school_id = ?', [id]);
+        await connection.query('DELETE FROM classroom_questions WHERE school_id = ?', [id]);
+        await connection.query('DELETE FROM classroom_assignments WHERE school_id = ?', [id]);
+        await connection.query('DELETE FROM classroom_notes WHERE school_id = ?', [id]);
         await connection.query('DELETE FROM attendance WHERE school_id = ?', [id]);
         await connection.query('DELETE FROM payments WHERE school_id = ?', [id]);
         await connection.query('DELETE FROM student_charges WHERE school_id = ?', [id]);

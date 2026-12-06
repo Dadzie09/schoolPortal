@@ -36,6 +36,7 @@ const TABLE_QUERIES = [
       \`created_at\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
       \`updated_at\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
       \`hide_results_when_owing\` tinyint(1) NOT NULL DEFAULT '0',
+      \`classroom_enabled\` tinyint(1) NOT NULL DEFAULT '0',
       \`badge_url\` mediumtext COLLATE utf8mb4_unicode_ci DEFAULT NULL,
       PRIMARY KEY (\`school_id\`),
       UNIQUE KEY \`school_slug\` (\`school_slug\`)
@@ -435,6 +436,120 @@ const TABLE_QUERIES = [
       CONSTRAINT \`fk_attendance_school_class\` FOREIGN KEY (\`school_id\`, \`class_id\`) REFERENCES \`classes\` (\`school_id\`, \`class_id\`),
       CONSTRAINT \`fk_attendance_school_student\` FOREIGN KEY (\`school_id\`, \`student_id\`) REFERENCES \`students\` (\`school_id\`, \`student_id\`),
       CONSTRAINT \`fk_attendance_school_user\` FOREIGN KEY (\`school_id\`, \`marked_by\`) REFERENCES \`users\` (\`school_id\`, \`user_id\`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+
+    `CREATE TABLE IF NOT EXISTS \`classroom_notes\` (
+      \`note_id\` int unsigned NOT NULL AUTO_INCREMENT,
+      \`school_id\` int unsigned NOT NULL,
+      \`class_id\` int unsigned NOT NULL,
+      \`subject_id\` int unsigned NOT NULL,
+      \`term_id\` int unsigned DEFAULT NULL,
+      \`teacher_id\` int unsigned NOT NULL,
+      \`title\` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
+      \`instructions\` text COLLATE utf8mb4_unicode_ci,
+      \`file_key\` varchar(500) COLLATE utf8mb4_unicode_ci NOT NULL,
+      \`file_name\` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+      \`file_size\` int unsigned NOT NULL,
+      \`created_at\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (\`note_id\`),
+      KEY \`idx_cn_school_class\` (\`school_id\`,\`class_id\`,\`subject_id\`),
+      CONSTRAINT \`fk_cn_school\` FOREIGN KEY (\`school_id\`) REFERENCES \`schools\` (\`school_id\`),
+      CONSTRAINT \`fk_cn_class\` FOREIGN KEY (\`school_id\`, \`class_id\`) REFERENCES \`classes\` (\`school_id\`, \`class_id\`),
+      CONSTRAINT \`fk_cn_subject\` FOREIGN KEY (\`school_id\`, \`subject_id\`) REFERENCES \`subjects\` (\`school_id\`, \`subject_id\`),
+      CONSTRAINT \`fk_cn_teacher\` FOREIGN KEY (\`school_id\`, \`teacher_id\`) REFERENCES \`users\` (\`school_id\`, \`user_id\`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+
+    `CREATE TABLE IF NOT EXISTS \`classroom_assignments\` (
+      \`assignment_id\` int unsigned NOT NULL AUTO_INCREMENT,
+      \`school_id\` int unsigned NOT NULL,
+      \`class_id\` int unsigned NOT NULL,
+      \`subject_id\` int unsigned NOT NULL,
+      \`term_id\` int unsigned DEFAULT NULL,
+      \`teacher_id\` int unsigned NOT NULL,
+      \`title\` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
+      \`instructions\` text COLLATE utf8mb4_unicode_ci,
+      \`due_at\` datetime NOT NULL,
+      \`max_attempts\` tinyint unsigned NOT NULL DEFAULT '1',
+      \`show_review\` tinyint(1) NOT NULL DEFAULT '0',
+      \`created_at\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      \`updated_at\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      PRIMARY KEY (\`assignment_id\`),
+      KEY \`idx_ca_school_class\` (\`school_id\`,\`class_id\`,\`subject_id\`),
+      CONSTRAINT \`fk_ca_school\` FOREIGN KEY (\`school_id\`) REFERENCES \`schools\` (\`school_id\`),
+      CONSTRAINT \`fk_ca_class\` FOREIGN KEY (\`school_id\`, \`class_id\`) REFERENCES \`classes\` (\`school_id\`, \`class_id\`),
+      CONSTRAINT \`fk_ca_subject\` FOREIGN KEY (\`school_id\`, \`subject_id\`) REFERENCES \`subjects\` (\`school_id\`, \`subject_id\`),
+      CONSTRAINT \`fk_ca_teacher\` FOREIGN KEY (\`school_id\`, \`teacher_id\`) REFERENCES \`users\` (\`school_id\`, \`user_id\`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+
+    `CREATE TABLE IF NOT EXISTS \`classroom_questions\` (
+      \`question_id\` int unsigned NOT NULL AUTO_INCREMENT,
+      \`assignment_id\` int unsigned NOT NULL,
+      \`school_id\` int unsigned NOT NULL,
+      \`sort_order\` int unsigned NOT NULL,
+      \`question_type\` enum('mc','written') COLLATE utf8mb4_unicode_ci NOT NULL,
+      \`question_text\` text COLLATE utf8mb4_unicode_ci NOT NULL,
+      \`option_a\` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+      \`option_b\` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+      \`option_c\` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+      \`option_d\` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+      \`correct_option\` char(1) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+      \`marks\` decimal(6,2) NOT NULL DEFAULT '1.00',
+      PRIMARY KEY (\`question_id\`),
+      KEY \`idx_cq_assignment\` (\`assignment_id\`),
+      CONSTRAINT \`fk_cq_assignment\` FOREIGN KEY (\`assignment_id\`) REFERENCES \`classroom_assignments\` (\`assignment_id\`) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+
+    `CREATE TABLE IF NOT EXISTS \`classroom_attempts\` (
+      \`attempt_id\` int unsigned NOT NULL AUTO_INCREMENT,
+      \`assignment_id\` int unsigned NOT NULL,
+      \`school_id\` int unsigned NOT NULL,
+      \`student_id\` int unsigned NOT NULL,
+      \`attempt_number\` tinyint unsigned NOT NULL DEFAULT '1',
+      \`status\` enum('in_progress','submitted') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'in_progress',
+      \`question_order\` json NOT NULL,
+      \`option_orders\` json NOT NULL,
+      \`started_at\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      \`submitted_at\` timestamp NULL DEFAULT NULL,
+      \`mc_score\` decimal(7,2) NOT NULL DEFAULT '0.00',
+      \`written_score\` decimal(7,2) NOT NULL DEFAULT '0.00',
+      \`total_score\` decimal(7,2) NOT NULL DEFAULT '0.00',
+      \`written_graded\` tinyint(1) NOT NULL DEFAULT '0',
+      PRIMARY KEY (\`attempt_id\`),
+      UNIQUE KEY \`uq_attempt_student_num\` (\`assignment_id\`,\`student_id\`,\`attempt_number\`),
+      KEY \`idx_cat_student\` (\`school_id\`,\`student_id\`),
+      CONSTRAINT \`fk_cat_assignment\` FOREIGN KEY (\`assignment_id\`) REFERENCES \`classroom_assignments\` (\`assignment_id\`) ON DELETE CASCADE,
+      CONSTRAINT \`fk_cat_student\` FOREIGN KEY (\`school_id\`, \`student_id\`) REFERENCES \`students\` (\`school_id\`, \`student_id\`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+
+    `CREATE TABLE IF NOT EXISTS \`classroom_answers\` (
+      \`answer_id\` int unsigned NOT NULL AUTO_INCREMENT,
+      \`attempt_id\` int unsigned NOT NULL,
+      \`question_id\` int unsigned NOT NULL,
+      \`school_id\` int unsigned NOT NULL,
+      \`selected_option\` char(1) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+      \`written_text\` text COLLATE utf8mb4_unicode_ci,
+      \`is_correct\` tinyint(1) DEFAULT NULL,
+      \`marks_awarded\` decimal(6,2) DEFAULT NULL,
+      \`updated_at\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      PRIMARY KEY (\`answer_id\`),
+      UNIQUE KEY \`uq_answer_attempt_q\` (\`attempt_id\`,\`question_id\`),
+      CONSTRAINT \`fk_cans_attempt\` FOREIGN KEY (\`attempt_id\`) REFERENCES \`classroom_attempts\` (\`attempt_id\`) ON DELETE CASCADE,
+      CONSTRAINT \`fk_cans_question\` FOREIGN KEY (\`question_id\`) REFERENCES \`classroom_questions\` (\`question_id\`) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+
+    `CREATE TABLE IF NOT EXISTS \`classroom_reopens\` (
+      \`reopen_id\` int unsigned NOT NULL AUTO_INCREMENT,
+      \`assignment_id\` int unsigned NOT NULL,
+      \`school_id\` int unsigned NOT NULL,
+      \`student_id\` int unsigned NOT NULL,
+      \`reopen_until\` datetime NOT NULL,
+      \`extra_attempt\` tinyint(1) NOT NULL DEFAULT '0',
+      \`reopened_by\` int unsigned NOT NULL,
+      \`created_at\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (\`reopen_id\`),
+      UNIQUE KEY \`uq_reopen_student\` (\`assignment_id\`,\`student_id\`),
+      CONSTRAINT \`fk_cr_assignment\` FOREIGN KEY (\`assignment_id\`) REFERENCES \`classroom_assignments\` (\`assignment_id\`) ON DELETE CASCADE,
+      CONSTRAINT \`fk_cr_student\` FOREIGN KEY (\`school_id\`, \`student_id\`) REFERENCES \`students\` (\`school_id\`, \`student_id\`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`
 ];
 
@@ -479,6 +594,7 @@ async function initDb() {
     }
 
     await ensureColumn("schools", "badge_url", "mediumtext COLLATE utf8mb4_unicode_ci DEFAULT NULL");
+    await ensureColumn("schools", "classroom_enabled", "tinyint(1) NOT NULL DEFAULT '0'");
     await ensureColumn("attendance", "term_id", "int unsigned DEFAULT NULL");
 
     const ownerEmail = (process.env.OWNER_EMAIL || "").trim().toLowerCase();
