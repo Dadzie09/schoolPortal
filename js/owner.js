@@ -169,11 +169,17 @@
         schools.forEach((s) => {
 
             const item = document.createElement("li");
-            item.className = "py-4 first:pt-1";
+            item.className = "py-3 first:pt-1";
 
-            // Title + status badge
+            const details = document.createElement("details");
+            details.className = "group";
+
+            // Summary row: only school name + status badges
+            const summary = document.createElement("summary");
+            summary.className = "flex items-center justify-between gap-2 flex-wrap cursor-pointer list-none py-1";
+
             const titleRow = document.createElement("div");
-            titleRow.className = "flex items-center gap-2 flex-wrap mb-1";
+            titleRow.className = "flex items-center gap-2 flex-wrap";
 
             const name = document.createElement("span");
             name.className = "font-bold text-base text-zinc-900";
@@ -281,12 +287,23 @@
                 deleteSchool(s);
             }, true));
 
-            item.appendChild(titleRow);
-            item.appendChild(codeLine);
-            item.appendChild(termsLine);
-            item.appendChild(linkLine);
-            item.appendChild(buttons);
-            item.appendChild(actionBox);
+            summary.appendChild(titleRow);
+            const hint = document.createElement("span");
+            hint.className = "text-xs text-zinc-400 font-medium";
+            hint.textContent = "Tap to view";
+            summary.appendChild(hint);
+
+            const body = document.createElement("div");
+            body.className = "mt-3 pt-3 border-t border-zinc-100";
+            body.appendChild(codeLine);
+            body.appendChild(termsLine);
+            body.appendChild(linkLine);
+            body.appendChild(buttons);
+            body.appendChild(actionBox);
+
+            details.appendChild(summary);
+            details.appendChild(body);
+            item.appendChild(details);
             schoolList.appendChild(item);
 
         });
