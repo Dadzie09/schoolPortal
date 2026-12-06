@@ -52,20 +52,6 @@ app.get('/index.html', (req, res) => {
 });
 
 
-// TEST MYSQL CONNECTION
-app.get('/db-test', async (req, res) => {
-    try {
-        await db.query('SELECT 1');
-
-        res.send('MySQL database connected successfully!');
-    } catch (error) {
-        console.error('Database connection error:', error.message);
-
-        res.status(500).send('Database connection failed.');
-    }
-});
-
-
 // SCHOOL LOOKUP
 app.get('/api/schools/lookup', async (req, res) => {
 

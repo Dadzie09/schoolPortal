@@ -639,4 +639,23 @@
             switchParentView("results");
         }
     };
+
+    document.addEventListener("visibilitychange", () => {
+        const parentScreen = document.getElementById("parent-screen");
+        if (
+            document.visibilityState === "visible" &&
+            window.SCHOOL_CLASSROOM_ENABLED &&
+            parentScreen &&
+            !parentScreen.classList.contains("hidden") &&
+            !section.classList.contains("hidden") &&
+            !activeAttempt &&
+            selectedStudent
+        ) {
+            if (selectedSubject) {
+                renderSubjectItems();
+            } else {
+                renderSubjects();
+            }
+        }
+    });
 })();

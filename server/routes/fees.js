@@ -413,66 +413,6 @@ router.post('/payments', async (req, res) => {
 });
 
 
-// LIST RECORDED PAYMENTS (filterable by classId and termId)
-router.get('/payments', async (req, res) => {
-    const termId = req.query.termId === 'all' || !req.query.termId ? null : positiveInt(req.query.termId);
-    const classId = req.query.classId === 'all' || !req.query.classId ? null : positiveInt(req.query.classId);
-
-    try {
-        const params = [req.user.schoolId];
-        let filters = '';
-
-        if (termId) {
-            filters += ' AND p.term_id = ?';
-            params.push(termId);
-        }
-
-        if (classId) {
-            filters += ' AND p.class_id = ?';
-            params.push(classId);
-        }
-
-        const [rows] = await db.query(
-            `SELECT p.payment_id, p.amount, p.payment_date, p.payment_method,
-                    p.receipt_number, p.payment_note, p.created_at,
-                    st.student_name, c.class_name,
-                    t.academic_year, t.term_number,
-                    u.full_name AS recorded_by_name
-             FROM payments p
-             JOIN students st ON st.student_id = p.student_id AND st.school_id = p.school_id
-             JOIN classes c ON c.class_id = p.class_id AND c.school_id = p.school_id
-             JOIN terms t ON t.term_id = p.term_id AND t.school_id = p.school_id
-             LEFT JOIN users u ON u.user_id = p.recorded_by AND u.school_id = p.school_id
-             WHERE p.school_id = ?${filters}
-             ORDER BY p.payment_date DESC, p.payment_id DESC
-             LIMIT 500`,
-            params
-        );
-
-        res.json({
-            payments: rows.map((r) => ({
-                payment_id: r.payment_id,
-                student_name: r.student_name,
-                class_name: r.class_name,
-                term_label: r.academic_year + ', Term ' + r.term_number,
-                amount: Number(r.amount),
-                date: r.payment_date instanceof Date
-                    ? r.payment_date.toISOString().slice(0, 10)
-                    : String(r.payment_date).slice(0, 10),
-                method: r.payment_method,
-                receipt: r.receipt_number || '',
-                note: r.payment_note || '',
-                recorded_by: r.recorded_by_name || ''
-            }))
-        });
-
-    } catch (error) {
-        console.error('List payments error:', error.message);
-        res.status(500).json({ message: 'Could not load payment records.' });
-    }
-});
-
-
 router.delete('/payments/:id', async (req, res) => {
     const paymentId = positiveInt(req.params.id);
 

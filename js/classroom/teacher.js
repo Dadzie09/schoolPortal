@@ -805,14 +805,14 @@
                     markBtn.type = "button";
                     markBtn.textContent = "Needs mark";
                     markBtn.className = "bg-amber-100 text-amber-800 border border-amber-300 rounded px-2 py-1 text-xs font-semibold hover:bg-amber-200";
-                    markBtn.addEventListener("click", () => openWrittenMarker(att.attempt_id, a.assignment_id));
+                    markBtn.addEventListener("click", () => openWrittenMarker(att.attempt_id));
                     tdWr.appendChild(markBtn);
                 } else {
                     const editBtn = document.createElement("button");
                     editBtn.type = "button";
                     editBtn.textContent = att.written_score + " / " + a.max_written;
                     editBtn.className = "text-emerald-800 font-semibold underline text-xs";
-                    editBtn.addEventListener("click", () => openWrittenMarker(att.attempt_id, a.assignment_id));
+                    editBtn.addEventListener("click", () => openWrittenMarker(att.attempt_id));
                     tdWr.appendChild(editBtn);
                 }
 
