@@ -965,4 +965,8 @@ async function startPortal() {
 
 }
 
-startPortal();
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startPortal);
+} else {
+    startPortal();
+}
