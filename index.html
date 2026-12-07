@@ -185,7 +185,7 @@
     </main>
 
     <!--This is the Dashboard-->
-    <main id="dashboard-screen" class="min-h-screen flex flex-col">
+    <main id="dashboard-screen" class="min-h-screen flex flex-col hidden">
         
         <header class="flex items-center justify-between gap-3 py-3 px-[clamp(14px,3vw,28px)] bg-emerald-900  text-white border-b-4 border-b-amber-400 font-mono">
             <div class="flex items-center gap-2.5 min-w-0"><img src="icons/school-svgrepo-com.svg" alt="Admin Icon" class="w-[30px] h-[30px] flex-[0_0_28px]"><h1 class="text-[1.3rem] overflow-hidden text-ellipsis whitespace-nowrap">School Admin</h1></div>
@@ -404,13 +404,13 @@
                     <!--Common problems-->
                     <div>
                         <h2 class="text-base mt-[30px] mb-[8px] pt-[18px] border-t border-solid border-t-[#d8dedb] font-bold">Common problems</h2>
-                        <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">A teacher forgot their password</summary><p class="mt-2">Open the teachers tab and click <strong class="font-semibold">RESET PASSWORD</strong> next to their name. A link will be emailed to them so they can choose a new one. If they never receive it, the email address may be wrong. Click <strong class="font-semibold">CHANGE EMAIL</strong> and enter the correct one. (They can also change it from their end)</p></details>
+                        <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">A teacher forgot their password</summary><p class="mt-2">Open the teachers tab and click <strong class="font-semibold">EDIT</strong> next to their name. Scroll up and input a new password. and click save changes. If its <strong class="font-semibold">EMAIL</strong> and follow the same steps.</p></details>
 
-                        <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">A parent forgot their PIN</summary><p class="mt-2">Open the parent tab and click <strong class="font-semibold">RESET PIN</strong> next to the parent. A new PIN appears on screen once, so write it down or copy it, then give it to the parent. The old PIN stops working. (They can also change it from their end)</p></details>
+                        <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">A parent forgot their PIN</summary><p class="mt-2">Open the parent tab and click <strong class="font-semibold">RESET PIN</strong> next to the parent. A new PIN appears on screen once, so write it down or copy it, then give it to the parent. The old PIN stops working. Please advise them to change it at their end.</p></details>
 
                         <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">How do I move students to the next class?</summary><p class="mt-2">Open the promotion tab once a year, after the last term's results are published and printed. Choose where each class goes next, untick any students who repeat, and click <strong class="font-semibold">PROMOTE STUDENT.</strong> If you make a mistake, click <strong class="font-semibold">UNDO THIS PROMOTION</strong> straight away.</p></details>
 
-                        <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">A parent phone number or a student's name was typed wrongly</summary><p class="mt-2">Open the students tab and click <strong class="font-semibold">EDIT</strong> next to the student. If you change the phone number, open the parent tab afterwards and click <strong class="font-semibold">CREATE LOGINS</strong> so the number a PIN.</p></details>
+                        <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">A parent phone number or a student's name was typed wrongly</summary><p class="mt-2">Open the students tab and click <strong class="font-semibold">EDIT</strong> next to the student. If you change the phone number, open the parent tab afterwards and click <strong class="font-semibold">CREATE LOGINS</strong> for a PIN.</p></details>
 
                         <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">A teacher has left the school</summary><p class="mt-2">Open the teachers tab and click <strong class="font-semibold">DELETE.</strong> They lose all access straiht away. The scores they entries stay on read. (A teacher can be deactivated too! You should you this if the teacher is suspended or on break)</p></details>
 
@@ -420,7 +420,7 @@
 
                         <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">A parent cannot see the results</summary><p class="mt-2">Check these in order. (1) Result tab: have the result been published for that class and term? . (2) Fees tab, overview: does the student show <strong class="font-semibold">WITHHELD</strong>? Record the payment, or click <strong class="font-semibold">ALLOW RESULTS.</strong> (3) Is the parent looking at the right term?</p></details>
 
-                        <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">A parent cannot sign in</summary><p class="mt-2">Check that they opened the school link above, typed the same phone number that is on the student's record, and used the PIN the PIN you gave them or the one they changed to. If in doubt, click <strong class="font-semibold">RESET PIN</strong> in the parents tab and give them the new one. (They can change it to their preferred PIN later at their end.)</p></details>
+                        <details class="py-3 px-4 mb-2 border rounded-lg bg-white"><summary class="font-semibold">A parent cannot sign in</summary><p class="mt-2">Check that they opened the school link above, typed the same phone number that is on the student's record, and used the PIN you gave them or the one they changed to. If in doubt, click <strong class="font-semibold">RESET PIN</strong> in the parents tab and give them the new one. (They can change it to their preferred PIN later at their end.)</p></details>
                     </div>
                     
                     <h2 class="text-base mt-[30px] mb-[8px] pt-[18px] border-t border-solid border-t-[#d8dedb] font-bold">Need help?</h2>

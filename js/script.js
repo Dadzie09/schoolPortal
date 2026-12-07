@@ -240,6 +240,7 @@ function openRoleLogin(role) {
         loginPassLabel.textContent = "PIN";
         loginPassInput.inputMode = "numeric";
         loginPassInput.placeholder = "Enter your PIN";
+        loginPassInput.maxLength = 8;
 
     }
 
@@ -260,6 +261,7 @@ function openRoleLogin(role) {
         loginPassLabel.textContent = "Password";
         loginPassInput.inputMode = "text";
         loginPassInput.placeholder = "Enter your password";
+        loginPassInput.maxLength = 20;
 
     }
 
@@ -628,7 +630,7 @@ loginBtn.addEventListener("click", async () => {
     } catch (error) {
 
         loginError.textContent =
-            "Cannot reach the server. Is it running?";
+            "Please try again later.";
 
     } finally {
 
@@ -765,7 +767,7 @@ async function saveSchoolBadge(badgeUrl) {
         applySchoolBadge(data.badge_url || null);
         if (schoolBadgeNote) schoolBadgeNote.textContent = data.message || "School badge updated.";
     } catch (err) {
-        if (schoolBadgeError) schoolBadgeError.textContent = "Cannot reach the server. Is it running?";
+        if (schoolBadgeError) schoolBadgeError.textContent = "Please try again later.";
     }
 }
 
@@ -795,7 +797,7 @@ if (forgotBtn) {
         loginInfo.className = "text-zinc-600 text-sm mt-3";
         loginInfo.textContent = loginMode === "parent"
             ? "Ask your child's school to reset your PIN in the Parents tab."
-            : "Ask another administrator at your school (or the platform owner) to reset your password.";
+            : "Ask another administrator at your school to reset your password.";
     });
 }
 
@@ -809,7 +811,7 @@ if (copySchoolLinkBtn) {
             await navigator.clipboard.writeText(link);
             if (schoolLinkNote) {
                 schoolLinkNote.className = "text-emerald-800 font-medium mt-2";
-                schoolLinkNote.textContent = "Link copied! You can paste and send it to teachers and parents.";
+                schoolLinkNote.textContent = "Link copied!";
             }
         } catch (err) {
             if (schoolLinkNote) {
@@ -931,7 +933,7 @@ async function restoreSession() {
     } catch (error) {
 
         landMessage.textContent =
-            "Cannot reach the server. Is it running?";
+            "Please try again later.";
 
         landMessage.classList.remove("hidden");
 
