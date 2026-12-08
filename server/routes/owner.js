@@ -3,6 +3,7 @@ const bcrypt = require('bcrypt');
 const db = require('../config/db');
 const defaultTerms = require('../termsDefault');
 const { requireAuth, requireRole } = require('../middleware/auth');
+const r2 = require('../classroom/r2');
 
 const router = express.Router();
 
@@ -309,6 +310,12 @@ router.delete('/schools/:id', async (req, res) => {
             return res.status(404).json({ message: 'School not found.' });
         }
 
+        // Get all PDF keys in Cloudflare R2 before removing the database rows
+        const [noteFiles] = await connection.query(
+            'SELECT file_key FROM classroom_notes WHERE school_id = ?',
+            [id]
+        );
+
         await connection.beginTransaction();
 
         await connection.query('DELETE FROM classroom_reopens WHERE school_id = ?', [id]);
@@ -346,6 +353,22 @@ router.delete('/schools/:id', async (req, res) => {
         await connection.query('DELETE FROM schools WHERE school_id = ?', [id]);
 
         await connection.commit();
+
+        // Delete the school's PDFs from Cloudflare R2 (10 at a time)
+        if (noteFiles.length > 0 && r2.isConfigured()) {
+            for (let i = 0; i < noteFiles.length; i += 10) {
+                const batch = noteFiles.slice(i, i + 10);
+                const results = await Promise.allSettled(
+                    batch.map((n) => r2.deletePdf(n.file_key))
+                );
+
+                results.forEach((r) => {
+                    if (r.status === 'rejected') {
+                        console.error('R2 PDF cleanup warning:', r.reason?.message || r.reason);
+                    }
+            });
+        }
+    }
 
         res.json({ message: 'School and all its data deleted.' });
 

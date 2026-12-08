@@ -1,10 +1,21 @@
 const express = require('express');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
+const rateLimit = require('express-rate-limit'); 
 const db = require('../config/db');
 const { requireAuth, requireRole } = require('../middleware/auth');
 
 const router = express.Router();
+
+const loginLimiter = rateLimit({ 
+    windowMs: 15 * 60 * 1000, 
+    max: 100,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { message: 'Too many sign-in attempts. Please wait a few minutes and try again.' }
+});
+
+router.use(['/staff-login', '/parent-login'], loginLimiter);
 
 const MAX_ATTEMPTS = 5;
 const HOLD_STEPS_MINUTES = {
@@ -67,15 +78,24 @@ async function checkAccount(res, account, secret, table, idColumn, wrongMessage)
     const ok = await bcrypt.compare(secret, account.hash);
 
     if (!ok) {
-        const attempts = account.failed_attempts + 1;
+
+        await db.query(
+            `UPDATE ${table} SET failed_attempts = failed_attempts + 1 WHERE ${idColumn} = ?`,
+            [account.id]
+        );
+        const [[row]] = await db.query(
+            `SELECT failed_attempts FROM ${table} WHERE ${idColumn} = ?`,
+            [account.id]
+        );
+        const attempts = row.failed_attempts;
         const hold = HOLD_STEPS_MINUTES[attempts];
 
         if (attempts >= MAX_ATTEMPTS) {
             const finalHold = HOLD_STEPS_MINUTES[MAX_ATTEMPTS];
             await db.query(
                 `UPDATE ${table} SET failed_attempts = 0,
-                 locked_until = DATE_ADD(NOW(), INTERVAL ? MINUTE)
-                 WHERE ${idColumn} = ?`,
+                locked_until = DATE_ADD(NOW(), INTERVAL ? MINUTE)
+                WHERE ${idColumn} = ?`,
                 [finalHold.minutes, account.id]
             );
             res.status(429).json({
@@ -96,11 +116,7 @@ async function checkAccount(res, account, secret, table, idColumn, wrongMessage)
             });
             return false;
         }
-
-        await db.query(
-            `UPDATE ${table} SET failed_attempts = ? WHERE ${idColumn} = ?`,
-            [attempts, account.id]
-        );
+        
 
         res.status(401).json({ message: wrongMessage });
         return false;
