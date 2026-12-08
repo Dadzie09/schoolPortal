@@ -23,6 +23,7 @@ const initDb = require('./config/initDb');
 const authRoutes = require('./routes/auth');
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
 const rootDir = path.join(__dirname, '..');
 

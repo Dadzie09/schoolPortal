@@ -9,7 +9,7 @@ const router = express.Router();
 
 const loginLimiter = rateLimit({ 
     windowMs: 15 * 60 * 1000, 
-    max: 3,
+    max: 100,
     standardHeaders: true,
     legacyHeaders: false,
     message: { message: 'Too many sign-in attempts. Please wait a few minutes and try again.' }
@@ -106,10 +106,9 @@ async function checkAccount(res, account, secret, table, idColumn, wrongMessage)
 
         if (hold) {
             await db.query(
-                `UPDATE ${table} SET failed_attempts = ?,
-                 locked_until = DATE_ADD(NOW(), INTERVAL ? MINUTE)
-                 WHERE ${idColumn} = ?`,
-                [attempts, hold.minutes, account.id]
+                `UPDATE ${table} SET locked_until = DATE_ADD(NOW(), INTERVAL ? MINUTE)
+                WHERE ${idColumn} = ?`,
+                [hold.minutes, account.id]
             );
             res.status(429).json({
                 message: 'Too many wrong tries. Wait ' + hold.label + ' before trying again.'
