@@ -9,7 +9,7 @@ const router = express.Router();
 
 const loginLimiter = rateLimit({ 
     windowMs: 15 * 60 * 1000, 
-    max: 100,
+    max: 3,
     standardHeaders: true,
     legacyHeaders: false,
     message: { message: 'Too many sign-in attempts. Please wait a few minutes and try again.' }
@@ -116,7 +116,7 @@ async function checkAccount(res, account, secret, table, idColumn, wrongMessage)
             });
             return false;
         }
-        
+
 
         res.status(401).json({ message: wrongMessage });
         return false;
