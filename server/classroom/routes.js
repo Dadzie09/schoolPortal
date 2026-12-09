@@ -3,6 +3,7 @@ const multer = require('multer');
 const db = require('../config/db');
 const { requireAuth, requireRole } = require('../middleware/auth');
 const r2 = require('./r2');
+const { autoSubmitExpired } = require('./autoSubmit');
 
 const router = express.Router();
 
@@ -98,9 +99,9 @@ function round2(n) {
     return Math.round(Number(n) * 100) / 100;
 }
 
-// ==========================================
+
 // TEACHER ROUTES
-// ==========================================
+
 
 router.get('/teacher/assignments', requireRole('teacher'), async (req, res) => {
     try {
@@ -223,7 +224,7 @@ router.post('/teacher/notes', requireRole('teacher'), (req, res) => {
             });
         } catch (error) {
             console.error('Upload note error:', error.message);
-            res.status(500).json({ message: error.message || 'Could not upload the PDF note.' });
+            res.status(500).json({ message: 'Could not upload the PDF note. Please try again.' });
         }
     });
 });
@@ -526,6 +527,8 @@ router.get('/teacher/quizzes/:id/submissions', requireRole('teacher'), async (re
             return res.status(403).json({ message: 'You are not assigned to that class and subject.' });
         }
 
+        await autoSubmitExpired({ schoolId: req.user.schoolId, assignmentId: id });
+
         const [qRows] = await db.query(
             `SELECT question_type, marks FROM classroom_questions WHERE assignment_id = ?`,
             [id]
@@ -814,9 +817,9 @@ router.post('/teacher/quizzes/:id/reopen', requireRole('teacher'), async (req, r
     }
 });
 
-// ==========================================
+
 // SHARED PDF DOWNLOAD (TEACHER OR PARENT IN SAME SCHOOL)
-// ==========================================
+
 router.get('/notes/:noteId/download', requireRole('teacher', 'parent'), async (req, res) => {
     const noteId = Number(req.params.noteId);
     if (!Number.isInteger(noteId) || noteId < 1) {
@@ -862,9 +865,8 @@ router.get('/notes/:noteId/download', requireRole('teacher', 'parent'), async (r
     }
 });
 
-// ==========================================
+
 // STUDENT / PARENT ROUTES
-// ==========================================
 
 async function verifyParentStudent(schoolId, parentId, studentId) {
     const [rows] = await db.query(
@@ -994,6 +996,8 @@ router.get('/student/:studentId/subject/:subjectId', requireRole('parent'), asyn
         if (!student) {
             return res.status(404).json({ message: 'Student not found.' });
         }
+
+        await autoSubmitExpired({ schoolId: req.user.schoolId, studentId });
 
         const currentTermId = await getCurrentTermId(req.user.schoolId);
         const termFilter = currentTermId ? ' AND (term_id = ? OR term_id IS NULL)' : '';
@@ -1414,6 +1418,8 @@ router.get('/student/:studentId/assignments/:assignmentId/review', requireRole('
         if (!student) {
             return res.status(404).json({ message: 'Student not found.' });
         }
+
+        await autoSubmitExpired({ schoolId: req.user.schoolId, studentId });
 
         const [assignRows] = await db.query(
             `SELECT assignment_id, title, show_review

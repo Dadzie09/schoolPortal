@@ -21,6 +21,7 @@ const cors = require('cors');
 const db = require('./config/db');
 const initDb = require('./config/initDb');
 const authRoutes = require('./routes/auth');
+const { autoSubmitExpired } = require('./classroom/autoSubmit');
 
 const app = express();
 app.set('trust proxy', 1);
@@ -133,4 +134,9 @@ initDb()
         app.listen(PORT, () => {
             console.log(`Server running at http://localhost:${PORT}`);
         });
+
+        // Start the auto-submit sweep every 5 minutes
+        setInterval(() => {
+            autoSubmitExpired({});
+        }, 5 * 60 * 1000); // 5 minutes
     });
