@@ -17,6 +17,7 @@
     let currentQIndex = 0;
     let saveTimer = null;
     let deadlineTimer = null;
+    let renderSeq = 0;
 
     function switchParentView(view) {
         if (!window.SCHOOL_CLASSROOM_ENABLED) {
@@ -132,8 +133,10 @@
 
     // ---------- 1. SUBJECT CARDS ----------
     async function renderSubjects() {
+        const seq = ++renderSeq;
         section.innerHTML = "";
         activeAttempt = null;
+        selectedSubject = null;
         renderHeader("Classroom");
 
         if (!selectedStudent) {
@@ -150,6 +153,7 @@
         section.appendChild(errP);
 
         const res = await api("/student/" + selectedStudent.student_id + "/subjects");
+        if (seq !== renderSeq) return;
         if (!res.ok) {
             errP.textContent = res.data.message;
             appendFooter();
@@ -633,8 +637,9 @@
         selectedSubject = null;
 
         if (forceOpen || sessionStorage.getItem("parentTab") === "classroom") {
+            activeAttempt = null;
             switchParentView("classroom");
-            renderSubjects();
+            
         } else {
             switchParentView("results");
         }
