@@ -12,6 +12,7 @@
 <body class="bg-[#f3f5f4] text-[#17201e] text-[1.08rem] font-sans antialiased">
     <!-- This is the landing page for the School Portal -->
     <main id="landing-screen" class="">
+        <script>if (sessionStorage.getItem("token")) document.getElementById("landing-screen").classList.add("hidden");</script>
         <div class="bg-emerald-900 text-white bg-[repeating-linear-gradient(to_bottom,transparent_0px,transparent_39px,#ffffff80_40px)] border-b-4 border-b-amber-400 relative">
             <div class="before:content-[''] before:absolute before:top-0 before:bottom-0 before:left-[clamp(14px,4vw,56px)] before:w-[2px] before:bg-amber-400 "></div>
             <div class="relative">
