@@ -557,7 +557,7 @@ const DEFAULT_TERMS_TEXT = `1. What this system is. This system helps your schoo
 
 2. Your school owns its data. The records your school enters belong to your school.
 
-3. Who can see what. School administrators can see all of your school's records. A teacher can see only the classes and subjects given to them. A parent can see only their own child's published results, fees and notices. The provider cannot see your school's records, except for the data needed to run the system and to provide support.
+3. Who can see what. School administrators can see all of your school's records. A teacher can see only the classes and subjects given to them. A parent can see only their own child's published results, fees and notices. The provider's staff will open your school's records only to fix a problem or when you ask, and will keep them private.
 
 4. Your responsibilities. Keep every password and PIN private. Create accounts only for real staff and parents, and enter accurate information. Give each parent their PIN privately, because the system shows a PIN only once. Deactivate a teacher as soon as they leave or are suspended. Check the scores and the fee records before you publish or rely on them.
 
