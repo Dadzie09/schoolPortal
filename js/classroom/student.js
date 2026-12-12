@@ -204,6 +204,7 @@
 
     // ---------- 2. SUBJECT ITEMS (NOTES + ASSIGNMENTS) ----------
     async function renderSubjectItems() {
+        const seq = ++renderSeq;
         section.innerHTML = "";
         activeAttempt = null;
         renderHeader("Classroom · " + selectedSubject.subject_name);
@@ -220,6 +221,7 @@
         section.appendChild(errP);
 
         const res = await api("/student/" + selectedStudent.student_id + "/subject/" + selectedSubject.subject_id);
+        if (seq !== renderSeq) return;
         if (!res.ok) {
             errP.textContent = res.data.message;
             appendFooter();

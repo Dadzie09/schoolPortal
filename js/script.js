@@ -261,7 +261,7 @@ function openRoleLogin(role) {
         loginPassLabel.textContent = "Password";
         loginPassInput.inputMode = "text";
         loginPassInput.placeholder = "Enter your password";
-        loginPassInput.maxLength = 20;
+        loginPassInput.maxLength = 72;
 
     }
 
